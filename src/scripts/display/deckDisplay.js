@@ -1,7 +1,7 @@
 import { DisplayCardInformation } from "./displayCardInformation.js";
 import { StandarizedDocCreation } from "./standardDoc/standarizedDocCreation.js";
 import { DeckDefaultIconsDir } from "../models/constants/deckDefaultIconsDir.js";
-import { CarCard } from "../models/cards/CarCard.js";
+import { CarCard } from "../models/cards/cars/CarCard.js";
 import { BoardClick } from "../board/boardActions.js";
 import { PlayerActions } from "../players/playerActions.js";
 import { StateGame } from "../game/stateGame.js";

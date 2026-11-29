@@ -1,5 +1,5 @@
 import { DataConversor } from "../models/constants/enums.js";
-import { CarCard } from "../models/cards/CarCard.js";
+import { CarCard } from "../models/cards/cars/CarCard.js";
 import { StandarizedDocCreation } from "./standardDoc/standarizedDocCreation.js";
 import { BoardClick } from "../board/boardActions.js";
 import { Attack } from "../battle/attack.js";

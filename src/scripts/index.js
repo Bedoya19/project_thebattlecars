@@ -1,7 +1,7 @@
 // THE BATTLE CARS
 // Proyecto de pratica de programacion en la web
 // Hecho por Bedoya1905
-// Alpha v0.3: Battle Extra
+// Alpha v0.3.1: Battle Phantasm, Stage 1
 
 // Importar Enumso de Categoria, TypeCard y ValidateEnums
 import { Category } from "./models/constants/enums.js";
@@ -9,7 +9,7 @@ import { TypeCard } from "./models/constants/enums.js";
 import { ValidateEnums } from "./models/constants/enums.js";
 // Importar subclases de cartas
 import { Card } from "./models/cards/Card.js" // Clase madre de Carta
-import { CarCard } from "./models/cards/CarCard.js"; // Subclase de Car
+import { CarCard } from "./models/cards/cars/CarCard.js"; // Subclase de Car
 import { WeaponCard } from "./models/cards/WeaponCard.js" // Subclase de Weapon
 import { MaterialCard } from "./models/cards/MaterialCard.js"; // Subclase de Material
 // Clase de display en el mazo

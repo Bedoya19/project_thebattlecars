@@ -13,7 +13,7 @@ import { DisplayMessageBoxes } from "../display/displayMessageBoxes.js";
 import { StateGame } from "../game/stateGame.js";
 import { Reason } from "../models/constants/enums.js";
 import { CardSelection } from "../game/cardSelection.js";
-import { CarCard } from "../models/cards/CarCard.js";
+import { CarCard } from "../models/cards/cars/CarCard.js";
 import { BoardSquareFactory } from "./boardData/boardSquareFactory.js";
 import { getAllWeaponSquaresFromZone, getCarSquareInst, getCarSquaresFromBoard, getWeaponSquareInst, removeCarSquareFromBoard, removeWeaponSquareFromBoard, setWeaponSquareInst } from "./boardData/boardManager.js";
 

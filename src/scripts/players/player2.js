@@ -1,5 +1,5 @@
 // Clase de player 2
-import { CarCard } from "../models/cards/CarCard.js";
+import { CarCard } from "../models/cards/cars/CarCard.js";
 import { WeaponCard } from "../models/cards/WeaponCard.js";
 import { MaterialCard } from "../models/cards/MaterialCard.js";
 
@@ -28,13 +28,13 @@ export class Player2 extends Player {
         "weapons_pile": [
             weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1,
             weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1,
-            weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, 
+            weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2,
             weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3
         ],
         "weapons_storage": [
             weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1,
             weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1,
-            weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, 
+            weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2,
             weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3
         ],
         "materials": [],

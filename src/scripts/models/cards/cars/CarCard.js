@@ -1,10 +1,10 @@
-import { Category } from "../constants/enums.js";
-import { TypeCard } from "../constants/enums.js";
-import { Card } from "./Card.js";
-import { DataConversor } from "../constants/enums.js";
-import { LoadCardsJSON } from "./loadCardsJSON.js";
+import { Category } from "../../constants/enums.js";
+import { TypeCard } from "../../constants/enums.js";
+import { Card } from "../Card.js";
+import { DataConversor } from "../../constants/enums.js";
+import { LoadCardsJSON } from "../loadCardsJSON.js";
 
-export class CarCard extends Card{
+export class CarCard extends Card {
     static #nextId = 1;
 
     constructor(category, name, description, health, capacity, attBuff, nitro, longDescription, image, nitroBuff) {
@@ -65,7 +65,7 @@ export class CarCard extends Card{
         const carData = await CarCard.loadCarDataFromJSON(category, index);
         return CarCard.convertCarJSON(carData);
     }
-    
+
     // Esta sera una solucion bastante a fuerza bruta, pero no se me ocurre otra solucion
     // Convierte un objecto de Car a un simple objecto de JS
     // No tiene sentido que sean static, esto es para convertir un tipo de CarCard a un objeto
