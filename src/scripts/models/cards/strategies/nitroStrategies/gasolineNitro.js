@@ -17,11 +17,13 @@ export class GasolineNitro extends NitroBehaviour {
         this.#nitroDuration = nitroDuration;
     }
 
-    // Los metodos necesarios para que funcione ahora la implementacion
-
+    // Los metodos necesarios para que funcione la estrategia. 
+    // Esto solo es tocado por las clases de casillas. No afecta para nada attack.js y nitro.js.
     get isManual() { return true; }
 
     get cost() { return this.#nitroQuantity; }
+
+    get remainingTurns() { return this.#currentNitro; }
 
     activate() {
         this.#currentNitro = this.#nitroDuration + 1;
