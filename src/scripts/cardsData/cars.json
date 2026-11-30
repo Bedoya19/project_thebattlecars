@@ -11,7 +11,7 @@
             "capacity": 4,
             "attBuff": 0,
             "nitro": [9, 3],
-            "image": "./src/images/dodgedartgt.png",
+            "image": "./src/images/cars/dodgedartgt.png",
             "nitroBuff": [2, 2],
             "class": "normal" 
         },
