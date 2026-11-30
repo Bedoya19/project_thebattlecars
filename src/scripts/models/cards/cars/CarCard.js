@@ -1,4 +1,5 @@
 import { DataConversor } from "../../constants/enums.js";
+import { GasolineNitro } from "../strategies/nitroStrategies/gasolineNitro.js";
 import { BaseCarCard } from "./BaseCarCard.js";
 
 export class CarCard extends BaseCarCard {
@@ -50,5 +51,10 @@ export class CarCard extends BaseCarCard {
 
     toJSON() {
         return { ...super.toJSON(), "nitro": this.nitro, "nitroBuff": this.nitroBuff };
+    }
+
+    // Crea un objeto de GasolineNitro para que CarSquare lo use para todo el comportamiento del nitro de gasolina
+    createNitroBehaviour() {
+        return new GasolineNitro(this.nitro[0], this.nitro[1]);
     }
 }
