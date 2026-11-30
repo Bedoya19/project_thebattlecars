@@ -12,6 +12,7 @@ export class CarSquare extends MainBoardSquare {
     #capacity;
     #maxCapacity;
     #currentNitro;
+    #nitro;
 
     // Toca poner por aqui Object.freeze() para evitar errores
     constructor(card, player, zone) {
@@ -21,6 +22,7 @@ export class CarSquare extends MainBoardSquare {
         this.#capacity = card.capacity;
         this.#maxCapacity = card.capacity;
         this.#currentNitro = 0;
+        this.#nitro = card.createNitroBehaviour();
     }
 
     // Los getters de los datos de las cartas de carros
@@ -29,8 +31,9 @@ export class CarSquare extends MainBoardSquare {
     get currentNitro() { return this.#currentNitro };
     get capacity() { return this.#capacity };
     get maxCapacity() { return this.#maxCapacity };
-
     get attBuff() { return this.card.attBuff };
+
+
     // Consigue los valores de nitro (que no es necesario cambiarlas)
     get nitroQuantity() { return this.card.nitro[0] };
     get nitroDuration() { return this.card.nitro[1] };
@@ -64,23 +67,27 @@ export class CarSquare extends MainBoardSquare {
 
     // --- Temas del manejo del nitro ---
     activateNitro() {
-        this.setCurrentNitro();
+        //this.setCurrentNitro();
+        this.#nitro.activate();
         // No se si pongo mas cosas
     }
 
     // Restarle nitro (usado en el paso de ronda)
     reduceNitro() {
+        /*
         if (this.#currentNitro > 0) {
             this.#currentNitro--;
         }
         if (this.#currentNitro === 0) {
             console.log("Nitro desactivado");
             // No se si agregar mas cosas....
-        }
+        }*/
+        this.#nitro.onTurnPassed();
     }
 
     isNitroActive() {
-        return Boolean(this.#currentNitro);
+        //return Boolean(this.#currentNitro);
+        return this.#nitro.isActive();
     }
 
     toJSON() {

@@ -4,7 +4,7 @@
     para asi poder poner el resto de tipos de carros.
 */
 
-import { NitroBehaviour } from "../nitroBehaviour";
+import { NitroBehaviour } from "../nitroBehaviour.js";
 
 export class GasolineNitro extends NitroBehaviour {
     #nitroQuantity;
