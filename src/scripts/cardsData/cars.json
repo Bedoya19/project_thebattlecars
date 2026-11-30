@@ -12,7 +12,52 @@
             "attBuff": 0,
             "nitro": [9, 3],
             "image": "./src/images/dodgedartgt.png",
-            "nitroBuff": [2, 2]
+            "nitroBuff": [2, 2],
+            "class": "normal" 
+        },
+        {
+            "id": "car-tesla-model-3",
+            "category": "category 1",
+            "type": "car",
+            "name": "Tesla Model 3",
+            "description": "El electrico que llego para ser. ¡No necesita nitro para potenciarse!",
+            "longDescription": "El Tesla Model 3, un electrico que resulto ser bastante mas comun de lo esperado. Como tu primer carro electrico, tienes que tener en cuenta que no tiene pistones, bujías, correas de distribucion, ni tampco tiene un sistema de escape. Esto significa que no necesitan de nitro para potenciarlo. Por los frenos regenerativos, se recarga solo, y cuando ya llega el momento, se activa sin usar ni un solo valor de nitro. Tu nitro es ahorrado, y le daras un constante dolor de cabeza a tu contrincante si es que en la partida el nitro no es abundante. Eso si, puede estar desactivado en un momento crucial para tu victoria, entonces no te emociones demasiado.",
+            "health": 8,
+            "capacity": 3,
+            "attBuff": 0,
+            "electricBoost": [6, 2],
+            "electricBoostBuff": [1, 2],
+            "class": "electric",
+            "image": ""
+        },
+        {
+            "id": "car-akt-nkd-125",
+            "category": "category 1",
+            "type": "car",
+            "name": "AKT AK 125 NKD",
+            "description": "¿Aqui se permiten motos? ¿Y de verdad el nitro es permanente?",
+            "longDescription": "El AKT NKD 125 es una moto. Si, aqui hay motos, y aqui tienes una de las mas comunes. Sus estadisticas tal vez no destaquen a primera vista, poca vida, poca capacidad, el aumento de ataque no es muy alto Pero en esta competicion las motos tienen una ventaja importante: Si llegas a activar el nitro, este durara hasta el final de la vida de la moto. ¿Bastante util, no? Si, por ejemplo, ahorras nitro y lo colocas cuando ya tienes el suficiente nitro y lo activas cuando antes. Pues la ventaja de ataque que tendras sera inmesa. Eso si, tal vez no sea la mejor opcion en un ambiente con poco nitro, y estaras en problemas si tu enemigo consigue un buen golpe y te acaba la moto...",
+            "health": 5,
+            "capacity": 1,
+            "attBuff": 2,
+            "nitro": 15,
+            "nitroBuff": [6, 3],
+            "image": ""
+        },
+        {
+            "id": "car-speedcar-1",
+            "category": "category 1",
+            "type": "car",
+            "name": "Speedcar 1",
+            "description": "Un carro todoterreno y rapido, preparado para ser colocado y atacar.",
+            "longDescription": "Este carcross todoterreno esta listo para salir como un bolido en la pista. Se coloca, se le pone un arma y se ataca, ¡todo bajo un solo poder! El enemigo no tendra tiempo para preparase y recibira una paliza que podra mandar a cenizas alguno de sus carros. Ten en cuenta que despues de esta entrada el carro requiere un tiempo de reposo de algunos turnos que le dan tiempo suficiente al enemigo para dejarlo tambien cenizas. Si tienes un carro que esta siendo una piedra en el zapato y sientes que tienes el ambiente perfecto, puedes usarla para dejar un crater.",
+            "health": 3,
+            "capacity": 2,
+            "attBuff": 4,
+            "nitro": [6, 3],
+            "nitroBuff": [10, 1],
+            "repose": 3,
+            "image": ""
         }
     ],
     "category2": [],
