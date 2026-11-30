@@ -42,6 +42,7 @@
             "attBuff": 2,
             "nitro": 15,
             "nitroBuff": [6, 3],
+            "class": "bike",
             "image": ""
         },
         {
