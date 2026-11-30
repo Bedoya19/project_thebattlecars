@@ -3,7 +3,7 @@
 export class ChargerProvider {
     constructor() {
         if (new.target === ChargerProvider) {
-            throw new Error("Shape es abstracta, no se instancia");
+            throw new Error("ChargerProvider es abstracta, no se instancia");
         }
     }
 
