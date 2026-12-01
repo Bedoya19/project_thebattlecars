@@ -18,13 +18,13 @@ export class CardDataCollector {
         return {
             title: "Carro de gasolina",
             mainStats: [
-                { stat: "Capacidad de nitro",  value: card.nitro[0] },
-                { stat: "Duracion de nitro", value: card.nitro[1] }
+                { stat: "Capacidad de nitro",  value: card.nitro[0], id: "nitro-quantity" },
+                { stat: "Duracion de nitro", value: card.nitro[1], id: "nitro-duration" }
             ],
             effectOn: "Cuando nitro activo",
             buffs: [
                 { stat: "Resistencia", value: card.nitroBuff[0] },
-                { stat: "Ataque", value: card.nitroBuff[1] }
+                { stat: "Ataque", value: `+${card.nitroBuff[1]}` }
             ], 
             identificators: {
                 mainId: "car-selected-nitro",
@@ -39,8 +39,8 @@ export class CardDataCollector {
         return {
             title: "Carro electrico",
             mainStats: [
-                { stat: "Tiempo para impulso", value: card.electricBoost[0] },
-                { stat: "Duracion del impulso", value: card.electricBoost[1] }
+                { stat: "Tiempo para impulso", value: card.electricBoost[0], id: "electric-boost-time" },
+                { stat: "Duracion del impulso", value: card.electricBoost[1], id: "electric-boost-duration" }
             ],
             effectOn: "Cuando el impulso esta activo",
             buffs: [
@@ -60,7 +60,7 @@ export class CardDataCollector {
         return {
             title: "Moto",
             mainStats: [
-                { stat: "Capacidad de nitro", value: card.nitro }
+                { stat: "Capacidad de nitro", value: card.nitro, id: "perma-nitro-quantity" }
             ],
             effectOn: "Cuando el nitro se activa (permanente)",
             buffs: [
@@ -82,7 +82,7 @@ export class CardDataCollector {
         data.identificators = {
             mainId: "car-selected-offroad-nitro",
             mainStatsId: "car-selected-offroad-nitro-amount",
-            statsBuff: "car-selected-offroad-nitro-amount"
+            statsBuff: "car-selected-offroad-nitro-buff"
         }
         return data;
     }
