@@ -2,6 +2,7 @@
 import { BaseCarCard } from "./BaseCarCard.js";
 import { DataConversor } from "../../constants/enums.js";
 import { CardDataCollector } from "../../../display/standardDoc/cardDataCollector.js";
+import { ElectricBoost } from "../strategies/nitroStrategies/electricBoost.js";
 
 export class ElectricCarCard extends BaseCarCard {
     constructor(category, name, description, health, capacity, attBuff, electricBoost, longDescription, image, electricBoostBuff) {
@@ -35,6 +36,11 @@ export class ElectricCarCard extends BaseCarCard {
             "electricBoost": this.electricBoost,
             "electricBoostBuff": this.electricBoostBuff
         };
+    }
+
+    // Crea un objeto de ElectricBoost para que CarSquare se encargue del resto
+    createNitroBehaviour() {
+        return new ElectricBoost(this.electricBoost[0], this.electricBoost[1]);
     }
 
     getSpecificInfo() {

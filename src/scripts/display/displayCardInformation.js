@@ -107,7 +107,10 @@ export class DisplayCardInformation {
         divElement.append(
             StandarizedDocCreation.dataCollectionProcesor(carSquareInst.card.getSpecificInfo())
         );
-        divElement.appendChild(Nitro.createNitroButton(carSquareInst.player, zoneNumber, squareNumber, carSquare, carSquareInst));
+        console.log(carSquareInst);
+        if (carSquareInst.isNitroManual()) {
+            divElement.appendChild(Nitro.createNitroButton(carSquareInst.player, zoneNumber, squareNumber, carSquare, carSquareInst));
+        }
     }
 
     // Metodo general para el contenido general de la carta de carro (con esto se ahora bastantes lineas)

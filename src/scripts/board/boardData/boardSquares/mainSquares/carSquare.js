@@ -40,6 +40,8 @@ export class CarSquare extends MainBoardSquare {
     get nitroResistance() { return this.card.nitroBuff[0] };
     get nitroAttack() { return this.card.nitroBuff[1] };
 
+    isNitroManual() { return this.#nitro.isManual; }
+
     setCurrentNitro() { this.#currentNitro = this.nitroDuration + 1 };
 
     // --- Temas del manejo de la vida y la capacidad del carro ---
