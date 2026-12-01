@@ -34,4 +34,24 @@ export class StandarizedDocCreation {
         }
         return element;
     }
+
+    // Construye el HTML de la informacion de una carta teniendo en cuenta el objeto saliente de cardDataCollector
+    static dataCollectionProcesor(elementObj) {
+        /*
+        <div id="car-selected-nitro">
+            <div id="car-selected-nitro-amount">
+                <p id="nitro-quantity" class="card-selected-information">Capacidad de nitro: <span>${nitroStats[0]}</span></p>
+                <p id="nitro-duration" class="card-selected-information">Duracion de nitro: <span>${nitroStats[1]}</span></p>
+            </div>
+            <div id="car-selected-nitro-buff">
+                <p class="card-selected-information">Cuando nitro activo:</p>
+                <ul class="card-selected-lists">
+                    <li class="card-selected-information card-selected-list">Resistencia: ${nitroBuffs[0]}</li>
+                    <li class="card-selected-information card-selected-list">Ataque: +${nitroBuffs[1]}</li>
+                </ul>
+            </div>
+        </div>
+        */
+       
+    }
 }

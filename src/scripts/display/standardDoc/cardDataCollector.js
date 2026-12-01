@@ -9,6 +9,7 @@ export class CardDataCollector {
     // - mainStats: Los valores principales exclusivos de la clase
     // - effectOn: Lo que dice para presentar los valores de los efectos encendidos
     // - buffs: Los valores cuando el efecto esta encendido
+    // identificators: Las ids que se van a mostrar en el HTML
     // Pueden (y es muy probable que) vayan a ver mas datos en el objeto, pero esta clase no se encarga de procesar eso.
     // Todo esto es temas visuales, NO afectan el comportamiento de la carta
 
@@ -24,7 +25,12 @@ export class CardDataCollector {
             buffs: [
                 { stat: "Resistencia", value: card.nitroBuff[0] },
                 { stat: "Ataque", value: card.nitroBuff[1] }
-            ]
+            ], 
+            identificators: {
+                mainId: "car-selected-nitro",
+                mainStatsId: "car-selected-nitro-amount",
+                statsBuff: "car-selected-nitro-buff"
+            }
         }
     }
 
@@ -40,7 +46,12 @@ export class CardDataCollector {
             buffs: [
                 { stat: "Resistencia", value: card.electricBoostBuff[0] },
                 { stat: "Ataque", value: card.electricBoostBuff[1] }
-            ]
+            ],
+            identificators: {
+                mainId: "car-selected-electric-boost",
+                mainStatsId: "car-selected-boost-amount",
+                statsBuff: "car-selected-electric-boost-buff"
+            }
         }
     }
 
@@ -55,7 +66,12 @@ export class CardDataCollector {
             buffs: [
                 { stat: "Resistencia", value: card.nitroBuff[0] },
                 { stat: "Ataque", value: card.nitroBuff[1] }
-            ]
+            ],
+            identificators: {
+                mainId: "car-selected-perma-nitro",
+                mainStatsId: "car-selected-perma-nitro-amount",
+                statsBuff: "car-selected-perma-nitro-buff"
+            }
         }
     }
 
@@ -63,6 +79,11 @@ export class CardDataCollector {
     static offroadCarCollector(card) {
         const data = CardDataCollector.normalCarCollector(card);
         data.mainStats.push({ stat: "Reposo", value: card.repose });
+        data.identificators = {
+            mainId: "car-selected-offroad-nitro",
+            mainStatsId: "car-selected-offroad-nitro-amount",
+            statsBuff: "car-selected-offroad-nitro-amount"
+        }
         return data;
     }
 }
