@@ -81,6 +81,7 @@ export class DisplayCardInformation {
         divElement.append(
             StandarizedDocCreation.dataCollectionProcesor(card.getSpecificInfo())
         );
+        divElement.innerHTML += this.descriptionCardInformation(card.description);
     }
     // Mostrar la informacion de una carta de carro del tablero
     static displayCarCardInformationBoard(divElement, carSquare, carSquareInst) {
@@ -129,20 +130,6 @@ export class DisplayCardInformation {
                 <p id="car-selected-attackbuff" class="card-selected-information">
                     Aumento de ataque: ${attBuff}
                 </p>
-                <!--<div id="car-selected-nitro">
-                    <div id="car-selected-nitro-amount">
-                        <p id="nitro-quantity" class="card-selected-information">Capacidad de nitro: <span>${nitroStats[0]}</span></p>
-                        <p id="nitro-duration" class="card-selected-information">Duracion de nitro: <span>${nitroStats[1]}</span></p>
-                    </div>
-                    <div id="car-selected-nitro-buff">
-                        <p class="card-selected-information">Cuando nitro activo:</p>
-                        <ul class="card-selected-lists">
-                            <li class="card-selected-information card-selected-list">Resistencia: ${nitroBuffs[0]}</li>
-                            <li class="card-selected-information card-selected-list">Ataque: +${nitroBuffs[1]}</li>
-                        </ul>
-                    </div>
-                </div>-->
-                ${this.descriptionCardInformation(cardDescription)}
             </div>
         `;
     }

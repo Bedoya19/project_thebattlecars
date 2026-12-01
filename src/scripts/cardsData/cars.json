@@ -28,7 +28,7 @@
             "electricBoost": [6, 2],
             "electricBoostBuff": [1, 2],
             "class": "electric",
-            "image": ""
+            "image": "./src/images/cars/teslamodel3.png"
         },
         {
             "id": "car-akt-nkd-125",
