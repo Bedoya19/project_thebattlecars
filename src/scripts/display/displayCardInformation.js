@@ -78,6 +78,9 @@ export class DisplayCardInformation {
                 json
             )}
         `;
+        divElement.append(
+            StandarizedDocCreation.dataCollectionProcesor(card.getSpecificInfo())
+        );
     }
     // Mostrar la informacion de una carta de carro del tablero
     static displayCarCardInformationBoard(divElement, carSquare, carSquareInst) {
@@ -100,6 +103,9 @@ export class DisplayCardInformation {
             )
             }
        `;
+        divElement.append(
+            StandarizedDocCreation.dataCollectionProcesor(carSquareInst.card.getSpecificInfo())
+        );
         divElement.appendChild(Nitro.createNitroButton(carSquareInst.player, zoneNumber, squareNumber, carSquare, carSquareInst));
     }
 
@@ -123,7 +129,7 @@ export class DisplayCardInformation {
                 <p id="car-selected-attackbuff" class="card-selected-information">
                     Aumento de ataque: ${attBuff}
                 </p>
-                <div id="car-selected-nitro">
+                <!--<div id="car-selected-nitro">
                     <div id="car-selected-nitro-amount">
                         <p id="nitro-quantity" class="card-selected-information">Capacidad de nitro: <span>${nitroStats[0]}</span></p>
                         <p id="nitro-duration" class="card-selected-information">Duracion de nitro: <span>${nitroStats[1]}</span></p>
@@ -135,7 +141,7 @@ export class DisplayCardInformation {
                             <li class="card-selected-information card-selected-list">Ataque: +${nitroBuffs[1]}</li>
                         </ul>
                     </div>
-                </div>
+                </div>-->
                 ${this.descriptionCardInformation(cardDescription)}
             </div>
         `;

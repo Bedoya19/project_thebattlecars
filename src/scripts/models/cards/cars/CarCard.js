@@ -1,3 +1,4 @@
+import { CardDataCollector } from "../../../display/standardDoc/cardDataCollector.js";
 import { DataConversor } from "../../constants/enums.js";
 import { GasolineNitro } from "../strategies/nitroStrategies/gasolineNitro.js";
 import { BaseCarCard } from "./BaseCarCard.js";
@@ -59,6 +60,6 @@ export class CarCard extends BaseCarCard {
     }
 
     getSpecificInfo() {
-        
+        return CardDataCollector.normalCarCollector(this);
     }
 }

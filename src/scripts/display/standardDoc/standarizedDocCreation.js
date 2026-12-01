@@ -67,12 +67,7 @@ export class StandarizedDocCreation {
                 "id": elementObj.identificators.statsBuff
             }
         )
-        const buffText = this.customElementCreator(
-            {
-                "element": "p",
-                "id": "card-selected-information"
-            }
-        ).innerText = elementObj.effectOn;
+        const buffText = this.textElement("p", "card-selected-information", `${elementObj.effectOn}:`);
 
         const buffsList = this.customElementCreator(
             {
