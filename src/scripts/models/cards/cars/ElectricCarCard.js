@@ -28,11 +28,6 @@ export class ElectricCarCard extends BaseCarCard {
         );
     }
 
-    static async loadCarObjectFromJSON(category, index) {
-        const carData = await ElectricCarCard.loadCarDataFromJSON(category, index);
-        return ElectricCarCard.convertCarJSON(carData);
-    }
-
     toJSON() {
         return {
             ...super.toJSON(),

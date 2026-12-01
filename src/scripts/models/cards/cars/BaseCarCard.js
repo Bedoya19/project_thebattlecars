@@ -43,4 +43,10 @@ export class BaseCarCard extends Card {
     convertCarCardToJSON() {
         return JSON.stringify(this);
     }
+
+    // Carga una carta del JSON
+    static async loadCarObjectFromJSON(category, index) {
+        const carData = await this.loadCarDataFromJSON(category, index);
+        return this.convertCarJSON(carData);
+    }
 }

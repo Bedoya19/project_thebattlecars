@@ -13,9 +13,11 @@ import { MaterialCard } from "../models/cards/MaterialCard.js";
 import { DisplayCardsInDeck } from "../display/deckDisplay.js";
 
 import { Player } from "./Player.js";
+import { MotorcycleCard } from "../models/cards/cars/MotorcycleCard.js";
 
 const carCard1 = await CarCard.loadCarObjectFromJSON("category1", 0);
 const carCard2 = await ElectricCarCard.loadCarObjectFromJSON("category1", 1);
+const carCard3 = await MotorcycleCard.loadCarObjectFromJSON("category1", 2);
 
 const weaponCard1 = await WeaponCard.loadWeaponObjectFromJSON("category1", 0);
 const weaponCard2 = await WeaponCard.loadWeaponObjectFromJSON("category1", 1);
@@ -32,7 +34,7 @@ const materialCard7 = await MaterialCard.loadMaterialObjectFromJSON("category1",
 const materialCard1_3 = await MaterialCard.loadMaterialObjectFromJSON("category1", 7);
 
 export const decksP1 = {
-    "cars": [carCard1, carCard1, carCard1, carCard2, carCard2],
+    "cars": [carCard1, carCard1, carCard1, carCard2, carCard3],
     "weapons": [weaponCard1, weaponCard2, weaponCard3],
     "weapons_pile": [
         weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1,

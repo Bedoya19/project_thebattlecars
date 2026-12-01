@@ -43,7 +43,7 @@
             "nitro": 15,
             "nitroBuff": [6, 3],
             "class": "bike",
-            "image": ""
+            "image": "./src/images/cars/aktak125nkd.png"
         },
         {
             "id": "car-speedcar-1",
@@ -59,7 +59,7 @@
             "nitroBuff": [10, 1],
             "repose": 3,
             "class": "offroad",
-            "image": ""
+            "image": "./src/images/cars/speedcar1.png"
         }
     ],
     "category2": [],

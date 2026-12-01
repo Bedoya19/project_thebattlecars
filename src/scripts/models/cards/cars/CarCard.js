@@ -45,11 +45,6 @@ export class CarCard extends BaseCarCard {
         );
     }
 
-    static async loadCarObjectFromJSON(category, index) {
-        const carData = await CarCard.loadCarDataFromJSON(category, index);
-        return CarCard.convertCarJSON(carData);
-    }
-
     toJSON() {
         return { ...super.toJSON(), "nitro": this.nitro, "nitroBuff": this.nitroBuff };
     }
