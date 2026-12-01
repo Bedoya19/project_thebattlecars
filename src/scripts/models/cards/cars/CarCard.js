@@ -57,4 +57,8 @@ export class CarCard extends BaseCarCard {
     createNitroBehaviour() {
         return new GasolineNitro(this.nitro[0], this.nitro[1]);
     }
+
+    getSpecificInfo() {
+        
+    }
 }
