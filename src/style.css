@@ -642,10 +642,20 @@ ul, ol {
     vertical-align: middle;
 }
 
+.car-nitro-electric {
+    animation: electric-orbit 1.6s linear infinite;
+}
 
 @keyframes nitro-pulse {
     0%, 100% { box-shadow: 0 0 10px 5px #1584d3; }
     50% { box-shadow: 0 0 20px 5px #1584d3; }
+}
+
+@keyframes electric-orbit {
+    0%, 100% { box-shadow: -4px -4px 14px 3px #e8d84a; }
+    25%      { box-shadow:  4px -4px 14px 3px #e8d84a; }
+    50%      { box-shadow:  4px  4px 14px 3px #e8d84a; }
+    75%      { box-shadow: -4px  4px 14px 3px #e8d84a; }
 }
 
 /* Animaciones */

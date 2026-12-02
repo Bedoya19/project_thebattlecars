@@ -43,6 +43,8 @@ export class GasolineNitro extends NitroBehaviour {
         return this.#currentNitro > 0;
     }
 
+    duration() { return this.#currentNitro; }
+
     // Resistencia y ataque
     get resistance() { return this.isActive() ? this.#nitroResistance : 0; }
     get attack() { return this.isActive() ? this.#nitroAttack : 0; }

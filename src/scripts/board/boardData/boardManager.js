@@ -90,6 +90,10 @@ export function getAllWeaponSquaresFromZone(player, zone) {
     return weaponSquares;
 }
 
+export function getCarSquareDomFromInst(carSquareInst) {
+    return document.getElementById(`${carSquareInst.player}-zone${carSquareInst.zone}-card-car-${carSquareInst.zone}`);
+}
+
 
 createZonesToPlayer("player1");
 createZonesToPlayer("player2");

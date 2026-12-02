@@ -46,4 +46,6 @@ export class ElectricCarCard extends BaseCarCard {
     getSpecificInfo() {
         return CardDataCollector.electricCarCollector(this);
     }
+
+    get carClass() { return "electric"; }
 }

@@ -57,4 +57,6 @@ export class CarCard extends BaseCarCard {
     getSpecificInfo() {
         return CardDataCollector.normalCarCollector(this);
     }
+
+    get carClass() { return "normal"; }
 }

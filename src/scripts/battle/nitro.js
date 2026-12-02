@@ -8,7 +8,7 @@ import { PlayerActions } from "../players/playerActions.js";
 import { GameValuesDisplay } from "../display/gameValuesDisplay.js";
 import { GameNotesDisplay } from "../display/gameNotesDisplay.js";
 import { StateGame } from "../game/stateGame.js";
-import { getCarSquaresFromBoard } from "../board/boardData/boardManager.js";
+import { getCarSquareDomFromInst, getCarSquaresFromBoard } from "../board/boardData/boardManager.js";
 
 export class Nitro {
     // Agrega el boton de activar nitro
@@ -97,12 +97,14 @@ export class Nitro {
 
             if (!carSquare.isNitroActive()) {
                 const carSquareDom = document.getElementById(`${player}-zone${carSquare.zone}-card-car-${carSquare.zone}`)
-                carSquareDom.classList.remove("car-nitro-activated");
+                Nitro.syncNitroClass(carSquare, false);
+                //carSquareDom.classList.remove("car-nitro-activated");
             }
 
             const justActivated = !wasActive && carSquare.isNitroActive();
             if (justActivated) {
                 GameNotesDisplay.addElectricBoostNote(player, carSquare);
+                Nitro.syncNitroClass(carSquare, true);
             }
         })
     }
@@ -119,5 +121,12 @@ export class Nitro {
         console.log(carSquares);
         const carSquaresWithNitro = carSquares.filter((carSquare) => { return carSquare.isNitroActive() });
         return carSquaresWithNitro;
+    }
+
+    // Tal vez mueva esta funcion a algun otro lado...
+    static syncNitroClass(carSquareInst, active = carSquareInst.isNitroActive()) {
+        const carSquareDom = getCarSquareDomFromInst(carSquareInst);
+        carSquareDom.classList.toggle("car-nitro-activated", active);
+        carSquareDom.classList.toggle(`car-nitro-${carSquareInst.card.carClass}`, active);
     }
 }

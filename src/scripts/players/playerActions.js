@@ -120,7 +120,7 @@ export class PlayerActions {
         if (!(carSquareInst instanceof CarSquare)) {
             throw new Error("carSquare inválido");
         }
-        players[player].removeNitro(carSquareInst.nitroQuantity);
+        players[player].removeNitro(carSquareInst.nitroCost);
     }
 
     static getWeaponsFromPlayer(player) {
