@@ -1,5 +1,6 @@
 import { CardDataCollector } from "../../../display/standardDoc/cardDataCollector.js";
 import { DataConversor } from "../../constants/enums.js";
+import { MotorcycleNitro } from "../strategies/nitroStrategies/motorcycleNitro.js";
 import { BaseCarCard } from "./BaseCarCard.js";
 
 export class MotorcycleCard extends BaseCarCard {
@@ -30,10 +31,12 @@ export class MotorcycleCard extends BaseCarCard {
     }
 
     createNitroBehaviour() {
-        throw new Error("MotorcycleCard: la estrategia del nitro permanente todavia no existe");
+        return new MotorcycleNitro(this.nitro, this.nitroBuff[0], this.nitroBuff[1]);
     }
 
     getSpecificInfo() {
         return CardDataCollector.motorcycleCollector(this);
     }
+
+    get carClass() { return "electric"; }
 }

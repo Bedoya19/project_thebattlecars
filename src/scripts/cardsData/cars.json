@@ -20,7 +20,7 @@
             "category": "category 1",
             "type": "car",
             "name": "Tesla Model 3",
-            "description": "El electrico que llego para ser. ¡No necesita nitro para potenciarse!",
+            "description": "El electrico que llego para quedarse. ¡No necesita nitro para potenciarse!",
             "longDescription": "El Tesla Model 3, un electrico que resulto ser bastante mas comun de lo esperado. Como tu primer carro electrico, tienes que tener en cuenta que no tiene pistones, bujías, correas de distribucion, ni tampco tiene un sistema de escape. Esto significa que no necesitan de nitro para potenciarlo. Por los frenos regenerativos, se recarga solo, y cuando ya llega el momento, se activa sin usar ni un solo valor de nitro. Tu nitro es ahorrado, y le daras un constante dolor de cabeza a tu contrincante si es que en la partida el nitro no es abundante. Eso si, puede estar desactivado en un momento crucial para tu victoria, entonces no te emociones demasiado.",
             "health": 8,
             "capacity": 3,
@@ -42,7 +42,7 @@
             "attBuff": 2,
             "nitro": 15,
             "nitroBuff": [6, 3],
-            "class": "bike",
+            "class": "motorcycle",
             "image": "./src/images/cars/aktak125nkd.png"
         },
         {
