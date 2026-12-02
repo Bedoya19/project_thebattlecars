@@ -148,4 +148,9 @@ export class GameNotesDisplay{
         const message = `<strong>¡ULTIMO TURNO!</strong> ${isInTie ? "¡La partida va a acabar en empate! ¡Es ahora o nunca!" : ""}`;
         this.addTurnNote(message, false);
     }
+
+    // Nota sobre electrico potenciado
+    static addElectricBoostNote(player, carSquareInst) {
+        this.addTurnNote(NitroMessages.electricBoostActivated(player, carSquareInst));
+    }
 }

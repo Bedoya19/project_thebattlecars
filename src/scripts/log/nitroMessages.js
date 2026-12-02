@@ -7,4 +7,8 @@ export class NitroMessages {
         console.log(carSquareInst);
         return `${DisplayCardInformation.convertPlayerString(player)} activó el nitro de "${carSquareInst.name}"! Ahora tiene +${carSquareInst.nitroAttack} de ataque y reduce ${carSquareInst.nitroResistance} de daño que reciba en cualquier ataque. Mucho ojo!`;
     }
+
+    static electricBoostActivated(player, carSquareInst) {
+        return `Aviso importante! El electrico ${carSquareInst.name} de ${DisplayCardInformation.convertPlayerString(player)} se cargo y se acaba de potenciar automaticamente! Ahora tiene +${carSquareInst.nitroAttack} de ataque y reduce ${carSquareInst.nitroResistance} de daño que reciba en cualquier ataque. ¡Cuidado!`
+    }
 }

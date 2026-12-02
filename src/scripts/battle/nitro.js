@@ -87,6 +87,7 @@ export class Nitro {
             }
         }); */
         const carSquares = getCarSquaresFromBoard(player);
+        console.log("reducir nitro de " + player);
         console.log(carSquares);
 
         carSquares.forEach(carSquare => {
@@ -95,6 +96,13 @@ export class Nitro {
             if (!carSquare.isNitroActive()) {
                 const carSquareDom = document.getElementById(`${player}-zone${carSquare.zone}-card-car-${carSquare.zone}`)
                 carSquareDom.classList.remove("car-nitro-activated");
+            }
+
+            const wasActive = carSquare.isNitroActive();
+            carSquare.reduceNitro();
+            const justActivated = !wasActive && carSquare.isNitroActive();
+            if (justActivated) {
+                GameNotesDisplay.addElectricBoostNote(player, carSquare);
             }
         })
     }
