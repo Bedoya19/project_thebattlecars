@@ -41,7 +41,7 @@ export class ElectricBoost extends NitroBehaviour {
             this.#currentBoost--;
 
             // Lo reinicia si ya se descarga
-            if (this.#currentBoost < 0) {
+            if (this.#currentBoost <= 0) {
                 this.#charging = this.#boostTime;
                 return;
             }
@@ -49,7 +49,7 @@ export class ElectricBoost extends NitroBehaviour {
             this.#charging--;
         }
 
-        if (this.#charging <= 0) {
+        if (this.#charging < 0) {
             this.activate();
         }
     }

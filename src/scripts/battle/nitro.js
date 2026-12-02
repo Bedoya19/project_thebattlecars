@@ -91,6 +91,8 @@ export class Nitro {
         console.log(carSquares);
 
         carSquares.forEach(carSquare => {
+            const wasActive = carSquare.isNitroActive();
+
             carSquare.reduceNitro();
 
             if (!carSquare.isNitroActive()) {
@@ -98,8 +100,6 @@ export class Nitro {
                 carSquareDom.classList.remove("car-nitro-activated");
             }
 
-            const wasActive = carSquare.isNitroActive();
-            carSquare.reduceNitro();
             const justActivated = !wasActive && carSquare.isNitroActive();
             if (justActivated) {
                 GameNotesDisplay.addElectricBoostNote(player, carSquare);
