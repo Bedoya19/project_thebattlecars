@@ -9,6 +9,10 @@ export class NitroMessages {
     }
 
     static electricBoostActivated(player, carSquareInst) {
-        return `Aviso importante! El electrico ${carSquareInst.name} de ${DisplayCardInformation.convertPlayerString(player)} se cargo y se acaba de potenciar! Ahora tiene +${carSquareInst.nitroAttack} de ataque y reduce ${carSquareInst.nitroResistance} de daño que reciba en cualquier ataque. ¡Cuidado!`
+        return `Aviso! El electrico ${carSquareInst.name} de ${DisplayCardInformation.convertPlayerString(player)} se cargo y se acaba de potenciar! Ahora tiene +${carSquareInst.nitroAttack} de ataque y reduce ${carSquareInst.nitroResistance} de daño que reciba en cualquier ataque. ¡Cuidado!`
+    }
+
+    static motorcycleNitroActivated(player, carSquareInst) {
+        return `${DisplayCardInformation.convertPlayerString(player)} activó el nitro de "${carSquareInst.name}"! Ahora tiene +${carSquareInst.nitroAttack} de ataque y reduce ${carSquareInst.nitroResistance} de daño que reciba en cualquier ataque. ...¡este nitro solo se acabara cuando esta moto caiga!`;
     }
 }

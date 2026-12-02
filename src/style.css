@@ -642,6 +642,8 @@ ul, ol {
     vertical-align: middle;
 }
 
+/* Animaciones */
+
 @keyframes nitro-pulse {
     0%, 100% { box-shadow: 0 0 10px 5px #1584d3; }
     50% { box-shadow: 0 0 20px 5px #1584d3; }
@@ -663,7 +665,6 @@ ul, ol {
 @keyframes glow-y    { from { --gy: -4px; }   to { --gy: 4px; } }
 @keyframes glow-size { from { --glow: 10px; } to { --glow: 18px; } }
 
-/* Animaciones */
 @keyframes dialogAppear {
     from {
         opacity: 0;
@@ -678,6 +679,23 @@ ul, ol {
 @keyframes backdropFade {
     from { opacity: 0; }
     to { opacity: 1; }
+}
+
+.car-nitro-motorcycle {
+    animation: moto-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes moto-pulse {
+    0%, 100% {
+        box-shadow:
+            0 -8px 20px 5px rgba(155, 48, 255, 1),    /* arriba: fuerte */
+            0  8px 10px 1px rgba(155, 48, 255, 0.25); /* abajo: débil */
+    }
+    50% {
+        box-shadow:
+            0 -8px 10px 1px rgba(155, 48, 255, 0.25), /* arriba: débil */
+            0  8px 20px 5px rgba(155, 48, 255, 1);    /* abajo: fuerte */
+    }
 }
 
 #dialog-gamenotes.closing .dialog-gamenotes-content {

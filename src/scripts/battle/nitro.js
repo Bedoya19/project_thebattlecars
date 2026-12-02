@@ -62,7 +62,8 @@ export class Nitro {
             // Agrega lo que acaba de pasar en las notas
             GameNotesDisplay.addNitroNote(player, carSquare, carSquareInst);
             // Agrega la clase de estilo de nitro
-            carSquare.classList.add("car-nitro-activated");
+            //carSquare.classList.add("car-nitro-activated");
+            this.syncNitroClass(carSquareInst, true);
         } else {
             console.log("No se puede activar el nitro...");
         }

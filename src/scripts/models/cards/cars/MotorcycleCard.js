@@ -38,5 +38,5 @@ export class MotorcycleCard extends BaseCarCard {
         return CardDataCollector.motorcycleCollector(this);
     }
 
-    get carClass() { return "electric"; }
+    get carClass() { return "motorcycle"; }
 }
