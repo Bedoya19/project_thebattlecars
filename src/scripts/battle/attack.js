@@ -71,14 +71,14 @@ export class Attack {
         // Valores actuales de carga y ataque
         const attackValue = AttackValues.getSumOfAllAttackValues();
         // El valor que se resta por la resistencia de un posible nitro del carro que se le esta atacando
-        const resistanceFromAttack = carSquareInst.isNitroActive() ? parseInt(carSquareInst.nitroResistance) : 0;
+        //const resistanceFromAttack = carSquareInst.isNitroActive() ? parseInt(carSquareInst.nitroResistance) : 0;
         console.log(`Nitro activado en defensa: ${parseInt(carSquareInst.nitroResistance) !== 0}
         Resistencia: ${resistanceFromAttack}`); // Prueba rapida
 
         // Si por el aumento de ataque queda en negativo el ataque, simplemente lo cambia a 0.
         // Se pone una variable si vienen otros factores extra para evitar confundirme con ya compararlo en el ataque real
         //const attackPreliminaryValue = (attackValue + attackIncrease + attackNitroIncrease) - resistanceFromAttack;
-        const attackPreliminaryValue = (attackValue) - resistanceFromAttack;
+        const attackPreliminaryValue = (attackValue) - carSquareInst.nitroResistance;
         const attack = (attackPreliminaryValue >= 0) ? attackPreliminaryValue : 0;
         console.log(attack);
         const chargeValue = AttackValues.getCharge();

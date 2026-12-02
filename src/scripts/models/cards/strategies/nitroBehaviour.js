@@ -34,4 +34,20 @@ export class NitroBehaviour {
     isActive() {
         throw new Error(`${this.constructor.name} debe implementar isActive()`);
     }
+
+    // Getters para resistencia y ataque
+    // Para que despues lo use las respectivas clases de carros.
+    get resistance() {
+        console.log("Si no se definio resistencia, tal vez no tenga...");
+        return 0;
+    }
+
+    get attack() {
+        console.log("Si no se definio ataque, tal vez no deberia de tener...");
+        return 0;
+    }
+
+    get duration() { 
+        throw new Error(`${this.constructor.name} debe implementar duration()`);
+    }
 }

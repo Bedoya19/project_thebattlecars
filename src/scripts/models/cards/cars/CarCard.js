@@ -51,7 +51,7 @@ export class CarCard extends BaseCarCard {
 
     // Crea un objeto de GasolineNitro para que CarSquare lo use para todo el comportamiento del nitro de gasolina
     createNitroBehaviour() {
-        return new GasolineNitro(this.nitro[0], this.nitro[1]);
+        return new GasolineNitro(this.nitro[0], this.nitro[1], this.nitroBuff[0], this.nitroBuff[1]);
     }
 
     getSpecificInfo() {

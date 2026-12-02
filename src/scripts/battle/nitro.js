@@ -54,7 +54,7 @@ export class Nitro {
             console.log("Se va a activar el nitro...");
             // Cambia el valor de nitro dentro del DOM, y gasta poder
             carSquareInst.activateNitro();
-            console.log("El nitro sera activado por " + carSquareInst.nitroDuration + " turnos");
+            console.log("El nitro sera activado por " + carSquareInst.duration + " turnos");
             // Le quita el nitro al jugador que acaba de activar el nitro
             PlayerActions.removeNitroFromCar(player, carSquareInst);
             // Actualiza los valores en pantalla
@@ -70,7 +70,7 @@ export class Nitro {
 
     // Una simple funcion que sirve para revisar si el nitro puede ser activado
     static isNitroBeActivate(player, carSquare, carSquareInst) {
-        return PlayerActions.getNitroFromPlayer(player) >= carSquareInst.nitroQuantity;
+        return PlayerActions.getNitroFromPlayer(player) >= carSquareInst.nitroCost;
     }
 
     // Reduce el nitro para todos los carros activados de un jugador

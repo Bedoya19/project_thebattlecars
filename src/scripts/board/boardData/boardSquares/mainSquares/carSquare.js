@@ -35,14 +35,16 @@ export class CarSquare extends MainBoardSquare {
 
 
     // Consigue los valores de nitro (que no es necesario cambiarlas)
-    get nitroQuantity() { return this.card.nitro[0] };
-    get nitroDuration() { return this.card.nitro[1] };
-    get nitroResistance() { return this.card.nitroBuff[0] };
-    get nitroAttack() { return this.card.nitroBuff[1] };
+    //get nitroQuantity() { return this.card.nitro[0] };
+    //get nitroDuration() { return this.card.nitro[1] };
+    get nitroResistance() { return this.#nitro.resistance; };
+    get nitroAttack() { return this.#nitro.attack; };
+    get nitroCost() { return this.#nitro.cost; }
+    get duration() { return this.#nitro.duration; }
 
     isNitroManual() { return this.#nitro.isManual; }
 
-    setCurrentNitro() { this.#currentNitro = this.nitroDuration + 1 };
+    //setCurrentNitro() { this.#currentNitro = this.nitroDuration + 1 };
 
     // --- Temas del manejo de la vida y la capacidad del carro ---
     takeDamage(damage) {
@@ -93,6 +95,6 @@ export class CarSquare extends MainBoardSquare {
     }
 
     toJSON() {
-        return { ...super.toJSON(), health: this.#health, maxHealth: this.#maxHealth, currentNitro: this.#currentNitro, maxCapacity: this.#maxCapacity };
+        return { ...super.toJSON(), health: this.#health, maxHealth: this.#maxHealth, maxCapacity: this.#maxCapacity };
     }
 }

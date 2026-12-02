@@ -9,12 +9,16 @@ import { NitroBehaviour } from "../nitroBehaviour.js";
 export class GasolineNitro extends NitroBehaviour {
     #nitroQuantity;
     #nitroDuration;
+    #nitroResistance;
+    #nitroAttack;
     #currentNitro;
     
-    constructor(nitroQuantity, nitroDuration) {
+    constructor(nitroQuantity, nitroDuration, nitroResistance, nitroAttack) {
         super();
         this.#nitroQuantity = nitroQuantity;
         this.#nitroDuration = nitroDuration;
+        this.#nitroResistance = nitroResistance;
+        this.#nitroAttack = nitroAttack;
     }
 
     // Los metodos necesarios para que funcione la estrategia. 
@@ -38,4 +42,9 @@ export class GasolineNitro extends NitroBehaviour {
     isActive() {
         return this.#currentNitro > 0;
     }
+
+    // Resistencia y ataque
+    get resistance() { return this.isActive() ? this.#nitroResistance : 0; }
+    get attack() { return this.isActive() ? this.#nitroAttack : 0; }
+
 }
