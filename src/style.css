@@ -642,21 +642,26 @@ ul, ol {
     vertical-align: middle;
 }
 
-.car-nitro-electric {
-    animation: electric-orbit 1.6s linear infinite;
-}
-
 @keyframes nitro-pulse {
     0%, 100% { box-shadow: 0 0 10px 5px #1584d3; }
     50% { box-shadow: 0 0 20px 5px #1584d3; }
 }
 
-@keyframes electric-orbit {
-    0%, 100% { box-shadow: -4px -4px 14px 3px #e8d84a; }
-    25%      { box-shadow:  4px -4px 14px 3px #e8d84a; }
-    50%      { box-shadow:  4px  4px 14px 3px #e8d84a; }
-    75%      { box-shadow: -4px  4px 14px 3px #e8d84a; }
+@property --gx   { syntax: "<length>"; initial-value: 0px;  inherits: false; }
+@property --gy   { syntax: "<length>"; initial-value: 0px;  inherits: false; }
+@property --glow { syntax: "<length>"; initial-value: 14px; inherits: false; }
+
+.car-nitro-electric {
+    box-shadow: var(--gx) var(--gy) var(--glow) 3px #e8d84a;
+    animation:
+        glow-x 1.6s ease-in-out infinite alternate,
+        glow-y 1.6s ease-in-out -0.8s infinite alternate,
+        glow-size 2.3s ease-in-out infinite alternate;
 }
+
+@keyframes glow-x    { from { --gx: -4px; }   to { --gx: 4px; } }
+@keyframes glow-y    { from { --gy: -4px; }   to { --gy: 4px; } }
+@keyframes glow-size { from { --glow: 10px; } to { --glow: 18px; } }
 
 /* Animaciones */
 @keyframes dialogAppear {
