@@ -16,6 +16,7 @@ import { CardSelection } from "../game/cardSelection.js";
 import { CarCard } from "../models/cards/cars/CarCard.js";
 import { BoardSquareFactory } from "./boardData/boardSquareFactory.js";
 import { getAllWeaponSquaresFromZone, getCarSquareInst, getCarSquaresFromBoard, getWeaponSquareInst, removeCarSquareFromBoard, removeWeaponSquareFromBoard, setWeaponSquareInst } from "./boardData/boardManager.js";
+import { BaseCarCard } from "../models/cards/cars/BaseCarCard.js";
 
 export class BoardClick {
     // Cuando se hace click en una casilla de carro
@@ -56,7 +57,9 @@ export class BoardClick {
 
             // Revisa que se pueda poner la carta:
             //const validPower = MainGame.calculatePowerForAction(currentPlayer);
+            //console.log(cardInformationc.outerHTML);
             const checkCarValidation = checkBoard.checkCarSquareAvailability(carBoardPlayer, currentPlayer, carSquare);
+            console.log(checkCarValidation);
             if (checkCarValidation.ok) {
                 // El resto de los datos
 
@@ -610,7 +613,7 @@ class checkBoard {
         if (!this.checkCarSpace(carSquare))
             return { ok: false, reason: Reason.OCCUPIED, msg: "La casilla ya esta ocupada por otro carro" };
         //if (cardGeneralInformation.dataset.type !== "car")
-        if (!CardSelection.isInstanceOf(CarCard))
+        if (!CardSelection.isInstanceOf(BaseCarCard))
             return { ok: false, reason: Reason.WRONG_TYPE, msg: "..." };
         if (PlayerActions.getPowerFromPlayer(currentPlayer) < 1)   // solo lee, ya no gasta
             return { ok: false, reason: Reason.NO_POWER, msg: "Ya no se tiene poder!" };
