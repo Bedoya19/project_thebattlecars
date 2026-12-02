@@ -75,7 +75,7 @@ export class Nitro {
 
     // Reduce el nitro para todos los carros activados de un jugador
     static reduceNitroFromCarsFromPlayer(player) {
-        const carSquaresNitro = this.getCarSquaresWithNitroFromPlayer(player);
+        /* const carSquaresNitro = this.getCarSquaresWithNitroFromPlayer(player);
         console.log(carSquaresNitro);
 
         carSquaresNitro.forEach(carSquare => {
@@ -85,7 +85,18 @@ export class Nitro {
                 const carSquareDom = document.getElementById(`${player}-zone${carSquare.zone}-card-car-${carSquare.zone}`)
                 carSquareDom.classList.remove("car-nitro-activated");
             }
-        });
+        }); */
+        const carSquares = getCarSquaresFromBoard(player);
+        console.log(carSquares);
+
+        carSquares.forEach(carSquare => {
+            carSquare.reduceNitro();
+
+            if (!carSquare.isNitroActive()) {
+                const carSquareDom = document.getElementById(`${player}-zone${carSquare.zone}-card-car-${carSquare.zone}`)
+                carSquareDom.classList.remove("car-nitro-activated");
+            }
+        })
     }
 
     // Consigue todas las casillas con nitro activado.

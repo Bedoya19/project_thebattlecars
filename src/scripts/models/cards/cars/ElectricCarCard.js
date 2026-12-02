@@ -40,7 +40,7 @@ export class ElectricCarCard extends BaseCarCard {
 
     // Crea un objeto de ElectricBoost para que CarSquare se encargue del resto
     createNitroBehaviour() {
-        return new ElectricBoost(this.electricBoost[0], this.electricBoost[1]);
+        return new ElectricBoost(this.electricBoost[0], this.electricBoost[1], this.electricBoostBuff[0], this.electricBoostBuff[1]);
     }
 
     getSpecificInfo() {
