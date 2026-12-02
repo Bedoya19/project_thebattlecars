@@ -16,6 +16,7 @@ import { GameNotesDisplay } from "../display/gameNotesDisplay.js";
 import { LoadConfig } from "../game/loadConfig.js";
 import { consumeChargeWhenAttack, getChargeForUse } from "../game/chargeConfig/chargeMethodFactory.js";
 import { getCarSquareInst, getWeaponSquareInst, removeWeaponSquareFromBoard } from "../board/boardData/boardManager.js";
+import { Nitro } from "./nitro.js";
 
 export class Attack {
     // Agrgega el boton de ataque a la informacion si es del jugador indicado
@@ -148,6 +149,7 @@ export class Attack {
         if (carDestroyed) {
             // Ya quita de verdad el carro destruido en el tablero despues de usar la informacion para el metodo anterior
             // Esta funcion devuelve las armas que estaban en el carro
+            Nitro.syncNitroClass(carSquareInst, false);
             const weapons = BoardClick.removeCarOnBoard(carSquare);
             // Elimina el carro del jugador afectado, y actualiza el valor en la ventana de informacion
             //const affectedPlayer = carSquare.id.slice(0, 7);
