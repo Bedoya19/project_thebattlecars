@@ -191,7 +191,7 @@ export class BoardClick {
             console.log("No esta permitido!");
             return;
         }
-        if (!PlayerActions.spendPower(currentPlayer)) {
+        if (!PlayerActions.payForAction(currentPlayer, carSquareInst)) {
             console.log("No hay poder!");
             return;
         }

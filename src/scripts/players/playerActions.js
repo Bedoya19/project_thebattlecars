@@ -221,4 +221,9 @@ export class PlayerActions {
             DisplayCardsInDeck.showDeckOfCards(deckCards, this.getDeckFromPlayer(player, "materials"), cardInformation);
         }
     }
+
+    static payForAction(player, action, carSquareInst) {
+        if (ActionWindow.isActionFree(action, carSquareInst)) return true;
+        return this.spendPower(player);
+    }
 }

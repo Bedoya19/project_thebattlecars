@@ -68,7 +68,7 @@ export class Attack {
         if (!ActionWindow.isActionAllowed(action, attackingCarSquareInst)) return;
 
         // Gasta el poder del ataque. Si no hay, no se hace nada
-        if (!PlayerActions.spendPower(currentPlayer)) return;
+        if (!PlayerActions.payForAction(currentPlayer, action, carSquareInst)) return;
 
         ActionWindow.removeActionsAllowed(action, attackingCarSquareInst);
         ActionWindow.reduceActions();

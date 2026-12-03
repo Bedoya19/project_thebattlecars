@@ -65,4 +65,18 @@ export class ActionWindow {
         const newActions = this.#window.actions.filter(allowedAction => allowedAction !== action);
         this.#window.actions = newActions;
     }
+
+    static isActionFree(action, carSquareInst) {
+        // Si no hay nada en el window
+        if (this.#window !== null) return false;
+
+        // Si la accion esta en el las acciones
+        if (!this.#window.actions.includes(action)) return false;
+
+        // Si es el mismo carSquare
+        if (this.#window.owner !== carSquareInst) return false;
+
+        // Si las se cumplen, la accion es gratis
+        return true;
+    }
 }
