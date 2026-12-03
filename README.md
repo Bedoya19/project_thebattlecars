@@ -36,14 +36,21 @@ El corazón del juego. Las cartas de carro serán tus cartas principales y lo qu
 
 En las reglas estándares de poderes, es común que todas estas propiedades sean modificadas de forma temporal o permanente en un carro, pero en el modo estándar normal, estas propiedades no son modificables en ninguna circunstancia.
 
-##### Tipos de carros
-Los carros pueden ser de distintos tipos, que pueden servir para dar "paridad" al juego original de las cartas. Los tipos de carros son:
+##### Clases de carros
+Los carros pueden ser de distintas clases, que pueden servir para dar "paridad" al juego original de las cartas. Los tipos de carros son:
 - **Normal**: El tipo de carro normal, nada que agregar.
 - **Eléctrico**: No tiene nitro. Se recarga automáticamente a medida que avanzan los turnos, y se activa y desactiva automáticamente. En vez de la capacidad de nitro, la carta indica la cantidad de turnos que tarda en cargarse, y la duración indica la cantidad de turnos que dura activo. Empieza a cargarse en el instante en que se coloca en el tablero, y avanza al final de la ronda, igual que la duración del nitro. Tiene la ventaja de no depender de los valores de nitro: esto ayuda a tener mejoras automáticas sin la necesidad de gastar valores, y ayuda bastante en modos en donde se da poco nitro. Pero tiene la desventaja de que puede ser activado y desactivado en momentos de poca utilidad.
 - **Moto**: Su nitro se activa igual que el de un carro normal, gastando su capacidad de nitro, pero no tiene duración: cuando se le activa el nitro, dura hasta que sea destruida la moto. La ventaja es evidente, una mejora permanente a la moto. Pero tiene la desventaja de que, más allá de que requiere bastante nitro en primer lugar (evitando activar el nitro en otros carros que tal vez lo necesiten de manera más urgente), puede ser gravemente penalizada si llega a ser destruida sin haber aprovechado la mejora del nitro.
 - **Todoterreno**: Puede ser colocado en el tablero, ponerle un arma y atacar con tan solo uno de poder. El arma tiene que salir de la mano; no puede ser sacada de la pila en ese momento. No es obligatorio hacer las tres cosas, pero es la razón de ser del todoterreno. Después de atacar, no puede volver a atacar hasta que pasen los turnos de espera que indica la carta. Durante ese tiempo se puede hacer todo con él excepto atacar, y después actúa como un carro normal (sujeto a pruebas). La ventaja es obvia, 3 acciones con tan solo uno de poder. Se puede dar un ataque, generalmente fuerte, sin que el jugador enemigo pueda prepararse. La desventaja es que queda inútil por algunos turnos, haciéndolo un blanco fácil para contraataques, y en general haciéndolo una carga en el tablero.
+- EXTRA: **Carro de Doble Pilotaje (CDP)**:
 
-En un futuro podrán existir otros atributos especiales, como que sean resistentes (o vulnerables) a los otros tipos de ataque, pero para esta versión del juego será así.
+  *Entre más avances en esta competición, verás tecnología de vanguardia jamás vista en otro lugar. Pero para que te vayas acostumbrando, algunos carros fueron modificados para ser pilotados por dos personas.*
+
+  Se comporta de forma similar a un carro normal: se coloca en el tablero y se le equipan armas de la forma tradicional. Sin embargo, en el resto de acciones del juego puede ejecutar dos acciones por un solo pago de poder, una por cada piloto. Por ejemplo, puede atacar dos veces, mejorar un arma y luego atacar con ella, o activar su nitro y atacar después. A cambio, tiene un atributo adicional: Vulnerabilidad, un valor que se suma a todo el daño que reciba, incluyendo cada turno de fuego y el daño secundario de los explosivos. Cómo interactúa el nitro con la vulnerabilidad depende de cada carta. La ventaja es fuerte y clara: hacer dos acciones a la vez es muy poderoso y puede poner al enemigo en serios aprietos. Pero la vulnerabilidad lo convierte en el objetivo número uno, incluso para ataques débiles. En el lugar y el momento equivocados, no es más que carne de cañón para distraer al enemigo.
+
+  *Esta clase no da paridad con el juego físico. La idea de un carro con dos pilotos existía desde antes de empezar el desarrollo, pero sus reglas se definieron después de planear el desarrollo a corto plazo, de lo contrario, se habría incluido sin problema. Será incluida en battle-phantasm si se da la oportunidad.*
+
+Mas clases vendran en categorias superiores
 
 #### Carta de arma
 Las cartas de arma son las que te permiten atacar y destruir tus carros enemigos. También son usados por tu enemigo para destruir los tuyos. Para poder ser usados, tienen que ser colocados alrededor del carro. De esta forma, se convierte en el arma del nombre del carro. Un carro solo puede tener máximo la capacidad que tiene la carta de carro. El arma también será influenciada por el valor del aumento de ataque en todos y cada uno de sus ataques hechos, y por el valor de incremento cuando el nitro del carro este activado. Los elementos de cada carta de arma es la siguiente:
@@ -175,10 +182,10 @@ Tambien, el primer modo que se va a lograr es sin poderes, pero el objetivo sera
 El minimum viable producto ya fue, en un sentido tecnico,  logrado. Si se agregan mas cartas, el juego es perfectamente jugable. AHORA MISMO ya es perfectamente jugable. El tema es que sin mas carros es medio tedioso.
 
 #### battle-phantasm
-Este es el ultimo paso para darle "paridad" al juego fisico. Agregar los tipos carros, y los tipos de ataques. Asi, el juego fisico con el digital funcionarian de la exactama misma forma. 
+Este es el ultimo paso para darle "paridad" al juego fisico, que es la prioridad exacta. Agregar los tipos carros, y los tipos de ataques. Asi, el juego fisico con el digital funcionarian de la exactama misma forma. 
 
 battle-phantasm tiene que tener estos detalles:
-- Nuevos tipos de carros:
+- Nuevas clases de carros:
   - Electrico
   - Moto
   - Todoterreno
@@ -201,4 +208,29 @@ Después de terminar battle-phantasm, se tendrán 4 rutas para llevar el desarro
 
 Se vera después como se llevara el desarrollo del proyecto. 
 
+## PROPUESTAS PARA CATEGORÍAS SUPERIORES
+
+Las categorías superiores tardarán en llegar, pero quiero dar una idea general de lo que se viene. Todo esto sigue siendo una propuesta en planeación (el diseño de videojuegos tampoco es la prioridad de este proyecto), así que la explicación será vaga a propósito.
+
+En general, las categorías superiores tendrán menos cartas, pero más variadas, tanto en sus valores como en sus tipos. También habrá más cartas capaces de afectar o ayudar a otras.
+
+### Categoría 1
+Carros comunes y baratos que no impresionan a nadie. Armas de cartón que, por puro milagro, no se deshacen al tocarlas: son un chiste. Solo tienes carros con propiedades básicas, explosivos básicos (pequeños, hasta 50%) y algo de fuego (hasta amarillo). Lo que te falta en calidad lo tienes en cantidad, así que podrás salir adelante, pero tendrás que ser creativo para armar el mazo perfecto entre tantas opciones. 
+
+### Categoría 2
+Los carros ya no son tan baratos ni tan comunes como antes, aunque eso no es mucho decir. Los materiales ahora son de madera, pero las armas siguen siendo ridículas. Los ataques explosivos y de fuego llegan a su máximo poder. También llegan algunos carros que quizás te preguntabas por qué no estaban antes: híbridos, diésel y turbo, cada uno con sus ventajas y desventajas. Tendrás menos opciones que antes, pero lo compensan carros con propiedades mucho más interesantes.
+
+### Categoría 3
+Carros de gama media, sólidos y respetables: ya no son para burlarse. Con materiales de piedra se pueden hacer armas tradicionales: lanzas, espadas, hachas. Cada una tiene situaciones donde brilla y otras donde no es la mejor opción. Además, llegan carros mucho más pesados y más ligeros que los vistos antes, así que lo que funciona y lo que no depende mucho más de cada combinación. Tendrás que ser más inteligente al construir tu mazo y al aprovechar lo que tienes.
+
+### Categoría 4
+Los carros ya no son comunes. Quizás no son deportivos, pero sí levantan miradas en público. Con materiales de acero, las armas dejan de ser un chiste. Aquí llegan los carros exclusivos de carreras: rendimiento de punta, pero con desventajas que no los vuelven una opción automática. También llegan ataques que causan fallas directamente en los carros del oponente: taladros, sierras. Tu mazo tendrá debilidades muy notorias y difíciles de cubrir sin un mazo bien pensado o poderes fuertes.
+
+### Categoría 5
+Los carros ya son deportivos de verdad, o por lo menos de un lujo impresionante. Materiales modernos para armas modernas, y ahora sí fuertes. Tendrás acceso a carros experimentales con mecánicas extrañas, y a misiles y torpedos diseñados para destruirlos, aunque usarlos exige muchos recursos y tendrás que administrarlos con cuidado. Tus opciones serán limitadas, pero un mazo bien pensado puede ser devastador, aunque seguramente con un talón de Aquiles.
+
+### Categoría 6
+Obras maestras de la ingeniería, verdaderas joyas del automovilismo. De los materiales ni se diga: tecnología de punta, casi militar. Armas maravillosas para carros maravillosos. Y no podía faltar lo mejor de lo mejor: el F1. Sin nitro, con la resistencia ya incluida y unos atributos de solo admirar. El carro perfecto. Tu enemigo debería llorar al verlo.
+
+Pero, extrañamente, no está llorando. Al contrario, parece contento, como si tuviera un as bajo la manga... Probablemente sea un material raro o algo así.
 
