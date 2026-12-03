@@ -46,7 +46,7 @@ export class OffroadCarCard extends CarCard {
     }
 
     get entryActions() {
-        return ["placeWeapon", "attack"];
+        return ["putWeaponCard", "attack"];
     }
 
     get amountForActionWindow() {

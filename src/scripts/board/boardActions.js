@@ -167,6 +167,11 @@ export class BoardClick {
 
         console.log(weaponSquare, weaponNumber, cardSelected, weaponSquareInst);
 
+        const carSquareInst = getCarSquareInst(
+            squarePlayerAndZone["squarePlayer"],
+            Number(squarePlayerAndZone["squareZone"]) - 1
+        );
+
         // Casilla no es vacia, mostrar la informacion de la carta
         const action = "putWeaponCard";
         if (weaponSquareInst !== null) {
@@ -182,7 +187,7 @@ export class BoardClick {
             console.log("No se puede poner la carta")
             return;
         }
-        if (!ActionWindow.isActionAllowed("putWeaponCard")) {
+        if (!ActionWindow.isActionAllowed("putWeaponCard", carSquareInst)) {
             console.log("No esta permitido!");
             return;
         }
