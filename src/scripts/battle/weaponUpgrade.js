@@ -4,6 +4,7 @@ import { DisplayCardInformation } from "../display/displayCardInformation.js";
 import { GameNotesDisplay } from "../display/gameNotesDisplay.js";
 import { GameValuesDisplay } from "../display/gameValuesDisplay.js";
 import { StandarizedDocCreation } from "../display/standardDoc/standarizedDocCreation.js";
+import { ActionWindow } from "../game/actionWindow.js";
 import { LoadConfig } from "../game/loadConfig.js";
 import { StateGame } from "../game/stateGame.js";
 import { DeckUtils } from "../players/DeckUtils.js";
@@ -45,8 +46,12 @@ export class WeaponUpgrade {
     // Mejora el arma (si se puede)
     static upgradeWeapon(weaponSquare, player, weaponSquareInst) {
         //console.log(PlayerActions.getPowerFromPlayer(player));
+        const action = "upgradeWeapon";
+        if (!ActionWindow.isActionAllowed("upgradeWeapon")) return;
         if (!PlayerActions.spendPower(player)) return;
 
+        ActionWindow.removeActionsAllowed(action);
+        ActionWindow.reduceActions();
         //if (PlayerActions.getPowerFromPlayer(player) > 0) {
         const canUpgrade = CheckWeaponUpgrades.hasEnoughMaterials(player, weaponSquareInst);
 

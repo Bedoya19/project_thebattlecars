@@ -40,7 +40,20 @@ export class OffroadCarCard extends CarCard {
         return new GasolineNitro(this.nitro[0], this.nitro[1], this.nitroBuff[0], this.nitroBuff[1]);
     }
 
+    // Metodos getters para Todoterreno
     get carRepose() {
         return this.#repose;
+    }
+
+    get entryActions() {
+        return ["placeWeapon", "attack"];
+    }
+
+    get amountForActionWindow() {
+        return 2;
+    }
+
+    get needsToRemoveAllowedActions() {
+        return true;
     }
 }

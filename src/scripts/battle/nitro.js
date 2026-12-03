@@ -9,6 +9,7 @@ import { GameValuesDisplay } from "../display/gameValuesDisplay.js";
 import { GameNotesDisplay } from "../display/gameNotesDisplay.js";
 import { StateGame } from "../game/stateGame.js";
 import { getCarSquareDomFromInst, getCarSquaresFromBoard } from "../board/boardData/boardManager.js";
+import { ActionWindow } from "../game/actionWindow.js";
 
 export class Nitro {
     // Agrega el boton de activar nitro
@@ -47,8 +48,14 @@ export class Nitro {
     static activateNitro(player, carSquare, carSquareInst) {
         console.log(carSquare);
 
+        const action = "activateNitro";
+        if (!ActionWindow.isActionAllowed(action, carSquareInst)) return;
         // Revisa que tenga el suficiente poder, si es asi, gasta
         if (!PlayerActions.spendPower(player)) return;
+
+        ActionWindow.removeActionsAllowed(action, carSquareInst);
+        ActionWindow.reduceActions();
+
 
         if (this.isNitroBeActivate(player, carSquare, carSquareInst)) {
             console.log("Se va a activar el nitro...");

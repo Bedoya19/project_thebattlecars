@@ -14,6 +14,7 @@ import { GameNotesDisplay } from "../display/gameNotesDisplay.js";
 import { DeckUtils } from "./DeckUtils.js";
 import { StateGame } from "../game/stateGame.js";
 import { CarSquare } from "../board/boardData/boardSquares/mainSquares/carSquare.js";
+import { ActionWindow } from "../game/actionWindow.js";
 
 // Clase que va a hacer todo
 export class PlayerActions {
@@ -162,10 +163,13 @@ export class PlayerActions {
             console.log("Ya no hay cartas para sacar!");
             return;
         }
+        if (!ActionWindow.isActionAllowed("drawCards")) return;
         // Revisa el poder
         if (!this.spendPower(player)) {
             return;
         }
+        ActionWindow.removeActionsAllowed("drawCards");
+        ActionWindow.reduceActions();
         let actualCardsDrawn = 0;
         for (let i = 0; i < quantity; i++) {
             actualCardsDrawn++;

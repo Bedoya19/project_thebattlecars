@@ -17,6 +17,7 @@ import { LoadConfig } from "../game/loadConfig.js";
 import { consumeChargeWhenAttack, getChargeForUse } from "../game/chargeConfig/chargeMethodFactory.js";
 import { getCarSquareInst, getWeaponSquareInst, removeWeaponSquareFromBoard } from "../board/boardData/boardManager.js";
 import { Nitro } from "./nitro.js";
+import { ActionWindow } from "../game/actionWindow.js";
 
 export class Attack {
     // Agrgega el boton de ataque a la informacion si es del jugador indicado
@@ -62,13 +63,20 @@ export class Attack {
         // Revisa si el carro esta en reposo, sino, no hace nada
         if (attackingCarSquareInst.isInRepose()) return;
 
+        // Lo mismo si la accion no esta permitida
+        const action = "attack";
+        if (!ActionWindow.isActionAllowed(action, attackingCarSquareInst)) return;
+
         // Gasta el poder del ataque. Si no hay, no se hace nada
         if (!PlayerActions.spendPower(currentPlayer)) return;
 
+        ActionWindow.removeActionsAllowed(action, attackingCarSquareInst);
+        ActionWindow.reduceActions();
         // Jugador afectado (movido para usarse en otras funciones)
         const affectedPlayer = carSquare.id.slice(0, 7);
 
         // Objeto de la casilla de carro
+        //if (!ActionWindow.isActionAllowed("putCarCard")) return;
         const carZone = Number(carSquare.id.slice(23)); // No se si poner en algun lado esto porque JAMAS me acuerdo como es eso en memoria
         const carSquareInst = getCarSquareInst(affectedPlayer, (carZone - 1));
 
@@ -91,8 +99,9 @@ export class Attack {
         const currentCarHealth = carSquareInst.health;
         //carSquare.dataset.health -= attack;
         carSquareInst.takeDamage(attack);
-        // Inicia reposo
+        // Inicia reposo y cierra la ventana de acciones (temporal este ultimo)
         attackingCarSquareInst.startRepose();
+        //ActionWindow.closeActionWindow();
         const afterAttackCarHealth = carSquareInst.health;
         // Revisa si el carro quedo destruid
         if (carSquareInst.isDestroyed()) {

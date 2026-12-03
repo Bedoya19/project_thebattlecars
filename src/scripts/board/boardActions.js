@@ -17,6 +17,7 @@ import { CarCard } from "../models/cards/cars/CarCard.js";
 import { BoardSquareFactory } from "./boardData/boardSquareFactory.js";
 import { getAllWeaponSquaresFromZone, getCarSquareInst, getCarSquaresFromBoard, getWeaponSquareInst, removeCarSquareFromBoard, removeWeaponSquareFromBoard, setWeaponSquareInst } from "./boardData/boardManager.js";
 import { BaseCarCard } from "../models/cards/cars/BaseCarCard.js";
+import { ActionWindow } from "../game/actionWindow.js";
 
 export class BoardClick {
     // Cuando se hace click en una casilla de carro
@@ -68,11 +69,17 @@ export class BoardClick {
                 //const cardObj = JSON.parse(cardGeneralInformation.dataset.card);
                 const cardObj = JSON.parse(carCard.convertCarCardToJSON());
                 console.log(cardObj);
-
+                const action = "putCarCard";
+                if (!ActionWindow.isActionAllowed(action)) return;
                 if (!PlayerActions.spendPower(currentPlayer)) return;
+
+                ActionWindow.removeActionsAllowed(action);
+                ActionWindow.reduceActions();
 
                 // Agrega la carta al tablero
                 const carSquareInst = BoardSquareFactory.createCarSquare(carCard, currentPlayer, (carZone - 1));
+                // Abre el ActionWindow (si aplica)
+                ActionWindow.openActionWindow(carSquareInst);
                 console.log(carSquareInst);
                 this.putCarOnBoard(carSquare, cardObj);
                 // Elimina la carta del deck
@@ -161,6 +168,7 @@ export class BoardClick {
         console.log(weaponSquare, weaponNumber, cardSelected, weaponSquareInst);
 
         // Casilla no es vacia, mostrar la informacion de la carta
+        const action = "putWeaponCard";
         if (weaponSquareInst !== null) {
             DisplayCardInformation.displayWeaponCardInformationBoard(cardInformation, weaponSquare, weaponSquareInst);
             return
@@ -174,10 +182,17 @@ export class BoardClick {
             console.log("No se puede poner la carta")
             return;
         }
+        if (!ActionWindow.isActionAllowed("putWeaponCard")) {
+            console.log("No esta permitido!");
+            return;
+        }
         if (!PlayerActions.spendPower(currentPlayer)) {
             console.log("No hay poder!");
             return;
         }
+
+        ActionWindow.removeActionsAllowed(action);
+        ActionWindow.reduceActions();
 
         // Crea la casilla de carro (metodo aparte)
         BoardClick.createWeaponCard(weaponSquare, cardSelected, currentPlayer, squarePlayerAndZone["squareZone"], weaponNumber);

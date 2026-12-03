@@ -9,6 +9,7 @@ import { BoardClick } from "../board/boardActions.js";
 import { board } from "../board/boardData/boardManager.js";
 import { DisplayCardsInDeck } from "../display/deckDisplay.js";
 import { StandarizedDocCreation } from "../display/standardDoc/standarizedDocCreation.js";
+import { ActionWindow } from "./actionWindow.js";
 
 export class StateGame {
     // - Variables del estado del juego -
@@ -19,6 +20,9 @@ export class StateGame {
     // Rondas y turnos actuales en el juego
     static #round = 1;
     static #turn = 1;
+
+    // Para carros que pueden hacer multiples acciones con solo un poder
+    static #actionWindow;
 
     // Getters de la informacion
     static getCarsPlayers1() {
@@ -51,6 +55,7 @@ export class StateGame {
     // 2: Siguiente ronda y siguiente turno
     // (Esto va a ser manejado por (probablemente) mainGame.js)
     static nextRound() {
+        ActionWindow.closeActionWindow();
         // Siempre avanza a la siguiente ronda
         ++this.#round;
         // Si la ronda es impar, avanza al siguiente turno, sino es asi, no hace nada peculiar (por ahora)
