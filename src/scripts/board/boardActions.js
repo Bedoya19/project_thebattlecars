@@ -191,7 +191,7 @@ export class BoardClick {
             console.log("No esta permitido!");
             return;
         }
-        if (!PlayerActions.payForAction(currentPlayer, carSquareInst)) {
+        if (!PlayerActions.payForAction(currentPlayer, action, carSquareInst)) {
             console.log("No hay poder!");
             return;
         }
@@ -722,13 +722,14 @@ class checkBoard {
 
     // Revisa que si se pueda poner una carta de arma en el tablero en una casilla en especifico
     static checkWeaponSquareAvailability(weaponSquare, boardPlayer, currentPlayer, cardGeneralInformation) {
+        const carSquareInst = getCarSquareInst(currentPlayer, Number(weaponSquare.id.slice(12, 13)) - 1);
         if (!this.checkPlayer(boardPlayer, currentPlayer))
             return { ok: false, reason: Reason.OTHER_PLAYER, msg: "La casilla es del otro jugador!" };
         if (!this.checkWeaponSpace(weaponSquare))
             return { ok: false, reason: Reason.OCCUPIED, msg: "La casilla ya esta ocupada por otro carro" };
         if (!CardSelection.isInstanceOf(WeaponCard))
             return { ok: false, reason: Reason.WRONG_TYPE, msg: "La casilla es la incorrecta!" };
-        if (PlayerActions.getPowerFromPlayer(currentPlayer) < 1)   // solo lee, ya no gasta
+        if (!PlayerActions.canPayForAction(currentPlayer, "putWeaponCard", carSquareInst))   // solo lee, ya no gasta
             return { ok: false, reason: Reason.NO_POWER, msg: "Ya no se tiene poder!" };
         if (!this.checkForCarCapacity(currentPlayer, weaponSquare.id.slice(12, 13)))
             return { ok: false, reason: Reason.NO_CAPACITY, msg: "El carro no tiene suficiente capacidad para otra arma" };

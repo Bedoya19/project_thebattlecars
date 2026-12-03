@@ -226,4 +226,10 @@ export class PlayerActions {
         if (ActionWindow.isActionFree(action, carSquareInst)) return true;
         return this.spendPower(player);
     }
+
+    // Identica a la anterior, pero no cobra nada
+    static canPayForAction(player, action, carSquareInst) {
+        if (ActionWindow.isActionFree(action, carSquareInst)) return true;
+        return this.getPowerFromPlayer(player) >= 1;
+    }
 }

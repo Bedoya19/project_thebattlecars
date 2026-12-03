@@ -13,7 +13,7 @@ export class ActionWindow {
         if (carSquareInst.card.entryActions !== null) {
             this.#window = {
                 owner: carSquareInst,
-                actions: carSquareInst.entryActions
+                actions: carSquareInst.card.entryActions
             };
             this.#amountOfActions = carSquareInst.card.amountForActionWindow;
             this.#removeActions = carSquareInst.card.needsToRemoveAllowedActions
@@ -23,6 +23,8 @@ export class ActionWindow {
     // Cierra lo que puede hacer
     static closeActionWindow() {
         this.#window = null;
+        this.#amountOfActions = 0;
+        this.#removeActions = false;
     }
 
     static reduceActions() {
@@ -60,7 +62,7 @@ export class ActionWindow {
 
     // Elimina alguna de las acciones permitidas (esto es para evitar que se hagan cosas ilegales, como poner dos armas en un todoterreno)
     static removeActionsAllowed(action) {
-        if (!this.#removeActions) return;
+        if (this.#window === null || !this.#removeActions) return;
 
         const newActions = this.#window.actions.filter(allowedAction => allowedAction !== action);
         this.#window.actions = newActions;
@@ -68,7 +70,7 @@ export class ActionWindow {
 
     static isActionFree(action, carSquareInst) {
         // Si no hay nada en el window
-        if (this.#window !== null) return false;
+        if (this.#window === null) return false;
 
         // Si la accion esta en el las acciones
         if (!this.#window.actions.includes(action)) return false;

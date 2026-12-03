@@ -68,7 +68,7 @@ export class Attack {
         if (!ActionWindow.isActionAllowed(action, attackingCarSquareInst)) return;
 
         // Gasta el poder del ataque. Si no hay, no se hace nada
-        if (!PlayerActions.payForAction(currentPlayer, action, carSquareInst)) return;
+        if (!PlayerActions.payForAction(currentPlayer, action, attackingCarSquareInst)) return;
 
         ActionWindow.removeActionsAllowed(action, attackingCarSquareInst);
         ActionWindow.reduceActions();
@@ -184,7 +184,8 @@ export class Attack {
 
     // Prepara todo para atacar
     static prepareForAttack(weaponSquare, player, zoneNumber, squareNumber, weaponSquareInst) {
-        if (PlayerActions.getPowerFromPlayer(player) <= 0) {
+        const carSquareInst = getCarSquareInst(weaponSquareInst.player, weaponSquareInst.zone - 1);
+        if (!PlayerActions.canPayForAction(player, "attack", carSquareInst)) {
             // Avisar al usuario despues
             console.log("Sin poder requerido");
             //const weaponPosData = weaponSquare.getBoundingClientRect().toJSON();
