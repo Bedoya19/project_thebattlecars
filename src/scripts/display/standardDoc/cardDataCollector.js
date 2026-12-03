@@ -78,7 +78,7 @@ export class CardDataCollector {
     // El objeto para un carro clase todoterreno
     static offroadCarCollector(card) {
         const data = CardDataCollector.normalCarCollector(card);
-        data.mainStats.push({ stat: "Reposo", value: card.repose });
+        data.mainStats.push({ stat: "Reposo", value: card.carRepose });
         data.identificators = {
             mainId: "car-selected-offroad-nitro",
             mainStatsId: "car-selected-offroad-nitro-amount",

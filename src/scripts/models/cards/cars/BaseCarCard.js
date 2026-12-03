@@ -49,4 +49,9 @@ export class BaseCarCard extends Card {
         const carData = await this.loadCarDataFromJSON(category, index);
         return this.convertCarJSON(carData);
     }
+
+    get repose() { 
+        // Devuelve el posible reposo
+        return 0;
+    }
 }

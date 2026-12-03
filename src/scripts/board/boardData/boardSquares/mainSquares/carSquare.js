@@ -13,6 +13,7 @@ export class CarSquare extends MainBoardSquare {
     #maxCapacity;
     #currentNitro;
     #nitro;
+    #repose;
 
     // Toca poner por aqui Object.freeze() para evitar errores
     constructor(card, player, zone) {
@@ -23,6 +24,7 @@ export class CarSquare extends MainBoardSquare {
         this.#maxCapacity = card.capacity;
         this.#currentNitro = 0;
         this.#nitro = card.createNitroBehaviour();
+        this.#repose = 0;
     }
 
     // Los getters de los datos de las cartas de carros
@@ -96,5 +98,20 @@ export class CarSquare extends MainBoardSquare {
 
     toJSON() {
         return { ...super.toJSON(), health: this.#health, maxHealth: this.#maxHealth, maxCapacity: this.#maxCapacity };
+    }
+
+    // Funciones de reposo (para el todoterreno)
+    startRepose() {
+        this.#repose = (this.card.carRepose > 0) ? (this.card.carRepose + 1) : 0;
+    }
+
+    isInRepose() {
+        return this.#repose > 0;
+    }
+
+    reduceRepose() {
+        if (this.#repose > 0) {
+            this.#repose--;
+        }
     }
 }

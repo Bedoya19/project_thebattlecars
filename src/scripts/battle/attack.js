@@ -50,9 +50,6 @@ export class Attack {
         // Jugador actual
         const currentPlayer = StateGame.getCurrentPlayer();
 
-        // Gasta el poder del ataque. Si no hay, no se hace nada
-        if (!PlayerActions.spendPower(currentPlayer)) return;
-
         // Carro atacante (movido para usarse antes)
         const weaponSquare = document.getElementById(`${currentPlayer}-zone${AttackValues.getZone()}-card-weapon-${AttackValues.getSquareNumber()}`);
         const attackingCarSquare = BoardClick.getCarSquareFromWeaponSquare(weaponSquare);
@@ -61,6 +58,12 @@ export class Attack {
         // (Uso ParseInt porque ya se los trucos que JS me sacara si no lo hago)
         const weaponSquareInst = getWeaponSquareInst(currentPlayer, parseInt(AttackValues.getZone()) - 1, parseInt(AttackValues.getSquareNumber()) - 1)
         const attackingCarSquareInst = getCarSquareInst(weaponSquareInst.player, weaponSquareInst.zone - 1);
+
+        // Revisa si el carro esta en reposo, sino, no hace nada
+        if (attackingCarSquareInst.isInRepose()) return;
+
+        // Gasta el poder del ataque. Si no hay, no se hace nada
+        if (!PlayerActions.spendPower(currentPlayer)) return;
 
         // Jugador afectado (movido para usarse en otras funciones)
         const affectedPlayer = carSquare.id.slice(0, 7);
@@ -88,6 +91,8 @@ export class Attack {
         const currentCarHealth = carSquareInst.health;
         //carSquare.dataset.health -= attack;
         carSquareInst.takeDamage(attack);
+        // Inicia reposo
+        attackingCarSquareInst.startRepose();
         const afterAttackCarHealth = carSquareInst.health;
         // Revisa si el carro quedo destruid
         if (carSquareInst.isDestroyed()) {

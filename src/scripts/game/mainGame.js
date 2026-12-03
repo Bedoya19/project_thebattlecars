@@ -15,6 +15,7 @@ import { DisplayCardInformation } from "../display/displayCardInformation.js";
 import { Nitro } from "../battle/nitro.js";
 import { chargeToNextRound, startNextTurn } from "./chargeConfig/chargeMethodFactory.js";
 import { LoadConfig } from "./loadConfig.js";
+import { reduceReposeFromAllCars } from "../board/boardData/boardManager.js";
 
 // Como lo ha sido siempre en este proyecto, se va a crear una clase
 // En general ha sido asi en todo el proyecto para facilitar la importacion y exportacion de funciones hacia
@@ -45,6 +46,8 @@ export class MainGame {
         // Anterior jugador, esto es para el nitro (un cambio de balanceo)
         const oldPlayer = StateGame.getCurrentPlayer();
         Nitro.reduceNitroFromCarsFromPlayer(oldPlayer);
+        // Reduce el reposo de todos los carros
+        reduceReposeFromAllCars(oldPlayer);
         // Cambia de jugadores
         this.changePlayers();
         // Va a la siguiente ronda

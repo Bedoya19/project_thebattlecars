@@ -94,6 +94,14 @@ export function getCarSquareDomFromInst(carSquareInst) {
     return document.getElementById(`${carSquareInst.player}-zone${carSquareInst.zone}-card-car-${carSquareInst.zone}`);
 }
 
+// Reduce el repose de todos los carros
+export function reduceReposeFromAllCars(player) {
+    console.log(player);
+    const carSquares = getCarSquaresFromBoard(player);
+    for (let carSquare of carSquares) {
+        carSquare.reduceRepose();
+    }
+}
 
 createZonesToPlayer("player1");
 createZonesToPlayer("player2");
