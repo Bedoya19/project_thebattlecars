@@ -47,15 +47,12 @@ export class OffroadCarCard extends CarCard {
         return this.#repose;
     }
 
-    get entryActions() {
-        return ["putWeaponCard", "attack"];
-    }
-
-    get amountForActionWindow() {
-        return 2;
-    }
-
-    get needsToRemoveAllowedActions() {
-        return true;
+    get actionWindowConfig() {
+        return {
+            actions: ["putWeaponCard", "attack"],
+            amount: 2,
+            removeUsed: true,
+            message: "..."
+        };
     }
 }

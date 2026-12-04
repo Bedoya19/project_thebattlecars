@@ -55,16 +55,7 @@ export class BaseCarCard extends Card {
         return 0;
     }
 
-    get entryActions() {
+    get actionWindowConfig() {
         return null;
-    }
-
-    // Tecnicamente 0, pero es para la ventana de acciones
-    get amountForActionWindow() {
-        return 0;
-    }
-
-    get needsToRemoveAllowedActions() {
-        return false;
     }
 }

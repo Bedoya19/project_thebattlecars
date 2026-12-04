@@ -10,14 +10,15 @@ export class ActionWindow {
 
     // Define lo que puede hacer
     static openActionWindow(carSquareInst) {
-        if (carSquareInst.card.entryActions !== null) {
-            this.#window = {
-                owner: carSquareInst,
-                actions: carSquareInst.card.entryActions
-            };
-            this.#amountOfActions = carSquareInst.card.amountForActionWindow;
-            this.#removeActions = carSquareInst.card.needsToRemoveAllowedActions
-        }
+        const config = carSquareInst.card.actionWindowConfig;
+        if (config === null) return;
+        
+        this.#window = {
+            owner: carSquareInst,
+            actions: [...config.actions]
+        };
+        this.#amountOfActions = config.amount;
+        this.#removeActions = config.removeUsed;
     }
 
     // Cierra lo que puede hacer
