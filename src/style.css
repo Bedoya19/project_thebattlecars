@@ -522,6 +522,30 @@ img.image-board {
     border: 2px solid #e73f3f;
     box-shadow: 0 0 12px #e73f3f;
 }
+
+.attack-button.action-free.action-offroad {
+    background-color: #062709;
+    border: 2px solid #126919;
+    color: var(--texto-carta-seleccionada);
+    padding: 1px 5px;
+    cursor: pointer;
+    box-shadow: 0 0 10px 2px #ffffff;
+}
+
+.attack-button.action-free.action-offroad:hover {
+    background-color: #126919;
+    border-color: #22c55e;
+    color: #ffffff;
+    box-shadow: 0 0 12px 3px #22c55e;
+}
+
+.attack-button.action-free.action-offroad:active {
+    background-color: #22c55e;
+    border-color: #22c55e;
+    color: #000000;
+    box-shadow: 0 0 16px 4px #22c55e;
+}
+
 .nitro-button {
     background-color: #082d46;
     border: 3px solid #6d96c6;

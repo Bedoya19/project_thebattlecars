@@ -33,6 +33,10 @@ export class Attack {
                 }
             );
             button.innerText = "Atacar";
+            const carSquare = getCarSquareInst(weaponSquareInst.player, weaponSquareInst.zone - 1);
+            if (ActionWindow.isActionFree("attack", carSquare)) {
+                button.classList.add("action-free", `action-${carSquare.card.carClass}`);
+            }
             button.addEventListener("click", () => { this.prepareForAttack(weaponSquare, player, zoneNumber, squareNumber, weaponSquareInst) })
             return button;
         } else {
