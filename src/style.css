@@ -646,7 +646,7 @@ ul, ol {
 
 @keyframes nitro-pulse {
     0%, 100% { box-shadow: 0 0 10px 5px #1584d3; }
-    50% { box-shadow: 0 0 20px 5px #1584d3; }
+    50%      { box-shadow: 0 0 20px 5px #1584d3; }
 }
 
 @property --gx   { syntax: "<length>"; initial-value: 0px;  inherits: false; }
@@ -696,6 +696,15 @@ ul, ol {
             0 -8px 10px 1px rgba(155, 48, 255, 0.25), /* arriba: débil */
             0  8px 20px 5px rgba(155, 48, 255, 1);    /* abajo: fuerte */
     }
+}
+
+.car-nitro-offroad {
+    animation: offroad-pulse 1s ease-in-out infinite;
+}
+
+@keyframes offroad-pulse {
+    0%, 100% { box-shadow: 0 0 11px 6px #199547; }
+    50%      { box-shadow: 0 0 22px 7px #199547; }
 }
 
 #dialog-gamenotes.closing .dialog-gamenotes-content {

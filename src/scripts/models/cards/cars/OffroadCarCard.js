@@ -40,6 +40,8 @@ export class OffroadCarCard extends CarCard {
         return new GasolineNitro(this.nitro[0], this.nitro[1], this.nitroBuff[0], this.nitroBuff[1]);
     }
 
+    get carClass() { return "offroad"; }
+
     // Metodos getters para Todoterreno
     get carRepose() {
         return this.#repose;
