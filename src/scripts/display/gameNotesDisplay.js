@@ -13,6 +13,7 @@ import { NitroMessages } from "../log/nitroMessages.js";
 // Importar las funciones del guardado de notas en un lugar establecido.
 import { addNote } from "../log/gameNotesLog.js";
 import { getNotes } from "../log/gameNotesLog.js";
+import { SpecialCarMessages } from "../log/specialCarMessages.js";
 
 //export class GameStatsDisplay {
 export class GameNotesDisplay{
@@ -152,5 +153,12 @@ export class GameNotesDisplay{
     // Nota sobre electrico potenciado
     static addElectricBoostNote(player, carSquareInst) {
         this.addTurnNote(NitroMessages.electricBoostActivated(player, carSquareInst));
+    }
+
+    // Nota adicional que puede mandar un carro
+    static addAdditionalCarNote(carSquareInst) {
+        if (carSquareInst.actionWindowConfig !== null) {
+            this.addTurnNote(SpecialCarMessages.getAditionalMessage(carSquareInst));
+        }
     }
 }

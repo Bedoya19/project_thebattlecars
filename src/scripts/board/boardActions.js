@@ -98,7 +98,9 @@ export class BoardClick {
                     carSquare,
                     carSquareInst
                 );
+                // Agrega las notas necesarias
                 GameNotesDisplay.carOnBoardTurnNotes(squarePlayer, carSquare.id.slice(23), cardObj.name);
+                GameNotesDisplay.addAdditionalCarNote(carSquareInst);
                 this.removeValidCarSquare();
             } else {
                 CardSelection.clean();

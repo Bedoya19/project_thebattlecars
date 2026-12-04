@@ -52,7 +52,7 @@ export class OffroadCarCard extends CarCard {
             actions: ["putWeaponCard", "attack"],
             amount: 2,
             removeUsed: true,
-            message: "..."
+            message: "¡Y espera! ¡Este todoterreno le puedes poner YA una carta de arma y atacar con esa arma!"
         };
     }
 }
