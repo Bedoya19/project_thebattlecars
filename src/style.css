@@ -298,10 +298,7 @@ body {
     animation: deck-sweep 3.5s linear infinite;
 }
 
-@keyframes deck-sweep {
-    0%   { background-position-x: 0; }
-    100% { background-position-x: 300%; }
-}
+
 .deck-card, img {
     height: var(--tamaño-cartas-deck);
     width: auto;
@@ -584,6 +581,43 @@ img.image-board {
     pointer-events: none;
     box-shadow: none;
 }
+.nitro-button.nitro-button-motorcycle:not(:disabled) {
+    --moto-fill: #2a0b45;
+    border: 3px solid transparent;
+    background-image:
+        linear-gradient(var(--moto-fill), var(--moto-fill)),
+        linear-gradient(90deg in oklab, #4a1d73 0%, #c77dff 50%, #4a1d73 100%);
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    background-size: 100% 100%, 150% 100%;
+    animation: moto-border-sweep 2s linear infinite;
+}
+.nitro-button.nitro-button-motorcycle:not(:disabled):hover {
+    --moto-fill: #4a1d73;
+}
+.nitro-button.nitro-button-motorcycle:not(:disabled):active {
+    --moto-fill: #9b30ff;
+    box-shadow: 0 0 15px #9b30ff;
+}
+
+@keyframes moto-border-sweep {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: 0 0, 300% 0; }
+}
+
+.nitro-button.nitro-button-offroad:not(:disabled) {
+    background-color: #0b3a12;
+    border-color: #22c55e;
+}
+.nitro-button.nitro-button-offroad:not(:disabled):hover {
+    background-color: #1a5c22;
+}
+.nitro-button.nitro-button-offroad:not(:disabled):active {
+    background-color: #22c55e;
+    border-color: #126919;
+    box-shadow: 0 0 15px #22c55e;
+}
+
 .button-weapon {
     margin: 0 2px;
     padding: 1px 5px;
@@ -761,4 +795,9 @@ ul, ol {
 @keyframes backdropFadeOut {
     from { opacity: 1; }
     to { opacity: 0; }
+}
+
+@keyframes deck-sweep {
+    0%   { background-position-x: 0; }
+    100% { background-position-x: 300%; }
 }

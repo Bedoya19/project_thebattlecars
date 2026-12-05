@@ -157,7 +157,10 @@ export class GameNotesDisplay{
 
     // Nota adicional que puede mandar un carro
     static addAdditionalCarNote(carSquareInst) {
-        if (carSquareInst.actionWindowConfig !== null) {
+        // Si no hay ventana de accion, se salta la nota
+        const config = carSquareInst.card.actionWindowConfig;
+        if (config === null) return;
+        if (carSquareInst.card.actionWindowConfig !== null) {
             this.addTurnNote(SpecialCarMessages.getAditionalMessage(carSquareInst));
         }
     }

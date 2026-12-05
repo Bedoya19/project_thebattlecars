@@ -40,6 +40,8 @@ export class Nitro {
             if (!this.isNitroBeActivate(player, carSquare, carSquareInst)) {
                 button.disabled = true;
             }
+            // Agrega clase dependiendo de la clase de carro
+            button.classList.add(`nitro-button-${carSquareInst.card.carClass}`);
             return button;
         } else {
             return document.createElement("div");
