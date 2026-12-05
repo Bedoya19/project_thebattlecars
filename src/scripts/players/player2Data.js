@@ -31,7 +31,7 @@ const materialCard6 = await MaterialCard.loadMaterialObjectFromJSON("category1",
 const materialCard1_3 = await MaterialCard.loadMaterialObjectFromJSON("category1", 7);
 
 export const decksP2 = {
-    "cars": [carCard1, carCard1, carCard1, carCard1, carCard4],
+    "cars": [carCard1, carCard1, carCard1, carCard4, carCard4],
     "weapons": [weaponCard1, weaponCard2, weaponCard3],
     "weapons_pile": [
         weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1,

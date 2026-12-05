@@ -383,6 +383,10 @@ img.image-board {
     border: 3px dotted #c7cdd0;
 }
 
+.weapon-square-valid.weapon-square-valid-specific-offroad {
+    border: 3px double #33c446;
+}
+
 .card-board-weapon-player1:hover {
     background-color: #686868;
 }

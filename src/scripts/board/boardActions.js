@@ -569,11 +569,20 @@ export class BoardClick {
                 const squarePlayer = carSquare.id.slice(0, 7);
                 const squareZone = carSquare.id.slice(23);
                 const validZoneSquares = checkBoard.showValidSquaresByZone(carSquare, carSquare.id.slice(0, 7), carSquare.id.slice(23));
+                
                 if (!validZoneSquares) {
                     console.log("No tiene capacidad el carro!");
                     continue;
                 }
-                this.styleValidWeaponSquares(validZoneSquares);
+
+                const carSquareInst = getCarSquareInst(player, carZone - 1);
+                if (!ActionWindow.isActionAllowed("putWeaponCard", carSquareInst)) continue;
+
+                if (ActionWindow.isActionFree("putWeaponCard", carSquareInst)) {
+                    this.styleSpecificValidWeaponSquares(validZoneSquares, carSquareInst.card.carClass);
+                } else {
+                    this.styleValidWeaponSquares(validZoneSquares);
+                }
             }
         }
         //console.log(carSquares);
@@ -582,6 +591,10 @@ export class BoardClick {
     // Pone el estilo de seleccion a las casillas de arma
     static styleValidWeaponSquares(weaponSquares) {
         weaponSquares.forEach(weaponSquare => weaponSquare.classList.add("weapon-square-valid"));
+    }
+
+    static styleSpecificValidWeaponSquares(weaponSquares, carClass) {
+        weaponSquares.forEach(weaponSquare => weaponSquare.classList.add("weapon-square-valid", `weapon-square-valid-specific-${carClass}`));
     }
 
     // Quita la seleccion de casillas validas para armas
