@@ -1,5 +1,6 @@
 import { BoardClick } from "../board/boardActions.js";
 import { getCarSquareInst } from "../board/boardData/boardManager.js";
+import { ActionWindowDisplay } from "../display/ActionWindowDisplay.js";
 import { DisplayCardInformation } from "../display/displayCardInformation.js";
 import { GameNotesDisplay } from "../display/gameNotesDisplay.js";
 import { GameValuesDisplay } from "../display/gameValuesDisplay.js";
@@ -50,8 +51,10 @@ export class WeaponUpgrade {
         if (!ActionWindow.isActionAllowed("upgradeWeapon")) return;
         if (!PlayerActions.spendPower(player)) return;
 
+        // Esto toca ponerlo en algun metodo tarde o temprano
         ActionWindow.removeActionsAllowed(action);
         ActionWindow.reduceActions();
+        ActionWindowDisplay.sync();
         //if (PlayerActions.getPowerFromPlayer(player) > 0) {
         const canUpgrade = CheckWeaponUpgrades.hasEnoughMaterials(player, weaponSquareInst);
 

@@ -292,6 +292,16 @@ body {
     align-items: center;
     overflow-y: auto;
 }
+#deck-cards.deck-highlight {
+    background: linear-gradient(90deg in oklab, #0f3d14 0%, #2f7d3a 50%, #0f3d14 100%);
+    background-size: 150% 100%;
+    animation: deck-sweep 3.5s linear infinite;
+}
+
+@keyframes deck-sweep {
+    0%   { background-position-x: 0; }
+    100% { background-position-x: 300%; }
+}
 .deck-card, img {
     height: var(--tamaño-cartas-deck);
     width: auto;

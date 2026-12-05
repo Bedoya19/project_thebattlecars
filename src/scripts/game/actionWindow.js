@@ -82,4 +82,9 @@ export class ActionWindow {
         // Si las se cumplen, la accion es gratis
         return true;
     }
+
+    // Revisa que exista una ventana y que se permita hacer la accion correspondiente
+    static includesAction(action) {
+        return this.#window !== null && this.#window.actions.includes(action);
+    }
 }

@@ -18,6 +18,7 @@ import { consumeChargeWhenAttack, getChargeForUse } from "../game/chargeConfig/c
 import { getCarSquareInst, getWeaponSquareInst, removeWeaponSquareFromBoard } from "../board/boardData/boardManager.js";
 import { Nitro } from "./nitro.js";
 import { ActionWindow } from "../game/actionWindow.js";
+import { ActionWindowDisplay } from "../display/ActionWindowDisplay.js";
 
 export class Attack {
     // Agrgega el boton de ataque a la informacion si es del jugador indicado
@@ -76,6 +77,7 @@ export class Attack {
 
         ActionWindow.removeActionsAllowed(action, attackingCarSquareInst);
         ActionWindow.reduceActions();
+        ActionWindowDisplay.sync();
         // Jugador afectado (movido para usarse en otras funciones)
         const affectedPlayer = carSquare.id.slice(0, 7);
 

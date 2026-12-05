@@ -16,6 +16,7 @@ import { Nitro } from "../battle/nitro.js";
 import { chargeToNextRound, startNextTurn } from "./chargeConfig/chargeMethodFactory.js";
 import { LoadConfig } from "./loadConfig.js";
 import { reduceReposeFromAllCars } from "../board/boardData/boardManager.js";
+import { ActionWindowDisplay } from "../display/ActionWindowDisplay.js";
 
 // Como lo ha sido siempre en este proyecto, se va a crear una clase
 // En general ha sido asi en todo el proyecto para facilitar la importacion y exportacion de funciones hacia
@@ -36,7 +37,6 @@ export class MainGame {
         const deckIcon = document.getElementById("deck-icon-current");
         const deckCards = document.getElementById("deck-cards");
         const cardInformation = document.getElementById("card-selected-information");
-        deckCards.innerHTML = "";
         const newPlayer = StateGame.getCurrentPlayer();
         DisplayCardsInDeck.changeSpecificDeck(deckCards, deckIcon, cardInformation, newPlayer, "cars");
     }
@@ -52,6 +52,9 @@ export class MainGame {
         this.changePlayers();
         // Va a la siguiente ronda
         const stateRound = StateGame.nextRound();
+
+        ActionWindowDisplay.sync();
+
         // Actualiza solo la ronda o el turno dependiendo de lo que devuelve stateRound
         if (stateRound[0] === 1) {
             GameInformationDisplay.updateCurrentRound();

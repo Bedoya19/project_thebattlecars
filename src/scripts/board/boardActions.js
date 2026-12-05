@@ -18,6 +18,7 @@ import { BoardSquareFactory } from "./boardData/boardSquareFactory.js";
 import { getAllWeaponSquaresFromZone, getCarSquareInst, getCarSquaresFromBoard, getWeaponSquareInst, removeCarSquareFromBoard, removeWeaponSquareFromBoard, setWeaponSquareInst } from "./boardData/boardManager.js";
 import { BaseCarCard } from "../models/cards/cars/BaseCarCard.js";
 import { ActionWindow } from "../game/actionWindow.js";
+import { ActionWindowDisplay } from "../display/ActionWindowDisplay.js";
 
 export class BoardClick {
     // Cuando se hace click en una casilla de carro
@@ -80,6 +81,7 @@ export class BoardClick {
                 const carSquareInst = BoardSquareFactory.createCarSquare(carCard, currentPlayer, (carZone - 1));
                 // Abre el ActionWindow (si aplica)
                 ActionWindow.openActionWindow(carSquareInst);
+                ActionWindowDisplay.onWindowOpened();
                 console.log(carSquareInst);
                 this.putCarOnBoard(carSquare, cardObj);
                 // Elimina la carta del deck
@@ -600,7 +602,13 @@ export class BoardClick {
     // Quita la seleccion de casillas validas para armas
     static removeValidWeaponSquare() {
         // Muy probablemente lo puedo fusionar con el de remover la de los carros...
-        document.querySelectorAll(".weapon-square-valid").forEach(weaponSquare => weaponSquare.classList.remove("weapon-square-valid"));
+        //document.querySelectorAll(".weapon-square-valid").forEach(weaponSquare => weaponSquare.classList.remove("weapon-square-valid"));
+
+        document.querySelectorAll(".weapon-square-valid").forEach(weaponSquare => {
+            [...weaponSquare.classList]
+                .filter(className => className.startsWith("weapon-square-valid"))
+                .forEach(className => weaponSquare.classList.remove(className));
+        });
     }
     // Siempre se me olvida el numero del .slice(), entonces esto se estandariza
     // (lamento informar de que esta funcion por alguna razon hace que explote algo del codigo, y no tengo ni idea porque)

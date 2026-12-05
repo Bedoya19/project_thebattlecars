@@ -10,6 +10,7 @@ import { GameNotesDisplay } from "../display/gameNotesDisplay.js";
 import { StateGame } from "../game/stateGame.js";
 import { getCarSquareDomFromInst, getCarSquaresFromBoard } from "../board/boardData/boardManager.js";
 import { ActionWindow } from "../game/actionWindow.js";
+import { ActionWindowDisplay } from "../display/ActionWindowDisplay.js";
 
 export class Nitro {
     // Agrega el boton de activar nitro
@@ -55,7 +56,7 @@ export class Nitro {
 
         ActionWindow.removeActionsAllowed(action, carSquareInst);
         ActionWindow.reduceActions();
-
+        ActionWindowDisplay.sync();
 
         if (this.isNitroBeActivate(player, carSquare, carSquareInst)) {
             console.log("Se va a activar el nitro...");

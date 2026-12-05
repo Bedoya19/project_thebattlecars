@@ -15,6 +15,7 @@ import { DeckUtils } from "./DeckUtils.js";
 import { StateGame } from "../game/stateGame.js";
 import { CarSquare } from "../board/boardData/boardSquares/mainSquares/carSquare.js";
 import { ActionWindow } from "../game/actionWindow.js";
+import { ActionWindowDisplay } from "../display/ActionWindowDisplay.js";
 
 // Clase que va a hacer todo
 export class PlayerActions {
@@ -170,6 +171,7 @@ export class PlayerActions {
         }
         ActionWindow.removeActionsAllowed("drawCards");
         ActionWindow.reduceActions();
+        ActionWindowDisplay.sync();
         let actualCardsDrawn = 0;
         for (let i = 0; i < quantity; i++) {
             actualCardsDrawn++;

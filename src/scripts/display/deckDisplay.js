@@ -118,7 +118,6 @@ export class DisplayCardsInDeck {
         }
         //console.log(deckTypeIndex);
 
-        divDeck.innerHTML = "";
         //const newDeck = decksTypeList[deckTypeIndex];
         // - fin -
         // Aqui es en donde va a cambiar la cosa que con el anterior
@@ -131,6 +130,7 @@ export class DisplayCardsInDeck {
     // Cambia el deck a uno en especifico, no necesariamente al siguiente
     // (igualmente yo creeria que se puede juntar con el final de lo anterior)
     static changeSpecificDeck(divDeck, deckIcon, cardInformation, player, deck) {
+        divDeck.innerHTML = "";
         if (player !== StateGame.getCurrentPlayer()) console.trace("Mazo de otro jugador:", player);
         this.showDeckOfCards(divDeck, PlayerActions.getDeckFromPlayer(player, deck), cardInformation);
         deckIcon.dataset.deck = deck;
