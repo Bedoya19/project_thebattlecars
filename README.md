@@ -65,10 +65,10 @@ Cada arma también puede tener distintos tipos de ataques, que son los siguiente
   - **Tipo de explosión**:
     - *Explosión pequeña*: Les hace daño a dos carros: al carro atacado y a uno de sus vecinos. Si el carro atacado está en un extremo, le hace daño a su único vecino. Si está en el centro, la carta indica si tiene prioridad a la izquierda o a la derecha. Si el carro atacado está aislado, no le hace daño a ningún otro carro.
     - *Explosión grande*: Les hace daño a los tres carros del enemigo.
-  - **Daño de explosivo**: El daño a los otros carros se calcula sobre el ataque completo (carga, aumento de ataque e incremento por nitro). Después, cada carro afectado resta su propia resistencia, si tiene el nitro activado.
-    - *25%*: El daño que se le hace a los otros carros será el 25% del ataque principal, redondeado al suelo. Es decir, si el valor reducido no llega a 1, simplemente no hace daño de explosivo a otro carro.
-    - *50%*: El daño que se le hace a los otros carros será reducido a la mitad del ataque principal, redondeado al entero más cercano (un .5 se redondea hacia arriba). Causando más ataque en algunos casos.
-    - *75%*: El daño que se le hace a los otros carros será reducido un 25%, esta vez redondeado al techo. Esto causará más ataque en la mayoría de los casos.
+  - **Daño de explosivo**: El daño a los otros carros se calcula sobre el ataque completo (carga, aumento de ataque e incremento por nitro). Después, cada carro afectado resta su propia resistencia, si tiene el nitro activado. Cualquier decimal se redondea al techo.
+    - *25%*: El daño que se le hace a los otros carros será el 25% del ataque principal.
+    - *50%*: El daño que se le hace a los otros carros será reducido a la mitad del ataque principal.
+    - *75%*: El daño que se le hace a los otros carros será el 75%.
     - *100%*: El daño será el mismo que el principal para los carros afectados. Salvo alguna arma especial, ninguna arma tendrá este valor en su primer nivel.
   - Si la explosión destruye varios carros, el jugador atacante recibe las 3 unidades de nitro por cada carro destruido.
 - **Fuego**: Causa daño al carro cada turno. Cuando el ataque le hace daño al carro, además del daño normal, el carro queda en llamas. Si el ataque no le hace daño, no se prende el fuego (sujeto a pruebas). El daño del fuego es un valor fijo de la carta, separado del ataque, y la duración del fuego también aparece en la carta, dentro del ataque. El fuego quema al principio de la ronda del jugador afectado. Si un carro que ya está en llamas vuelve a ser prendido, se reinicia la duración del fuego. Si el fuego destruye un carro, el jugador dueño del arma recibe las 3 unidades de nitro.

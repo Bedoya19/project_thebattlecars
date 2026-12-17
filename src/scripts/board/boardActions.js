@@ -76,6 +76,7 @@ export class BoardClick {
 
                 ActionWindow.removeActionsAllowed(action);
                 ActionWindow.reduceActions();
+                //ActionWindowDisplay.sync();
 
                 // Agrega la carta al tablero
                 const carSquareInst = BoardSquareFactory.createCarSquare(carCard, currentPlayer, (carZone - 1));
@@ -202,6 +203,7 @@ export class BoardClick {
 
         ActionWindow.removeActionsAllowed(action);
         ActionWindow.reduceActions();
+        //ActionWindowDisplay.sync();
 
         // Crea la casilla de carro (metodo aparte)
         BoardClick.createWeaponCard(weaponSquare, cardSelected, currentPlayer, squarePlayerAndZone["squareZone"], weaponNumber);

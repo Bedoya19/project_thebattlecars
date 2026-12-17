@@ -119,7 +119,7 @@
             "image": "./src/images/weapons/.png"
         },
         {
-            "id": "fomi-cymball-dispenser",
+            "id": "foam-cymball-dispenser",
             "category": "category 1",
             "type": "weapon",
             "name": "Dispensador de platillos de fomi",
@@ -138,6 +138,54 @@
                 ["glue", 6]
             ],
             "image": "./src/images/weapons/.png"
+        },
+        {
+            "id": "cardboard-flamethrower",
+            "name": "Lanzallamas de Carton",
+            "category": "category 1",
+            "type": "weapon",
+            "attacks": [
+                [1, 1, 2, 2, 3, 3],
+                [1, 2, 2, 3, 3, 3],
+                [2, 2, 3, 3, 3, 4]
+            ],
+            "materials": [
+                ["cardboard", 7],
+                ["vegetable_oil", 1]
+            ],
+            "attackTypes": [
+                [0, 0, 0, 0, 0, {"fire": {"duration": 2, "damage": 2, "intensity": "normal"}}],
+                [0, 0, 0, 0, 0, {"fire": {"duration": 3, "damage": 3, "intensity": "normal"}}],
+                [0, 0, 0, 0, 0, {"fire": {"duration": 3, "damage": 3, "intensity": "yellow"}}]
+            ],
+            "description": "De verdad que no entiendo a quien se le ocurrio usar carton para un lanzallamas, pero es de admirar que se carga con aceite de cocina.",
+            "longDescription": "Con un ensamblaje inteligente del carton y el uso mas increible que le puedes sacar a un aceite de cocina basico, se logro sacar adelante un arma que puede lanzar fuego. Eso si, necesita su ultima carga, en otras cargas hace un ataque medio debil de carton en cenizas. Pero ya en su ultima, lanza una llamarada que de por si no hace un daño alto, ¡pero le prende fuego al carro enemigo! Este fuego le hace daño por turno al carro enemigo por dos turnos. Si haces la suma, el daño total del fuego sera significante. Si mejoras esta arma con el aceite, hara mas daño por mas turnos, y si la mejoras a su ultimo nivel, ¡ni con nitro se salva de ese daño!",
+            "energy": 3,
+            "image": "./src/images/weapons/lanzallamas-de-carton.png"
+        },
+        {
+            "id": "explosive-dispenser",
+            "name": "Dispensador Explosivo",
+            "category": "category 1",
+            "type": "weapon",
+            "attacks": [
+                [1, 2, 2, 2, 2, 6],
+                [1, 2, 2, 2, 3, 8],
+                [2, 2, 2, 2, 3, 8]
+            ],
+            "attackTypes": [
+                [0, 0, 0, 0, 0, {"explosive": {"size": "small", "priority": "right", "radius": 0.25}}],
+                [0, 0, 0, 0, 0, {"explosive": {"size": "small", "priority": "left", "radius": 0.25}}],
+                [0, 0, 0, 0, 0, {"explosive": {"size": "small", "priority": "right", "radius": 0.50}}]
+            ],
+            "materials": [
+                ["cardboard", 7],
+                ["gunpowder", 1]
+            ],
+            "description": "¿Como este disco raro de carton funciona como un arma explosiva?",
+            "longDescription": "Esta especie de dona rectangular de carton fue creada para ser un dispensador de explosivos. ¿Como funciona? Lanza una cajita con polvora con una velocidad que depende de la carga. En sus cargas menoras la cajita no va muy rapido y lo mas grave que hace es que ensucia con polvora el carro enemigo, no es muy destacado en ese ambito. Pero al llegar a su sexta carga, ¡la polovora ya consigue suficiente velocidad para causar una explosion! El daño ya de por si no es nada para envidiar, ¡pero lo mejor es que hace un poco de daño al carro de al lado! Bastante practico si necesitas atacar dos carros al mismo tiempo. Si logras meterle mas polvora al dispensador, podra hacer mas daño base que llevara a un poco mas de daño al carro de la izquierda, y en su ultimo nivel su explosion hara mas daño. Pon ojo con la direccion si atacas al carro del centro.",
+            "energy": 3,
+            "image": "./src/images/weapons/dispensador-explosivo.png"
         }
     ],
     "category2": [],
