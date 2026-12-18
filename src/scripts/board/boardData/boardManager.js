@@ -103,5 +103,19 @@ export function reduceReposeFromAllCars(player) {
     }
 }
 
+export function getZonesLength(player) {
+    return board[player].zone.length;
+}
+
+export function getNeighborsOfCarSquare(player, zone) {
+    const index = zone - 1;
+    const zonesLength = getZonesLength(player);
+
+    const getSquareAt = (i) =>
+        i >= 0 && i < zonesLength ? getCarSquareInst(player, i) : null;
+
+    return [getSquareAt(index - 1), getSquareAt(index + 1)];
+}
+
 createZonesToPlayer("player1");
 createZonesToPlayer("player2");

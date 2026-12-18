@@ -175,28 +175,28 @@
             ],
             "effects": [
                 [
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "radius": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "radius": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "radius": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "radius": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "radius": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "radius": 0.25}}
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.25}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.25}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.25}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.25}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.25}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.25}}
                 ],
                 [
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "radius": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "radius": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "radius": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "radius": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "radius": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "radius": 0.25}}
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "splash": 0.25}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "splash": 0.25}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "splash": 0.25}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "splash": 0.25}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "splash": 0.25}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "splash": 0.25}}
                 ],
                 [
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "radius": 0.50}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "radius": 0.50}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "radius": 0.50}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "radius": 0.50}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "radius": 0.50}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "radius": 0.50}}
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.50}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.50}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.50}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.50}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.50}},
+                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.50}}
                 ]
             ],
             "materials": [

@@ -4,6 +4,7 @@
     pero que la prioridad es la modularidad del paquete de los efectos, no necesariamente los efectos individuales, habran ciertas ilegalidades de polimorfismo para garantizar funcionamiento
 */
 
+import { getCarSquareInst, getCarSquaresFromBoard, getNeighborsOfCarSquare, getZonesLength } from "../../../board/boardData/boardManager.js";
 import { GeneralEffect } from "./generalEffect.js";
 
 export class ExplosiveEffect extends GeneralEffect {
@@ -11,7 +12,7 @@ export class ExplosiveEffect extends GeneralEffect {
         super();
         this.size = properties.size,
         this.priority = properties.priority,
-        this.radius = properties.radius
+        this.splash = properties.splash
     }
 
     executeEffect(carSquareInst, baseDamage) {
@@ -25,9 +26,14 @@ export class ExplosiveEffect extends GeneralEffect {
     }
 
     smallExplosion(carSquareInst, baseDamage) {
-        console.log(carSquareInst);
-        carSquareInst.zone;
+        const zone = carSquareInst.zone
+        console.log(carSquareInst.zone);
 
-        
+        const zonesLength = getZonesLength(carSquareInst.player);
+        console.log(zonesLength);
+
+        const neightborSquares = getNeighborsOfCarSquare(carSquareInst.player, zone);
+        console.log(neightborSquares);
+
     }
 }
