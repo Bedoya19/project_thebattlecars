@@ -4,10 +4,12 @@
 */
 
 import { EffectProcessor } from "./effectProcessor.js";
+import { effectsRegistry } from "./effectsRegistry.js";
 
 export function makeEffect(weaponSquareInst, charge) {
-    const effect = EffectProcessor.getEffect(weaponSquareInst, charge);
-    console.log(effect);
+    const effectData = EffectProcessor.getEffect(weaponSquareInst, charge);
+    const effectClass = effectsRegistry[effectData.effect];
 
-    
+    return new effectClass(effectData.properties);
+
 }

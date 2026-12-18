@@ -12,11 +12,11 @@ import { effectsRegistry } from "./effectsRegistry.js";
 export class EffectProcessor {
     // De la casilla de arma, saca el efecto del arma con la carga respectiva
     // si no tiene effecto, simplemente no hace nada y ya esta
-    static getEffect(weaponCardInst, charge, carSquareInst, baseDamage) {
+    static getEffect(weaponCardInst, charge) {
         const effect = weaponCardInst.card.effects?.[weaponCardInst.level]?.[charge - 1];
         if (!effect) return null;
 
         // El efecto + el carro que sera afectado
-        return (effect, carSquareInst, baseDamage);
+        return effect;
     }
 }

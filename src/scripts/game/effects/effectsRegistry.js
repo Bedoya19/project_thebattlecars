@@ -6,6 +6,6 @@ import { ExplosiveEffect } from "./effectList/explosiveEffect.js";
 import { FireEffect } from "./effectList/fireEffect.js";
 
 export const effectsRegistry = {
-    "fire": new FireEffect,
-    "explosive": new ExplosiveEffect
+    "fire": FireEffect,
+    "explosive": ExplosiveEffect
 }

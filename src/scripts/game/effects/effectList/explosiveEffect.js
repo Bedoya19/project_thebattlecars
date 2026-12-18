@@ -7,21 +7,27 @@
 import { GeneralEffect } from "./generalEffect.js";
 
 export class ExplosiveEffect extends GeneralEffect {
-    constructor(size, priority, radius, baseDamage, carSquareInst) {
-        this.size = size,
-        this.priority = priority,
-        this.radius = radius,
-        this.baseDamage = baseDamage,
-        this.carSquareInst = carSquareInst
+    constructor(properties) {
+        super();
+        this.size = properties.size,
+        this.priority = properties.priority,
+        this.radius = properties.radius
     }
 
-    executeEffect() {
+    executeEffect(carSquareInst, baseDamage) {
+        console.log("Si llega hasta este punto, estamos por buen camino")
+        console.log(this);
+        console.log(carSquareInst);
+        console.log(baseDamage);
         if (this.size === "small") {
-            this.smallExplosion();
+            this.smallExplosion(carSquareInst, baseDamage);
         }
     }
 
-    smallExplosion() {
-        this.carSquareInst.zone;
+    smallExplosion(carSquareInst, baseDamage) {
+        console.log(carSquareInst);
+        carSquareInst.zone;
+
+        
     }
 }

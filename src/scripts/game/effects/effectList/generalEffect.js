@@ -5,7 +5,7 @@
 
 export class GeneralEffect {
     // Ejecuta el efecto
-    executeEffect() {
+    executeEffect(carSquareInst, baseDamage) {
         throw new Error(`${this.constructor.name} debe implementar executeEffect()`);
     }
 }
