@@ -58,4 +58,12 @@ export class AttackValues {
         this.#attackIncrease = attackIncrease;
         this.#attackNitroIncrease = attackNitroIncrease;
     }
+
+    // Devuelve el ataque despues de la resistencia del carro atacado
+    // De nuevo, es para que otros metodos usen la resistencia del nitro si es necesario
+    static getAttackAfterNitroResistance(carSquareInst, damage) {
+        const attackPreValue = (damage) - carSquareInst.nitroResistance;
+        console.log(attackPreValue);
+        return (attackPreValue >= 0) ? attackPreValue : 0;
+    }
 }
