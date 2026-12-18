@@ -23,19 +23,21 @@ const weaponCard1 = await WeaponCard.loadWeaponObjectFromJSON("category1", 0);
 const weaponCard2 = await WeaponCard.loadWeaponObjectFromJSON("category1", 1);
 const weaponCard3 = await WeaponCard.loadWeaponObjectFromJSON("category1", 2);
 
-const materialCard1 = await MaterialCard.loadMaterialObjectFromJSON("category1", 0);
-const materialCard2 = await MaterialCard.loadMaterialObjectFromJSON("category1", 1);
-const materialCard3 = await MaterialCard.loadMaterialObjectFromJSON("category1", 2);
-const materialCard4 = await MaterialCard.loadMaterialObjectFromJSON("category1", 3);
-const materialCard5 = await MaterialCard.loadMaterialObjectFromJSON("category1", 4);
-//const materialCard6 = await MaterialCard.loadMaterialObjectFromJSON("category1", 5);
-const materialCard7 = await MaterialCard.loadMaterialObjectFromJSON("category1", 6);
+const weaponCard4 = await WeaponCard.loadWeaponObjectFromJSON("category1", 7);
 
-const materialCard1_3 = await MaterialCard.loadMaterialObjectFromJSON("category1", 7);
+const materialCard1 = await MaterialCard.loadMaterialObjectFromJSON("category1", 0);
+const materialCard2 = await MaterialCard.loadMaterialObjectFromJSON("category1", 5);
+const materialCard3 = await MaterialCard.loadMaterialObjectFromJSON("category1", 10);
+const materialCard4 = await MaterialCard.loadMaterialObjectFromJSON("category1", 15);
+const materialCard5 = await MaterialCard.loadMaterialObjectFromJSON("category1", 20);
+//const materialCard6 = await MaterialCard.loadMaterialObjectFromJSON("category1", 25);
+const materialCard7 = await MaterialCard.loadMaterialObjectFromJSON("category1", 30);
+
+const materialCard1_3 = await MaterialCard.loadMaterialObjectFromJSON("category1", 1);
 
 export const decksP1 = {
     "cars": [carCard1, carCard1, carCard1, carCard2, carCard3],
-    "weapons": [weaponCard1, weaponCard2, weaponCard3],
+    "weapons": [weaponCard1, weaponCard2, weaponCard3, weaponCard4],
     "weapons_pile": [
         weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1,
         weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1,

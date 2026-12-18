@@ -119,7 +119,7 @@
             "image": "./src/images/weapons/.png"
         },
         {
-            "id": "foam-cymball-dispenser",
+            "id": "weapon-foam-cymball-dispenser",
             "category": "category 1",
             "type": "weapon",
             "name": "Dispensador de platillos de fomi",
@@ -140,7 +140,7 @@
             "image": "./src/images/weapons/.png"
         },
         {
-            "id": "cardboard-flamethrower",
+            "id": "weapon-cardboard-flamethrower",
             "name": "Lanzallamas de Carton",
             "category": "category 1",
             "type": "weapon",
@@ -164,7 +164,7 @@
             "image": "./src/images/weapons/lanzallamas-de-carton.png"
         },
         {
-            "id": "explosive-dispenser",
+            "id": "weapon-explosive-dispenser",
             "name": "Dispensador Explosivo",
             "category": "category 1",
             "type": "weapon",
