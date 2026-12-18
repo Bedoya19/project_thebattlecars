@@ -16,6 +16,7 @@ export class ExplosiveEffect extends GeneralEffect {
         this.splash = properties.splash
     }
 
+    // Ejecuta el efecto de explosion
     executeEffect(carSquareInst, baseDamage) {
         const zone = carSquareInst.zone
 
@@ -29,7 +30,6 @@ export class ExplosiveEffect extends GeneralEffect {
         }
 
         const damage = this.calculateDamage(baseDamage);
-        //console.log(neighborSquares);
 
         // A esto es lo que me refiero.
         // La forma ideal/profesional hubiera sido separar esta clase en 2, con una base del calculo del splash.
