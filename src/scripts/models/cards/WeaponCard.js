@@ -8,7 +8,7 @@ import { LoadCardsJSON } from "./loadCardsJSON.js";
 export class WeaponCard extends Card {
     static #nextId = 1;
 
-    constructor(category, name, description, attacks, energy, materials, longDescription, image) {
+    constructor(category, name, description, attacks, energy, materials, longDescription, image, effects = null) {
         super(category, TypeCard.WEAPON, name, description, longDescription, image);
         // Toca revisar que la informacion este correcta
         this.attacks = attacks;
@@ -16,6 +16,7 @@ export class WeaponCard extends Card {
         // Esto tambien tiene que tener algun diseño en especifico.
         this.materials = materials;
         this.id = `weapon-${WeaponCard.#nextId++}`;
+        this.effects = effects;
     }
 
     clone() {
@@ -56,7 +57,8 @@ export class WeaponCard extends Card {
             weaponData.energy,
             weaponData.materials,
             weaponData.longDescription,
-            weaponData.image
+            weaponData.image,
+            weaponData.effects ?? null
         )
     }
     static async loadWeaponObjectFromJSON(category, index) {
@@ -76,7 +78,8 @@ export class WeaponCard extends Card {
             "attacks": this.attacks,
             "energy": this.energy,
             "materials": this.materials,
-            "image": this.image
+            "image": this.image,
+            "effects": this.effects
         })
     }
 }

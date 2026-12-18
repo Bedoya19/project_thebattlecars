@@ -7,15 +7,15 @@
     - Fuego: El carro atacado recibe daño extra por algunos turnos
 */
 
+import { effectsRegistry } from "./effectsRegistry.js";
+
 export class EffectProcessor {
     // De la casilla de arma, saca el efecto del arma con la carga respectiva
     // si no tiene effecto, simplemente no hace nada y ya esta
     static getEffect(weaponCardInst, charge) {
-        // todo
-    }
+        const effect = weaponCardInst.card.effects?.[weaponCardInst.level]?.[charge - 1];
+        if (!effect) return null;
 
-    // Del objeto sacado del anterior metodo, se executa el efecto respectivo
-    static executeEffect(attackObj) {
-        // todo
+        return effect;
     }
 }

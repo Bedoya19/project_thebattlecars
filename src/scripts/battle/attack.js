@@ -19,6 +19,7 @@ import { getCarSquareDomFromInst, getCarSquareInst, getWeaponSquareInst, removeW
 import { Nitro } from "./nitro.js";
 import { ActionWindow } from "../game/actionWindow.js";
 import { ActionWindowDisplay } from "../display/ActionWindowDisplay.js";
+import { makeEffect } from "../game/effects/effectFactory.js";
 
 export class Attack {
     // Agrgega el boton de ataque a la informacion si es del jugador indicado
@@ -99,6 +100,8 @@ export class Attack {
         
         // Ejecuta el ataque
         const attackInfo = this.executeAttack(carSquareInst, attack);
+        // Causa efecto si es que es requerido
+        makeEffect(weaponSquareInst, chargeValue);
         // Revisa si el carro quedo destruid
         if (attackInfo["isCarDestroyed"]) {
             // Se va a quitar el carro del tablero en otro lugar. Esto es para tener la informacion de
