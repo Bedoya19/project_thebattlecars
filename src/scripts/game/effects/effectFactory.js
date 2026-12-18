@@ -8,4 +8,6 @@ import { EffectProcessor } from "./effectProcessor.js";
 export function makeEffect(weaponSquareInst, charge) {
     const effect = EffectProcessor.getEffect(weaponSquareInst, charge);
     console.log(effect);
+
+    
 }
