@@ -20,7 +20,7 @@ export class AttackMessages {
     static carDestroyedMessage(carAttackedElement, charge, attack, carAttackedInst) {
         return [
             `${carAttackedInst.name} fue atacado por un ataque de carga ${charge}, que cause un daño de ${attack}. ¡Suficiente para destruirlo!\n`,
-            `Le quedan  ${StateGame.geCarsFromPlayer(carAttackedInst.player) - 1} carros al ${DisplayCardInformation.convertPlayerString(carAttackedInst.player)}`
+            `Le quedan  ${StateGame.geCarsFromPlayer(carAttackedInst.player)} carros al ${DisplayCardInformation.convertPlayerString(carAttackedInst.player)}`
         ]
     }
 }

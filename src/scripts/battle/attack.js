@@ -15,7 +15,7 @@ import { DisplayMessageBoxes } from "../display/displayMessageBoxes.js";
 import { GameNotesDisplay } from "../display/gameNotesDisplay.js";
 import { LoadConfig } from "../game/loadConfig.js";
 import { consumeChargeWhenAttack, getChargeForUse } from "../game/chargeConfig/chargeMethodFactory.js";
-import { getCarSquareInst, getWeaponSquareInst, removeWeaponSquareFromBoard } from "../board/boardData/boardManager.js";
+import { getCarSquareDomFromInst, getCarSquareInst, getWeaponSquareInst, removeWeaponSquareFromBoard } from "../board/boardData/boardManager.js";
 import { Nitro } from "./nitro.js";
 import { ActionWindow } from "../game/actionWindow.js";
 import { ActionWindowDisplay } from "../display/ActionWindowDisplay.js";
@@ -104,13 +104,14 @@ export class Attack {
         // Le baja la vida al carro que se le dio el ataque
         const currentCarHealth = carSquareInst.health;
         //carSquare.dataset.health -= attack;
-        carSquareInst.takeDamage(attack);
+        //carSquareInst.takeDamage(attack);
         // Inicia reposo y cierra la ventana de acciones (temporal este ultimo)
         attackingCarSquareInst.startRepose();
         //ActionWindow.closeActionWindow();
-        const afterAttackCarHealth = carSquareInst.health;
+        //const afterAttackCarHealth = carSquareInst.health;
+        const attackInfo = this.executeAttack(carSquareInst, attack);
         // Revisa si el carro quedo destruid
-        if (carSquareInst.isDestroyed()) {
+        if (attackInfo["isCarDestroyed"]) {
             // Se va a quitar el carro del tablero en otro lugar. Esto es para tener la informacion de
             // la data del carro sin incurrir a hacer mas variables
             console.log("El carro quedo destruido!");
@@ -147,25 +148,27 @@ export class Attack {
             carSquare,
             chargeValue,
             attack,
-            carDestroyed,
+            attackInfo["isCarDestroyed"],
             weaponDischarged,
             carSquareInst
         );
         // Se muestra en las notas del juego
         console.log("Ataque: " + attack);
+        console.log(attackInfo);
         GameNotesDisplay.addAttackActionNote(
             attackingCarSquare,
             carSquare,
             weaponSquare,
             chargeValue,
             attack,
-            currentCarHealth,
-            afterAttackCarHealth,
+            attackInfo["beforeCarHealth"],
+            attackInfo["afterCarHealth"],
             carSquareInst,
             attackingCarSquareInst,
             weaponSquareInst
         );
 
+        /*
         if (carDestroyed) {
             // Ya quita de verdad el carro destruido en el tablero despues de usar la informacion para el metodo anterior
             // Esta funcion devuelve las armas que estaban en el carro
@@ -186,6 +189,7 @@ export class Attack {
             // Le quita la estetica a la casilla
             carSquare.classList.remove("car-nitro-activated");
         }
+        */
     }
 
     // Prepara todo para atacar
@@ -224,5 +228,46 @@ export class Attack {
         weapons.forEach((weapon) => {
             PlayerActions.addWeaponToPlayerDeck(player, weapon);
         })
+    }
+
+    // Ejecuta un ataque y maneja todo lo que tiene que ver si llega a ser destruido
+    // esto es para que en otros lugares puedan causar daño
+    static executeAttack(carSquareInst, damage) {
+        const beforeAttackCarHealth = carSquareInst.health;
+        carSquareInst.takeDamage(damage);
+        const afterAttackCarHealth = carSquareInst.health
+        const carDestroyed = carSquareInst.isDestroyed();
+        console.log(carDestroyed);
+
+        if (carDestroyed) {
+            console.log("Carro destruido!");
+            // Ya quita de verdad el carro destruido en el tablero despues de usar la informacion para el metodo anterior
+            // Esta funcion devuelve las armas que estaban en el carro
+            const carSquare = getCarSquareDomFromInst(carSquareInst);
+            const affectedPlayer = carSquareInst.player;
+            Nitro.syncNitroClass(carSquareInst, false);
+            const weapons = BoardClick.removeCarOnBoard(carSquare);
+            // Elimina el carro del jugador afectado, y actualiza el valor en la ventana de informacion
+            //const affectedPlayer = carSquare.id.slice(0, 7);
+            StateGame.removeCarFromPlayer(affectedPlayer);
+            GameInformationDisplay.updateCurrentCarsPlayer(affectedPlayer);
+            // Le devuelve las armas al jugador afectado
+            // (Porque carajos no marca error cuando no pongo la cantidad de atributos necesarios????????)
+            if (LoadConfig.loadReturnWeapons() === true) {
+                this.returnWeaponsToDeck(affectedPlayer, weapons);
+            }
+            // Le da nitro de recompensa al jugador que destruyo el carro. Actualiza el valor en la ventana de informacion
+            PlayerActions.giveNitroAfterDestroyedCar(StateGame.getCurrentPlayer());
+            GameValuesDisplay.updateNitroValue();
+            // Le quita la estetica a la casilla
+            
+            carSquare.classList.remove("car-nitro-activated");
+        }
+
+        return {
+            "beforeCarHealth": beforeAttackCarHealth,
+            "afterCarHealth": afterAttackCarHealth,
+            "isCarDestroyed": carDestroyed
+        };
     }
 }

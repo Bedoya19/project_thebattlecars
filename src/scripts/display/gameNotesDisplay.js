@@ -115,6 +115,7 @@ export class GameNotesDisplay{
 
     // Crea una nueva nota sobre un ataque
     static addAttackActionNote(carAttackerSquare, carAttackedSquare, weaponSquare, charge, attack, previousCarHealth, afterCarHealth, carAttackedInst, carAttackerInst, weaponSquareInst) {
+        console.log(afterCarHealth);
         if (afterCarHealth <= 0) {
             this.addTurnNote(AttackMessages.carDestroyedMessage(carAttackedSquare, charge, attack, carAttackedInst));
         } else {
