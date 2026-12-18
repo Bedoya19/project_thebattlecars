@@ -4,6 +4,7 @@
     pero que la prioridad es la modularidad del paquete de los efectos, no necesariamente los efectos individuales, habran ciertas ilegalidades de polimorfismo para garantizar funcionamiento
 */
 
+import { Attack } from "../../../battle/attack.js";
 import { getCarSquareInst, getCarSquaresFromBoard, getNeighborsOfCarSquare, getZonesLength } from "../../../board/boardData/boardManager.js";
 import { GeneralEffect } from "./generalEffect.js";
 
@@ -16,24 +17,48 @@ export class ExplosiveEffect extends GeneralEffect {
     }
 
     executeEffect(carSquareInst, baseDamage) {
-        console.log("Si llega hasta este punto, estamos por buen camino")
-        console.log(this);
-        console.log(carSquareInst);
-        console.log(baseDamage);
+        const zone = carSquareInst.zone
+
+        const zonesLength = getZonesLength(carSquareInst.player);
+
+        const neighborSquares = getNeighborsOfCarSquare(carSquareInst.player, zone);
+
+        if (neighborSquares[0] === null && neighborSquares[1] === null) {
+            // No tiene vecinos, nos vamos todosa a la casa
+            return;
+        }
+
+        const damage = this.calculateDamage(baseDamage);
+        //console.log(neighborSquares);
+
+        // A esto es lo que me refiero.
+        // La forma ideal/profesional hubiera sido separar esta clase en 2, con una base del calculo del splash.
+        // El tema es que no vale la pena. Existe la posibilidad que solo existan estas 2, y si mucho una adicional que sera mucho mas
+        // sencillo de implementar que estas dos ya que atacaria todos los carros.
         if (this.size === "small") {
-            this.smallExplosion(carSquareInst, baseDamage);
+            this.smallExplosion(damage, neighborSquares);
+        }
+        else if (this.size === "big") {
+            this.bigExplosion(damage, neighborSquares);
         }
     }
 
-    smallExplosion(carSquareInst, baseDamage) {
-        const zone = carSquareInst.zone
-        console.log(carSquareInst.zone);
+    smallExplosion(damage, neighborSquares) {
+        const preferred = this.priority === "left" ? neighborSquares[0] : neighborSquares[1];
+        const fallback  = this.priority === "left" ? neighborSquares[1] : neighborSquares[0];
 
-        const zonesLength = getZonesLength(carSquareInst.player);
-        console.log(zonesLength);
+        const neighborCar = preferred ?? fallback;
 
-        const neightborSquares = getNeighborsOfCarSquare(carSquareInst.player, zone);
-        console.log(neightborSquares);
+        Attack.executeAttack(neighborCar, damage);
+    }
 
+    bigExplosion(damage, neighborSquares) {
+        neighborSquares
+            .filter((square) => square !== null)
+            .forEach((square) => Attack.executeAttack(square, damage));
+    }
+
+    calculateDamage(baseDamage) {
+        return Math.ceil(baseDamage * this.splash);
     }
 }
