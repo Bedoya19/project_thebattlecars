@@ -20,8 +20,6 @@ export class ExplosiveEffect extends GeneralEffect {
     executeEffect(carSquareInst, baseDamage) {
         const zone = carSquareInst.zone
 
-        const zonesLength = getZonesLength(carSquareInst.player);
-
         const neighborSquares = getNeighborsOfCarSquare(carSquareInst.player, zone);
 
         if (neighborSquares[0] === null && neighborSquares[1] === null) {
@@ -33,7 +31,7 @@ export class ExplosiveEffect extends GeneralEffect {
 
         // A esto es lo que me refiero.
         // La forma ideal/profesional hubiera sido separar esta clase en 2, con una base del calculo del splash.
-        // El tema es que no vale la pena. Existe la posibilidad que solo existan estas 2, y si mucho una adicional que sera mucho mas
+        // El tema es que no vale la pena. Es muy probable que solo existan estas 2, y si mucho una adicional que sera mucho mas
         // sencillo de implementar que estas dos ya que atacaria todos los carros.
         if (this.size === "small") {
             this.smallExplosion(damage, neighborSquares);
