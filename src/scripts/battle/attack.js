@@ -228,10 +228,12 @@ export class Attack {
             carSquare.classList.remove("car-nitro-activated");
         }
 
+        // Devuelve un objeto con informacion del ataque, usado por clases de informacion y logeo general
         return {
             "beforeCarHealth": beforeAttackCarHealth,
             "afterCarHealth": afterAttackCarHealth,
-            "isCarDestroyed": carDestroyed
+            "isCarDestroyed": carDestroyed,
+            "attack": damage
         };
     }
 
@@ -239,6 +241,6 @@ export class Attack {
     // el executeAttack solo baja la vida respectiva que recibe, esta cuenta la resistencia de nitro
     static executeAttackWithResistance(carSquareInst, damage) {
         const finalDamage = AttackValues.getAttackAfterNitroResistance(carSquareInst, damage);
-        this.executeAttack(carSquareInst, finalDamage);
+        return this.executeAttack(carSquareInst, finalDamage);
     }
 }

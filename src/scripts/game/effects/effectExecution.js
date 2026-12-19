@@ -8,5 +8,7 @@ import { makeEffect } from "./effectFactory.js";
 export function causeEffect(weaponSquareInst, charge, baseDamage, carSquareInst) {
     const effectClass = makeEffect(weaponSquareInst, charge);
 
+    if (effectClass === null) return null;
+
     effectClass.executeEffect(carSquareInst, baseDamage);
 }

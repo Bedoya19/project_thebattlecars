@@ -8,6 +8,7 @@ import { effectsRegistry } from "./effectsRegistry.js";
 
 export function makeEffect(weaponSquareInst, charge) {
     const effectData = EffectProcessor.getEffect(weaponSquareInst, charge);
+    if (effectData === null) return null;
     const effectClass = effectsRegistry[effectData.effect];
 
     return new effectClass(effectData.properties);

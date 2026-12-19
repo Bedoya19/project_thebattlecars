@@ -20,12 +20,26 @@ export class AttackMessages {
     static carDestroyedMessage(carAttackedElement, charge, attack, carAttackedInst) {
         return [
             `${carAttackedInst.name} fue atacado por un ataque de carga ${charge}, que cause un daño de ${attack}. ¡Suficiente para destruirlo!\n`,
-            `Le quedan  ${StateGame.geCarsFromPlayer(carAttackedInst.player)} carros al ${DisplayCardInformation.convertPlayerString(carAttackedInst.player)}`
-        ]
+            `${this.showCurrentCarsMessage(carAttackedInst.player)}`
+        ];
     }
 
     // Genera una nota del carro que sufrio un ataque por una explosion
     static splashExplosionMessage(carSquareInst, attackInfo) {
-        
+        if (attackInfo.attack === 0 ) {
+            return `¡Explosion! ${carSquareInst.name} estuvo en el area de impacto, pero por suerte no sufrio daños, queda intacto.`;
+        }
+        if (attackInfo.isCarDestroyed) {
+            return [
+                `¡Explosion! ${carSquareInst.name} estuvo en la area de explosion y termino por destruirlo`,
+                `${this.showCurrentCarsMessage(carSquareInst.player)}`
+            ];
+        }
+        return `¡Explosion! ${carSquareInst.name} le alcanza la explosion y sufre un daño de ${attackInfo.attack}: (${attackInfo.beforeCarHealth} > ${attackInfo.afterCarHealth})`;
+    }
+
+    // Tal vez este metodo vaya a otro lugar
+    static showCurrentCarsMessage(player) {
+        return `Le quedan  ${StateGame.geCarsFromPlayer(player)} carros al ${DisplayCardInformation.convertPlayerString(player)}`;
     }
 }

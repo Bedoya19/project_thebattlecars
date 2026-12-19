@@ -165,4 +165,9 @@ export class GameNotesDisplay{
             this.addTurnNote(SpecialCarMessages.getAditionalMessage(carSquareInst));
         }
     }
+
+    // Nota sobre daño causado por explosion
+    static addAttackFromExplosion(carSquareInst, attackInfo) {
+        this.addTurnNote(AttackMessages.splashExplosionMessage(carSquareInst, attackInfo));
+    }
 }

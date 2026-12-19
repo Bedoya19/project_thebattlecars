@@ -6,6 +6,7 @@
 
 import { Attack } from "../../../battle/attack.js";
 import { getCarSquareInst, getCarSquaresFromBoard, getNeighborsOfCarSquare, getZonesLength } from "../../../board/boardData/boardManager.js";
+import { GameNotesDisplay } from "../../../display/gameNotesDisplay.js";
 import { GeneralEffect } from "./generalEffect.js";
 
 export class ExplosiveEffect extends GeneralEffect {
@@ -48,6 +49,7 @@ export class ExplosiveEffect extends GeneralEffect {
         const neighborCar = preferred ?? fallback;
 
         const attackInfo = Attack.executeAttackWithResistance(neighborCar, damage);
+        GameNotesDisplay.addAttackFromExplosion(neighborCar, attackInfo);
     }
 
     bigExplosion(damage, neighborSquares) {
@@ -55,6 +57,7 @@ export class ExplosiveEffect extends GeneralEffect {
             .filter((square) => square !== null)
             .forEach((square) => {
                 const attackInfo = Attack.executeAttackWithResistance(square, damage);
+                GameNotesDisplay.addAttackFromExplosion(square, attackInfo);
             });
     }
 

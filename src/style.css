@@ -166,8 +166,9 @@ body {
 }*/
 
 #game {
-    min-height: 80vh;
+    min-height: 0;
     display: flex;
+    flex: 1;
     /*flex-direction: column;*/
     border-bottom: solid var(--color-baras-deck) var(--grosor-bara-deck);
 }
@@ -219,6 +220,8 @@ body {
     padding: 5px;
     background-color: var(--fondo-juego-estadisticas);
     color: var(--borde-juego-estadisticas);
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 #game-value-content {
@@ -266,8 +269,8 @@ body {
 }
 
 #deck {
-    flex: 1;
-    height: 100%;
+    height: calc(var(--tamaño-cartas-deck) + 100px);
+    flex-shrink: 0; 
     display: flex;
     background-color: var(--fondo-deck);
 }
