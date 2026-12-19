@@ -23,4 +23,9 @@ export class AttackMessages {
             `Le quedan  ${StateGame.geCarsFromPlayer(carAttackedInst.player)} carros al ${DisplayCardInformation.convertPlayerString(carAttackedInst.player)}`
         ]
     }
+
+    // Genera una nota del carro que sufrio un ataque por una explosion
+    static splashExplosionMessage(carSquareInst, attackInfo) {
+        
+    }
 }

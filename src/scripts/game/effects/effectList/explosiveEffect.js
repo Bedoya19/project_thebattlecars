@@ -47,13 +47,15 @@ export class ExplosiveEffect extends GeneralEffect {
 
         const neighborCar = preferred ?? fallback;
 
-        Attack.executeAttack(neighborCar, damage);
+        const attackInfo = Attack.executeAttackWithResistance(neighborCar, damage);
     }
 
     bigExplosion(damage, neighborSquares) {
         neighborSquares
             .filter((square) => square !== null)
-            .forEach((square) => Attack.executeAttack(square, damage));
+            .forEach((square) => {
+                const attackInfo = Attack.executeAttackWithResistance(square, damage);
+            });
     }
 
     calculateDamage(baseDamage) {

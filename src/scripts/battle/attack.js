@@ -234,4 +234,11 @@ export class Attack {
             "isCarDestroyed": carDestroyed
         };
     }
+
+    // Metodo que pasa la anterior funcion y tambien usa la logica de la resistencia del nitro
+    // el executeAttack solo baja la vida respectiva que recibe, esta cuenta la resistencia de nitro
+    static executeAttackWithResistance(carSquareInst, damage) {
+        const finalDamage = AttackValues.getAttackAfterNitroResistance(carSquareInst, damage);
+        this.executeAttack(carSquareInst, finalDamage);
+    }
 }
