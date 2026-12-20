@@ -672,6 +672,39 @@ ul, ol {
     text-align: center;
     font-size: 1.5em;
 }
+
+.attack-number-values {
+    display: inline-block;
+    width: 2.2em;
+    height: 2.2em;
+    background-size: contain;
+    background-position: center;
+    text-align: center;
+    line-height: 2.2em;
+    font-size: 0.9rem;
+}
+
+.effect-attack {
+    text-shadow:
+        -1px -1px 0 #000,
+        0   -1px 0 #000,
+        1px -1px 0 #000,
+        -1px  0   0 #000,
+        1px  0   0 #000,
+        -1px  1px 0 #000,
+        0    1px 0 #000,
+        1px  1px 0 #000;
+}
+
+.marking > .effect-attack {
+    color: #fff;
+}
+
+.marking {
+    background-color: yellow;
+    color: black;
+}
+
 /*
 #button-add-card-to-deck {
     height: var(--tamaño-cartas-deck);

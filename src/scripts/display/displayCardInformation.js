@@ -10,6 +10,7 @@ import { WeaponUpgrade } from "../battle/weaponUpgrade.js";
 import { DeckUtils } from "../players/DeckUtils.js";
 import { getChargeForDisplay } from "../game/chargeConfig/chargeMethodFactory.js";
 import { CardSelection } from "../game/cardSelection.js";
+import { EffectsInformationDisplay } from "./effectsInformationDisplay.js";
 
 export class DisplayCardInformation {
     static displayInformationOnDeck(divElement, card, cardId) {
@@ -365,12 +366,20 @@ class WeaponListStatsDisplay {
             // Crea una string bonita de cada elemento de attackValues, tambien agrega un resaltado en el ataque respectivo
             //const attackValues = weaponAttacks[i].join(", ");
             //if (getChargeForDisplay())
-            if (weaponEffects !== null) AttackEffectsDisplay.getEffectsFromLevel(weaponEffects[i], weaponAttacks[i]);
+            let effectFileList;
+            if (weaponEffects !== null) { 
+                effectFileList = AttackEffectsDisplay.getEffectsFromLevel(weaponEffects[i], weaponAttacks[i]); 
+            } else {
+                effectFileList = [0, 0, 0, 0, 0, 0];
+            }
+
 
             const attackValues = weaponAttacks[i]
             .map((value, j) => (origin === "board" && parseInt(level) === i && j === charge - 1)
-                ? `<mark>${value}</mark>`
-                : value)
+                //? `<span><mark>${value}</mark></span>`
+                //: `<span>${value}</span>`)
+                ? `<span class="marking">${AttackEffectsDisplay.putIconInNumber(value, effectFileList[j])}</span>`
+                : `${AttackEffectsDisplay.putIconInNumber(value, effectFileList[j])}`)
             .join(", ");
 
             // Creacion de cada elemento de la lista
@@ -428,12 +437,16 @@ class WeaponListStatsDisplay {
 class AttackEffectsDisplay {
     // Consigue los ataques que tienen algun efecto especial
     static getEffectsFromLevel(weaponEffectList, weaponAttackList) {
+        const effectFileList = [];
         for (let i = 0; i < weaponAttackList.length; i++) {
             console.log(this.doesAttackHasEffect(weaponEffectList[i]));
             if (this.doesAttackHasEffect(weaponEffectList[i])) {
-                this.processEffectInfo(weaponEffectList[i]);
+                effectFileList.push(this.processEffectInfo(weaponEffectList[i]));
+            } else {
+                effectFileList.push(0);
             }
         }
+        return effectFileList;
     }
 
     static doesAttackHasEffect(weaponEffect) {
@@ -448,10 +461,18 @@ class AttackEffectsDisplay {
             case "explosive":
                 console.log("Explosion");
                 console.log(weaponEffect.properties);
+                return EffectsInformationDisplay.explosiveEffect(weaponEffect.properties);
+                break;
             case "fire":
                 console.log("Fuego");
                 console.log(weaponEffect.properties);
+                break;
         }
+    }
+
+    static putIconInNumber(attackNumber, effectFile) {
+        if (effectFile === 0) return `<span class="attack-number-values">${attackNumber}</span>`;
+        return `<span class="attack-number-values effect-attack" style="background-image: url('${effectFile}'); background-repeat: no-repeat;">${attackNumber}</span>`
     }
 }
 
