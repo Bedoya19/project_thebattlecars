@@ -149,7 +149,10 @@ export class DisplayCardInformation {
                 card.materials,
                 card.description,
                 "deck",
-                json
+                json,
+                0,
+                0,
+                card.effects
             )}
         `;
     }
@@ -179,7 +182,8 @@ export class DisplayCardInformation {
                 "board",
                 undefined,
                 weaponSquareInst.level,
-                getChargeForDisplay(player)
+                getChargeForDisplay(player),
+                weaponSquareInst.card.effects
             )}
         `;
         //${Attack.createAttackButton(playerOriginal, zoneNumber, squareNumber, weaponSquare)}
@@ -191,14 +195,14 @@ export class DisplayCardInformation {
 
     // Mostrar la informacion general de una carta de arma
     // Toca tener en cuenta que las listas de ataques y materiales se pasan a JSON, entonces tener eso en cuenta.
-    static generalWeaponCardInformation(player, cardId, attacks, energy, materials, cardDescription, origin, data, level, charge) {
+    static generalWeaponCardInformation(player, cardId, attacks, energy, materials, cardDescription, origin, data, level, charge, effects) {
         console.log(cardDescription);
         return `
                 <div id="card-selected-general-information" data-card='${data}' data-origin="${origin}" data-player="${player}" data-card-id="${cardId}" data-type="weapon">
                     <div id="card-selected-attacks">
                         <p class="card-selected-information">Ataques:</p>
                         <div id="card-selected-attacks">
-                            ${WeaponListStatsDisplay.displayWeaponAttacks(attacks, origin, level, charge)}
+                            ${WeaponListStatsDisplay.displayWeaponAttacks(attacks, origin, level, charge, effects)}
                         </div>
                     </div>
                     <p id="card-selected-energy" class="card-selected-information">Energia: <span>${energy}</span></p>
@@ -351,7 +355,7 @@ export class DisplayCardInformation {
 class WeaponListStatsDisplay {
     // Devolver los ataques de una arma en formato HTML
     // Ahora, en vez de la carta, se recibe solamente la lista de ataques
-    static displayWeaponAttacks(weaponAttacks, origin, level, charge) {
+    static displayWeaponAttacks(weaponAttacks, origin, level, charge, weaponEffects = null) {
         const attackList = this.createUlElementForWeapon("attacks");
 
         console.log(origin, level);
@@ -361,6 +365,8 @@ class WeaponListStatsDisplay {
             // Crea una string bonita de cada elemento de attackValues, tambien agrega un resaltado en el ataque respectivo
             //const attackValues = weaponAttacks[i].join(", ");
             //if (getChargeForDisplay())
+            if (weaponEffects !== null) AttackEffectsDisplay.getEffectsFromLevel(weaponEffects[i], weaponAttacks[i]);
+
             const attackValues = weaponAttacks[i]
             .map((value, j) => (origin === "board" && parseInt(level) === i && j === charge - 1)
                 ? `<mark>${value}</mark>`
@@ -413,6 +419,39 @@ class WeaponListStatsDisplay {
         ulElement.id = `card-selected-${useInList}-list`;
         ulElement.classList.add("card-selected-lists");
         return ulElement;
+    }
+}
+
+// Clase de mostrar los efectos de los ataques
+// Bastante similar a la clase anterior, pero se encarga de procesar el tema de los efectos.
+// Todavia se esta pensando como se van a hacer ciertas cosas, pero creo que tengo una idea general de como es que se va a hacer.
+class AttackEffectsDisplay {
+    // Consigue los ataques que tienen algun efecto especial
+    static getEffectsFromLevel(weaponEffectList, weaponAttackList) {
+        for (let i = 0; i < weaponAttackList.length; i++) {
+            console.log(this.doesAttackHasEffect(weaponEffectList[i]));
+            if (this.doesAttackHasEffect(weaponEffectList[i])) {
+                this.processEffectInfo(weaponEffectList[i]);
+            }
+        }
+    }
+
+    static doesAttackHasEffect(weaponEffect) {
+        return weaponEffect !== 0;
+    }
+
+    // Este metodo ya asume que recibe un efecto
+    static processEffectInfo(weaponEffect) {
+        // Toca hacer un switch case ya que no tengo otra opcion por ser String
+        // (Esto toca ponerlo en algun constante para evitar problemas)
+        switch (weaponEffect.effect) {
+            case "explosive":
+                console.log("Explosion");
+                console.log(weaponEffect.properties);
+            case "fire":
+                console.log("Fuego");
+                console.log(weaponEffect.properties);
+        }
     }
 }
 
