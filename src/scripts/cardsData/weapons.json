@@ -169,35 +169,14 @@
             "category": "category 1",
             "type": "weapon",
             "attacks": [
-                [6, 7, 8, 9, 10, 11],
-                [7, 8, 9, 10, 11, 12],
-                [8, 9, 10, 11, 12, 13]
+                [1, 2, 2, 2, 2, 6],
+                [1, 2, 2, 2, 3, 8],
+                [2, 2, 2, 2, 3, 8]
             ],
             "effects": [
-                [
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.25}}
-                ],
-                [
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "splash": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "splash": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "splash": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "splash": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "splash": 0.25}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "left", "splash": 0.25}}
-                ],
-                [
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.50}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.50}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.50}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.50}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.50}},
-                    {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.50}}
-                ]
+                [0, 0, 0, 0, 0, {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.25}}],
+                [0, 0, 0, 0, 0, {"effect": "explosive", "properties": {"size": "small", "priority": "left", "splash": 0.25}}],
+                [0, 0, 0, 0, 0, {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.50}}]
             ],
             "materials": [
                 ["cardboard", 7],
