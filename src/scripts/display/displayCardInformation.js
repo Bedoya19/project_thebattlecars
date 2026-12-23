@@ -455,8 +455,8 @@ class AttackEffectsDisplay {
 
     // Este metodo ya asume que recibe un efecto
     static processEffectInfo(weaponEffect) {
-        // Toca hacer un switch case ya que no tengo otra opcion por ser String
-        // (Esto toca ponerlo en algun constante para evitar problemas)
+        // TODO: Mandar esto a las clases de efectos y quitar este switch case
+        // Hacer despues de que los efectos esten funcionando correctamente
         switch (weaponEffect.effect) {
             case "explosive":
                 console.log("Explosion");
