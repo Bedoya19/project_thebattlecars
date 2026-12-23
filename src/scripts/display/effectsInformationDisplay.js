@@ -25,4 +25,10 @@ export class EffectsInformationDisplay {
         console.log(svgFile);
         return svgFile;
     }
+
+    static fireEffect(effect) {
+        console.log(effect);
+        const svgFile = `src/images/effects_icons/fire/fire-${effect.intensity}.svg`;
+        return svgFile;
+    }
 }

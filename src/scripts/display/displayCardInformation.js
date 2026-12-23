@@ -367,8 +367,8 @@ class WeaponListStatsDisplay {
             //const attackValues = weaponAttacks[i].join(", ");
             //if (getChargeForDisplay())
             let effectFileList;
-            if (weaponEffects !== null) { 
-                effectFileList = AttackEffectsDisplay.getEffectsFromLevel(weaponEffects[i], weaponAttacks[i]); 
+            if (weaponEffects !== null) {
+                effectFileList = AttackEffectsDisplay.getEffectsFromLevel(weaponEffects[i], weaponAttacks[i]);
             } else {
                 effectFileList = [0, 0, 0, 0, 0, 0];
             }
@@ -466,6 +466,7 @@ class AttackEffectsDisplay {
             case "fire":
                 console.log("Fuego");
                 console.log(weaponEffect.properties);
+                return EffectsInformationDisplay.fireEffect(weaponEffect.properties);
                 break;
         }
     }

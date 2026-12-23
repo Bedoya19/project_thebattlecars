@@ -6,7 +6,7 @@
             "type": "weapon",
             "name": "Lanzacohetes de carton",
             "description": "¿Un lanzacohetes de carto? ¿Y eso como se supone que debe funcionar?",
-            "longDescription": 
+            "longDescription":
                 "Por mas que parezca una mala idea, este lanzacohetes de carton es una de las armas mas basicas, pero la mismo tiempo mas robustas de la categoria. Tiene una progresion estable en su ataque, sus mejoras son creibles y lineales, y no es muy caro de mejorar. Usarla no genera estorbo en casi ninguna estrategia.",
             "attacks": [
                 [1, 2, 3, 4, 5, 6],
@@ -154,8 +154,8 @@
                 ["vegetable_oil", 1]
             ],
             "effects": [
-                [0, 0, 0, 0, 0, {"effect": "fire", "properties": {"duration": 2, "damage": 2, "intensity": "normal"}}],
-                [0, 0, 0, 0, 0, {"effect": "fire", "properties": {"duration": 3, "damage": 3, "intensity": "normal"}}],
+                [0, 0, 0, 0, 0, {"effect": "fire", "properties": {"duration": 2, "damage": 2, "intensity": "red"}}],
+                [0, 0, 0, 0, 0, {"effect": "fire", "properties": {"duration": 3, "damage": 3, "intensity": "red"}}],
                 [0, 0, 0, 0, 0, {"effect": "fire", "properties": {"duration": 3, "damage": 3, "intensity": "yellow"}}]
             ],
             "description": "De verdad que no entiendo a quien se le ocurrio usar carton para un lanzallamas, pero es de admirar que se carga con aceite de cocina.",
