@@ -472,8 +472,22 @@ class AttackEffectsDisplay {
     }
 
     static putIconInNumber(attackNumber, effectFile) {
+        // Regresa el numero de forma normal
         if (effectFile === 0) return `<span class="attack-number-values">${attackNumber}</span>`;
-        return `<span class="attack-number-values effect-attack" style="background-image: url('${effectFile}'); background-repeat: no-repeat;">${attackNumber}</span>`
+        // Regresa la imagen sin nada asi raro
+        if (effectFile.values === null) return `<span class="attack-number-values effect-attack" style="background-image: url('${effectFile.icon}'); background-repeat: no-repeat;">${attackNumber}</span>`;
+        // Para el fuego, muestra supscripts y lowscripts
+        if (effectFile.values.effect === "fire") {
+            return `
+            <span class="attack-number-values effect-attack" style="background-image: url('${effectFile.icon}'); background-repeat: no-repeat;">
+                ${attackNumber}
+                <span class="effect-modifiers">
+                    <sup>${effectFile.values.properties.damage}</sup>
+                    <sub>${effectFile.values.properties.intensity !== "blue" ? effectFile.values.properties.duration : ""}</sub>
+                </span>
+            </span>`;
+        }
+
     }
 }
 

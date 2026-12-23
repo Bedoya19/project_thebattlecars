@@ -23,12 +23,12 @@ export class EffectsInformationDisplay {
         const splash = effect.splash * 100;
         const svgFile = `src/images/effects_icons/explosive/${direction}-${splash}.svg`;
         console.log(svgFile);
-        return svgFile;
+        return { icon: svgFile, values: null };
     }
 
     static fireEffect(effect) {
         console.log(effect);
         const svgFile = `src/images/effects_icons/fire/fire-${effect.intensity}.svg`;
-        return svgFile;
+        return { icon: svgFile, values: { effect: "fire", properties: effect } };
     }
 }

@@ -26,6 +26,9 @@
     --fondo-cartas-en-deck: #696f77;
     --color-baras-deck: #919191;
     --grosor-bara-deck: 5px;
+
+    --grosor-pequeño: 0.5px;
+    --color-negro: #000;
 }
 
 *, *::before, *::after {
@@ -176,6 +179,7 @@ body {
 #card-selected-information {
     background-color: var(--fondo-carta-seleccionada);
     padding: 15px;
+    overflow-y: auto;
     /*width: 60%;*/
 }
 #card-selected-main-information {
@@ -269,8 +273,8 @@ body {
 }
 
 #deck {
-    height: calc(var(--tamaño-cartas-deck) + 100px);
-    flex-shrink: 0; 
+    height: max(20vh, calc(var(--tamaño-cartas-deck) * 1.2));
+    flex-shrink: 0;
     display: flex;
     background-color: var(--fondo-deck);
 }
@@ -335,6 +339,12 @@ body {
   }
 }
 
+@media (max-width: 1300px) {
+    #deselect-div {
+        flex-direction: column;
+    }
+}
+
 @media (max-width: 1200px) {
     #card-selected-information {
         /*width: 50%;*/
@@ -354,6 +364,13 @@ body {
     }
 }
 
+@media (max-width: 1100px) {
+    .card-board {
+        width: 40px;
+        height: 60px;
+    }
+}
+
 .card-selected-list {
     line-height : 10px;
 }
@@ -368,6 +385,10 @@ img.image-board {
     height: auto;
     padding: 0;
     margin: 0;
+}
+
+.card-selected-attack {
+    padding-bottom: 0;
 }
 
 
@@ -481,6 +502,38 @@ img.image-board {
     align-items: center;
     justify-content: center;
     line-height: 1;
+}
+
+.effect-modifiers {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  line-height: 0.9;
+  font-size: 0.75em;
+  margin-left: -0.2em;
+  position: relative;
+  top: -0.8em;
+}
+
+.attack-number-values sup, .attack-number-values sub {
+  position: static;
+  vertical-align: baseline;
+  top: auto;
+  bottom: auto;
+  font-size: inherit;
+  line-height: 1;
+  margin: 0;
+  padding: 1px 0;
+  text-shadow:
+      calc(var(--grosor-pequeño) * -1) calc(var(--grosor-pequeño) * -1) 0 var(--color-negro),
+      calc(var(--grosor-pequeño) *  1) calc(var(--grosor-pequeño) * -1) 0 var(--color-negro),
+      calc(var(--grosor-pequeño) * -1) calc(var(--grosor-pequeño) *  1) 0 var(--color-negro),
+      calc(var(--grosor-pequeño) *  1) calc(var(--grosor-pequeño) *  1) 0 var(--color-negro),
+      calc(var(--grosor-pequeño) * -1) 0 0 var(--color-negro),
+      calc(var(--grosor-pequeño) *  1) 0 0 var(--color-negro),
+      0 calc(var(--grosor-pequeño) * -1) 0 var(--color-negro),
+      0 calc(var(--grosor-pequeño) *  1) 0 var(--color-negro) !important;
 }
 
 .dialog-gamenotes-header button:hover {
@@ -675,7 +728,7 @@ ul, ol {
 
 .attack-number-values {
     display: inline-block;
-    width: 2.2em;
+    min-width: 1.2em;
     height: 2.2em;
     background-size: contain;
     background-position: center;
@@ -685,6 +738,7 @@ ul, ol {
 }
 
 .effect-attack {
+    width: 2.2em;
     text-shadow:
         -1px -1px 0 #000,
         0   -1px 0 #000,
