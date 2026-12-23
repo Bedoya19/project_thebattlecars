@@ -3,7 +3,7 @@
     Ejecuta las persistencias, y elimina las que ya estan caducadas
 */
 
-import { getCarSquaresFromBoard } from "../../boardData/boardManager";
+import { getCarSquaresFromBoard } from "../../boardData/boardManager.js";
 
 export class PersistenceManager {
     // Metodo que ejecuta todas las persistencias en una casilla de carros
@@ -31,5 +31,21 @@ export class PersistenceManager {
             // NOTA PARA DESPUES: Sera que agrego un "removeExpiredPersistences" antes de ejecutarlos, si por alguna u otra razon, una persistencia quedo caducada antes de pasar este metodo ?
             // No es una prioridad, pero para pensar si es necesario
         }
+    }
+
+    // Retorna una persistencia en especifico
+    // Se basa en el nombre de la persistencia
+    static getSpecificPersistence(carSquare, persistenceName) {
+        for (const persistence of carSquare.persitences) {
+            if (persistence.persistenceName === persistenceName) {
+                return persistence;
+            }
+        }
+    }
+
+    // Agrega una persistencia a una casilla
+    // Metodo sencillo, pero creo que es lo mejor para los poderes
+    static addPersistanceToCarSquare(carSquare, persistence) {
+        carSquare.addPersistance(persistence);
     }
 }

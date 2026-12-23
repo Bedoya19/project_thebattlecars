@@ -8,12 +8,12 @@ import { FirePersistence } from "./persistenceList/firePersistence.js";
 
 export class PersistenceFactory {
     // Crea un efecto de persistencia de fuego, este lo usara la clase de efectos de fuego
-    // Se asume que se mando la parte de .properties
-    static createFirePersistence(effectProperties) {
+    // Se asume que se mando el fuego
+    static createFirePersistence(properties) {
         return new FirePersistence(
-            effectProperties.intensity,
-            effectProperties.duration,
-            effectProperties.damage
-        )
+            properties.intensity,
+            properties.duration,
+            properties.damage
+        );
     }
 }

@@ -34,4 +34,23 @@ export class FirePersistence extends Persistence {
         }
         return this.isExpired;
     }
+
+    // Metodo que actualiza el fuego si llega a ser atacado con un ataque de fuego
+    // Basicamente, lo que pasa si llega el carro a ser atacado con un ataque de fuego mientras esta en llamas, es que el efecto se "fusiona" en sus mejores propiedades.
+    // Lo que se quiere decir es si un carro esta atacado con un ataque de fuego rojo con daño 3 y duracion 2, y recibe un ataque de fuego amarillo de daño 2 y duracion 4, el fuego se vuelve amarillo y aumenta su duracion a 4 (no se suma), pero el daño seguira siendo 3.
+    merge(newFirePersistence) {
+        // Un constante sobre los fuegos
+        // En general los fuegos tienen que ir a un enum serio, vamos a eso
+        const fire_intensities = ["red", "yellow", "blue"];
+
+        if (fire_intensities.indexOf(this.#intensity) < fire_intensities.indexOf(newFirePersistence.#intensity)) {
+            this.#intensity = newFirePersistence.#intensity;
+        }
+        if (this.#damage < newFirePersistence.#damage) {
+            this.#damage = newFirePersistence.#damage;
+        }
+        if (this.#duration < newFirePersistence.#duration) {
+            this.#duration = newFirePersistence.#duration;
+        }
+    }
 }
