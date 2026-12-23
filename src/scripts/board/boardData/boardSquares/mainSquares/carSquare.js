@@ -14,6 +14,7 @@ export class CarSquare extends MainBoardSquare {
     #currentNitro;
     #nitro;
     #repose;
+    #persistence;
 
     // Toca poner por aqui Object.freeze() para evitar errores
     constructor(card, player, zone) {
@@ -25,6 +26,7 @@ export class CarSquare extends MainBoardSquare {
         this.#currentNitro = 0;
         this.#nitro = card.createNitroBehaviour();
         this.#repose = 0;
+        this.#persistence = [];
     }
 
     // Los getters de los datos de las cartas de carros
