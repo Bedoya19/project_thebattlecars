@@ -123,4 +123,9 @@ export class CarSquare extends MainBoardSquare {
             this.#repose--;
         }
     }
+
+    // Agrega una persistencia, bastante simple
+    addPersistence(persistence) {
+        this.#persistence.push(persistence);
+    }
 }
