@@ -8,8 +8,27 @@
 */
 
 export class Persistence {
+    // Dos atributos importantes:
+    // - Nombre de la persistencia. Una manera de diferenciar persistencias (que en ejecuciones pueden ser similares) Esto es si se necesita saber que persistencia es en cualquier momento
+    // - isExpired: Si la persistencia dicha ya expiro. Todas las expiradas son eliminadas despues por parte del manager
+    #persistenceName;
+    #isExpired;
+
+    constructor(persistenceName) {
+        this.#persistenceName = persistenceName;
+        this.#isExpired = false;
+    }
+
     // El que ejecuta la persistencia
     executePersistence() {
         throw new Error(`${this.constructor.name} debe implementar executePersistence()`);
+    }
+
+    // Getters necesarios
+    get isExpired() { return this.#isExpired; }
+    get persistenceName() { return this.#persistenceName; }
+
+    expirePersistence() {
+        this.#isExpired = true;
     }
 }

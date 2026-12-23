@@ -48,6 +48,13 @@ export class CarSquare extends MainBoardSquare {
 
     isNitroManual() { return this.#nitro.isManual; }
 
+    get persistences() { return this.#persistence; }
+
+    // Define las persistencias, probablemente sacadas de un filtro
+    setPersistences(persistences) {
+        this.#persistence = persistences;
+    }
+
     //setCurrentNitro() { this.#currentNitro = this.nitroDuration + 1 };
 
     // --- Temas del manejo de la vida y la capacidad del carro ---
