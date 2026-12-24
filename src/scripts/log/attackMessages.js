@@ -27,9 +27,7 @@ export class AttackMessages {
             return `¡Explosion! ${carSquareInst.name} estuvo en el area de impacto, ¡pero tuvo la suerte que no sufrio ningun daños! Queda intacto pero con el parabrisas encendido`;
         }
         if (attackInfo.isCarDestroyed) {
-            return [
-                `¡Explosion! ${carSquareInst.name} estuvo en la area de explosion y se lo llevo por encima, termino por destruirlo. ${this.showCurrentCarsMessage(carSquareInst.player)}`;
-            ];
+            return `¡Explosion! ${carSquareInst.name} estuvo en la area de explosion y se lo llevo por encima, termino por destruirlo. ${this.showCurrentCarsMessage(carSquareInst.player)}`;
         }
         return `¡Explosion! ${carSquareInst.name} le alcanza la explosion y sufre un daño de ${attackInfo.attack}: ${this.showAtackProgress(attackInfo)}`;
     }
