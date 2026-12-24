@@ -154,9 +154,30 @@
                 ["vegetable_oil", 1]
             ],
             "effects": [
-                [0, 0, 0, 0, 0, {"effect": "fire", "properties": {"duration": 2, "damage": 2, "intensity": "red"}}],
-                [0, 0, 0, 0, 0, {"effect": "fire", "properties": {"duration": 3, "damage": 3, "intensity": "red"}}],
-                [0, 0, 0, 0, 0, {"effect": "fire", "properties": {"duration": 3, "damage": 3, "intensity": "yellow"}}]
+                [
+                    {"effect": "fire", "properties": {"duration": 2, "damage": 3, "intensity": "red"}},
+                    {"effect": "fire", "properties": {"duration": 3, "damage": 1, "intensity": "red"}},
+                    {"effect": "fire", "properties": {"duration": 4, "damage": 2, "intensity": "yellow"}},
+                    {"effect": "fire", "properties": {"duration": 1, "damage": 1, "intensity": "yellow"}},
+                    {"effect": "fire", "properties": {"duration": "permanent", "damage": 1, "intensity": "blue"}},
+                    {"effect": "fire", "properties": {"duration": "permanent", "damage": 2, "intensity": "blue"}}
+                ],
+                [
+                    {"effect": "fire", "properties": {"duration": 3, "damage": 3, "intensity": "red"}},
+                    {"effect": "fire", "properties": {"duration": 4, "damage": 2, "intensity": "red"}},
+                    {"effect": "fire", "properties": {"duration": 4, "damage": 3, "intensity": "yellow"}},
+                    {"effect": "fire", "properties": {"duration": 2, "damage": 2, "intensity": "yellow"}},
+                    {"effect": "fire", "properties": {"duration": "permanent", "damage": 2, "intensity": "blue"}},
+                    {"effect": "fire", "properties": {"duration": "permanent", "damage": 3, "intensity": "blue"}}
+                ],
+                [
+                    {"effect": "fire", "properties": {"duration": 4, "damage": 4, "intensity": "red"}},
+                    {"effect": "fire", "properties": {"duration": 5, "damage": 3, "intensity": "red"}},
+                    {"effect": "fire", "properties": {"duration": 5, "damage": 4, "intensity": "yellow"}},
+                    {"effect": "fire", "properties": {"duration": 3, "damage": 3, "intensity": "yellow"}},
+                    {"effect": "fire", "properties": {"duration": "permanent", "damage": 3, "intensity": "blue"}},
+                    {"effect": "fire", "properties": {"duration": "permanent", "damage": 4, "intensity": "blue"}}
+                ]
             ],
             "description": "De verdad que no entiendo a quien se le ocurrio usar carton para un lanzallamas, pero es de admirar que se carga con aceite de cocina.",
             "longDescription": "Con un ensamblaje inteligente del carton y el uso mas increible que le puedes sacar a un aceite de cocina basico, se logro sacar adelante un arma que puede lanzar fuego. Eso si, necesita su ultima carga, en otras cargas hace un ataque medio debil de carton en cenizas. Pero ya en su ultima, lanza una llamarada que de por si no hace un daño alto, ¡pero le prende fuego al carro enemigo! Este fuego le hace daño por turno al carro enemigo por dos turnos. Si haces la suma, el daño total del fuego sera significante. Si mejoras esta arma con el aceite, hara mas daño por mas turnos, y si la mejoras a su ultimo nivel, ¡ni con nitro se salva de ese daño!",

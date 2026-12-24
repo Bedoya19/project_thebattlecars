@@ -13,6 +13,7 @@ export class FirePersistence extends Persistence {
 
     constructor(intensity, duration, damage) {
         super("fire");
+        console.log("fuego creado:", intensity, duration, damage);
         this.#intensity = intensity;
         this.#duration = duration;
         this.#damage = damage;

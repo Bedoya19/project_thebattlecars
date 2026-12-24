@@ -1,5 +1,5 @@
 /*
-    Toda la informacion actual del juego. Principalmente, la informacion de los jugadores (cantidad de carros faltantes para cada jugador), y 
+    Toda la informacion actual del juego. Principalmente, la informacion de los jugadores (cantidad de carros faltantes para cada jugador), y
     el turno y ronda respectiva.
     La informacion de aqui es usada por clases como mainGame.js para administrar las rondas usnado la informacion respectiva.
 */
@@ -38,7 +38,7 @@ export class StateGame {
         return this.#turn;
     }
     static geCarsFromPlayer(player) {
-        return (player === "player1") ? (this.getCarsPlayers1()) : (this.getCarsPlayers2()); 
+        return (player === "player1") ? (this.getCarsPlayers1()) : (this.getCarsPlayers2());
     }
 
     // - Metodos -
@@ -81,7 +81,7 @@ export class StateGame {
     }
     static removeCarFromPlayer2() {
         --this.#carsPlayer2;
-        
+
         if (this.#carsPlayer2 <= 0) {
             this.endGame("Jugador 1");
         }
@@ -107,7 +107,7 @@ export class StateGame {
         } else {
             announceWinner.innerText = `¡Fin de juego, empate!`;
         }
-        
+
         statePlayers.appendChild(announceWinner);
         // Me da pereza por ahora hacer una funcion que reinicie la pagina
         // Tal vez despues
@@ -130,7 +130,7 @@ export class StateGame {
         // Icono del mazo
         const deckIcon = document.getElementById("deck-icon-current");
         const divDeck = document.getElementById("deck-cards");
-        
+
         // Estara intencionalmente vacio
         //DisplayCardsInDeck.showDeckOfCards(divDeck, []);
 
@@ -166,6 +166,8 @@ export class StateGame {
     // Metodos de cambio de jugador y conseguir el jugador actual
     // Esto es para mayor facilidad y refractorizar para mejor ciertas partes del codigo
     static getCurrentPlayer() { return this.#currentPlayer; }
-    
-    static switchPlayer() { this.#currentPlayer = this.#currentPlayer === "player1" ? "player2" : "player1"; }
+
+    static getOpponentPlayer(player) { return player === "player1" ? "player2" : "player1"; }
+
+    static switchPlayer() { this.#currentPlayer = this.getOpponentPlayer(this.#currentPlayer) }
 }

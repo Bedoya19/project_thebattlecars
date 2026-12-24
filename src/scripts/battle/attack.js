@@ -89,7 +89,7 @@ export class Attack {
 
         // Valores actuales de carga y ataque
         const attackValue = AttackValues.getSumOfAllAttackValues();
-        
+
         // Calcula la reduccion del ataque por la reistencia del nitro
         const attack = AttackValues.getAttackAfterNitroResistance(carSquareInst, attackValue);
         console.log(attack);
@@ -98,7 +98,7 @@ export class Attack {
         // Inicia reposo y cierra la ventana de acciones (temporal este ultimo)
         attackingCarSquareInst.startRepose();
         //ActionWindow.closeActionWindow();
-        
+
         // Ejecuta el ataque
         const attackInfo = this.executeAttack(carSquareInst, attack);
         // Causa efecto si es que es requerido
@@ -221,10 +221,10 @@ export class Attack {
                 this.returnWeaponsToDeck(affectedPlayer, weapons);
             }
             // Le da nitro de recompensa al jugador que destruyo el carro. Actualiza el valor en la ventana de informacion
-            PlayerActions.giveNitroAfterDestroyedCar(StateGame.getCurrentPlayer());
+            PlayerActions.giveNitroAfterDestroyedCar(StateGame.getOpponentPlayer(affectedPlayer));
             GameValuesDisplay.updateNitroValue();
             // Le quita la estetica a la casilla
-            
+
             carSquare.classList.remove("car-nitro-activated");
         }
 

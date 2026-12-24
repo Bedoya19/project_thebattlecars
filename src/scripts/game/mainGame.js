@@ -17,6 +17,7 @@ import { chargeToNextRound, startNextTurn } from "./chargeConfig/chargeMethodFac
 import { LoadConfig } from "./loadConfig.js";
 import { reduceReposeFromAllCars } from "../board/boardData/boardManager.js";
 import { ActionWindowDisplay } from "../display/ActionWindowDisplay.js";
+import { PersistenceManager } from "../board/boardEffects/persistences/persistenceManager.js";
 
 // Como lo ha sido siempre en este proyecto, se va a crear una clase
 // En general ha sido asi en todo el proyecto para facilitar la importacion y exportacion de funciones hacia
@@ -29,7 +30,7 @@ export class MainGame {
         //const newPlayer = (currentPlayer === "player1") ? "player2" : "player1";
         //document.getElementById("deck").dataset.player = newPlayer;
         StateGame.switchPlayer();
-        
+
         // Reinicia el deck en su totalidad
         // Toca conseguir primero los ementos del documento necesario para
         // el cambio del deck
@@ -76,6 +77,9 @@ export class MainGame {
         }
         // Genera inmediatamente una carga para el jugador, y actualiza los datos
         const newPlayer = StateGame.getCurrentPlayer();
+
+        // Por ahora, se va a poner la persistencia aqui
+        PersistenceManager.executePersistences(newPlayer);
         //PlayerActions.generateChargeForPlayer(newPlayer);
         chargeToNextRound(newPlayer);
         GameValuesDisplay.updateAllValues(

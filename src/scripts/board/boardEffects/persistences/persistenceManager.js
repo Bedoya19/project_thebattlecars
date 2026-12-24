@@ -16,15 +16,17 @@ export class PersistenceManager {
     static removeExpiredPersistences(carSquare) {
         const currentPersistences = carSquare.persistences.filter(
             (persistence) => {
-                !persistence.isExpired;
+                return !persistence.isExpired;
             })
         carSquare.setPersistences(currentPersistences);
     }
 
     // Recoge todas las casillas de carros, y hace todas estas cosas anteriores en cada una
     static executePersistences(player) {
+        console.log("Persistencias de " + player);
         const carSquares = getCarSquaresFromBoard(player);
         for (const carSquare of carSquares) {
+            console.log(carSquare);
             // Ejecuta las persistencias, y elimina las que ya caducaron
             this.executePersistencesInCarSquare(carSquare);
             this.removeExpiredPersistences(carSquare);
@@ -46,6 +48,6 @@ export class PersistenceManager {
     // Agrega una persistencia a una casilla
     // Metodo sencillo, pero creo que es lo mejor para los poderes
     static addPersistenceToCarSquare(carSquare, persistence) {
-        carSquare.addPersistance(persistence);
+        carSquare.addPersistence(persistence);
     }
 }

@@ -21,7 +21,7 @@ export class FireEffect extends GeneralEffect {
         const properties = {
             intensity: this.intensity,
             damage: this.damage,
-            duration: this.intensity !== "blue" ? this.intensity : Infinity
+            duration: this.intensity !== "blue" ? this.duration : Infinity
         };
         const firePersistence = PersistenceFactory.createFirePersistence(properties);
 

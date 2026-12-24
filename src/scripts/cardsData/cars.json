@@ -13,7 +13,7 @@
             "nitro": [9, 3],
             "image": "./src/images/cars/dodgedartgt.png",
             "nitroBuff": [2, 2],
-            "class": "normal" 
+            "class": "normal"
         },
         {
             "id": "car-tesla-model-3",
@@ -52,7 +52,7 @@
             "name": "Speedcar 1",
             "description": "Un carro todoterreno y rapido, preparado para ser colocado y atacar.",
             "longDescription": "Este carcross todoterreno esta listo para salir como un bolido en la pista. Se coloca, se le pone un arma y se ataca, ¡todo bajo un solo poder! El enemigo no tendra tiempo para preparase y recibira una paliza que podra mandar a cenizas alguno de sus carros. Ten en cuenta que despues de esta entrada el carro requiere un tiempo de reposo de algunos turnos que le dan tiempo suficiente al enemigo para dejarlo tambien cenizas. Si tienes un carro que esta siendo una piedra en el zapato y sientes que tienes el ambiente perfecto, puedes usarla para dejar un crater.",
-            "health": 3,
+            "health": 50,
             "capacity": 2,
             "attBuff": 4,
             "nitro": [6, 3],
