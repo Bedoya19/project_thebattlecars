@@ -1,4 +1,4 @@
-/* 
+/*
     Clase madre de Player1 y Player2.
     Contiene toda la logica compartida entre ambos jugadores.
 */
@@ -7,7 +7,7 @@ import { StateGame } from "../game/stateGame.js";
 import { LoadConfig } from "../game/loadConfig.js";
 
 export class Player {
-    /* 
+    /*
         Esta vez ya no sera static, sino que se pueden crear objetos de Players
         Esto en teoria deberia de simplificar PlayerActions, evitar ciertos bugs, y ya para una mayor
         flexibilidad cuando lleguen los bots y el multijugador en linea (que eso sera muy a futuro)
@@ -15,7 +15,7 @@ export class Player {
     constructor(decks) { this.decks = decks; this.nitro = 0; this.power = 1; this.charge = 1; }
 
     // Getters de decks
-    
+
     getDecks() {
         return this.decks;
     }
@@ -129,8 +129,8 @@ export class Player {
     }
 
     // Dar nitro por carro destruido
-    async giveNitroForDestroyedCar() {
-        this.nitro += await LoadConfig.loadNitroPerCar();
+    giveNitroForDestroyedCar() {
+        this.nitro += LoadConfig.loadNitroPerCar();
     }
 
     // Quitar nitro

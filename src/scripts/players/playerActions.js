@@ -70,8 +70,8 @@ export class PlayerActions {
     }
 
     // Dar nitro al jugador a un valor en especifico
-    static async giveNitroAfterDestroyedCar(player) {
-        await players[player].giveNitroForDestroyedCar();
+    static giveNitroAfterDestroyedCar(player) {
+        players[player].giveNitroForDestroyedCar();
     }
 
     // Dar el gasto del poder al respecito jugador

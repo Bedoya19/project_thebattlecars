@@ -1,7 +1,7 @@
-/* 
+/*
     Clase madre de Player1 y Player2.
     Contiene toda la logica compartida entre ambos jugadores.
-    
+
     NOTA IMPORTANTE - Por que "_" y no "#":
     Los campos privados reales de JS (con "#") no son heredables — las subclases
     no pueden acceder a "this.#decks" si "#decks" fue declarado en la clase madre.
@@ -120,8 +120,8 @@ export class Player {
     }
 
     // Dar nitro por carro destruido
-    static async giveNitroForDestroyedCar() {
-        this._nitro += await LoadConfig.loadNitroPerCar();
+    static giveNitroForDestroyedCar() {
+        this._nitro += LoadConfig.loadNitroPerCar();
     }
 
     // Quitar nitro
@@ -153,7 +153,7 @@ export class Player {
         // Elimina la carta de la pila. Se espera que se agregue a algun otro lado despues
         this._decks[deck].splice(pileIndex, 1);
 
-        
+
 
         return randomCard;
     }

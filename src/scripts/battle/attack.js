@@ -47,7 +47,7 @@ export class Attack {
         }
     }
 
-    static async attack(carSquare) {
+    static attack(carSquare) {
         // Banderas si:
         // - El carro fue destruido
         // - El arma ya no tiene energia

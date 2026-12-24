@@ -264,7 +264,7 @@ export class DisplayCardInformation {
             // Mensaje que devuelve el carro destruido
             return `
             <h2 class="card-selected-information">${carAttackedInstance.name} fue atacado por un ataque de carga ${charge}, que cause un daño de ${attack}. ¡Suficiente para destruirlo!</h2>
-            <h2 class="card-selected-information">Le quedarian al ${this.convertPlayerString(carAttackedElement.id.slice(0,7))} ${StateGame.geCarsFromPlayer(carAttackedElement.id.slice(0,7)) - 1} carros restantes</h2>
+            <h2 class="card-selected-information">Le quedarian al ${this.convertPlayerString(carAttackedElement.id.slice(0,7))} ${StateGame.geCarsFromPlayer(carAttackedElement.id.slice(0,7))} carros restantes</h2>
             `;
         }
         // Muestra un mensaje especial si el ataque que se intento hacer es 0

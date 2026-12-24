@@ -16,8 +16,8 @@ export class LoadConfig {
     }
 
     // Devuelve el nitro dado por cada carro destrozado
-    static async loadNitroPerCar() {
-        const data = await this.loadConfig();
+    static loadNitroPerCar() {
+        const data = this.loadConfig();
         return data["nitro_per_car"];
     }
 
