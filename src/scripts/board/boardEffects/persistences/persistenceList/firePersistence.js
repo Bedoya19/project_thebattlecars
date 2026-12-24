@@ -4,6 +4,7 @@
 */
 
 import { Attack } from "../../../../battle/attack.js";
+import { GameNotesDisplay } from "../../../../display/gameNotesDisplay.js";
 import { Persistence } from "../persistence.js";
 
 export class FirePersistence extends Persistence {
@@ -20,12 +21,13 @@ export class FirePersistence extends Persistence {
     }
 
     executePersistence(carSquare) {
+        let attackInfo;
         if (this.#intensity === "red") {
             // Ataca el carro de manera normal
-            Attack.executeAttackWithResistance(carSquare, this.#damage);
+            attackInfo = Attack.executeAttackWithResistance(carSquare, this.#damage);
         } else {
             // Ataca el carro Y se salta cualquier resistencia de nitro que se tenga
-            Attack.executeAttack(carSquare, this.#damage);
+            attackInfo = Attack.executeAttack(carSquare, this.#damage);
         }
 
         // Reduce la duracion, con un fuego azul, con Infinity da la misma cosa
@@ -33,6 +35,9 @@ export class FirePersistence extends Persistence {
         if (this.#duration <= 0) {
             this.expirePersistence();
         }
+
+        GameNotesDisplay.addAttackFromFire(carSquare, attackInfo, this.#intensity, this.#duration)
+
         return this.isExpired;
     }
 

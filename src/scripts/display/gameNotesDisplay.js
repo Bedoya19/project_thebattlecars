@@ -170,4 +170,9 @@ export class GameNotesDisplay{
     static addAttackFromExplosion(carSquareInst, attackInfo) {
         this.addTurnNote(AttackMessages.splashExplosionMessage(carSquareInst, attackInfo));
     }
+
+    // Nota sobre daño causado por fuego
+    static addAttackFromFire(carSquareInst, attackInfo, intensity, duration) {
+        this.addTurnNote(AttackMessages.fireAttackMessage(carSquareInst, attackInfo, intensity, duration))
+    }
 }
