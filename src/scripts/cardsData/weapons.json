@@ -140,6 +140,46 @@
             "image": "./src/images/weapons/.png"
         },
         {
+            "id": "weapon-cardboard-bow",
+            "category": "category 1",
+            "type": "weapon",
+            "name": "Arco de Carton",
+            "description": "Si, el carton de aqui se puede tensar. Si, las fechas son de carton, y si, hacen mas daño de lo que piensas",
+            "longDescription": "Aunque suene absurdo, un arco de carton con flechas de carton si sirven, y tendras un arma bastante solida. Si es correcto que su primera mejora puede dejar mucho de que desear, pero al permitirte mejorar el arma, logra mejorar. En su ultima mejora, la punteria es perfecta y haras el mismo daño en todas sus cargas, entonces aprovecha.",
+            "attacks": [
+                [1, 1, 2, 2, 3, 3],
+                [1, 2, 2, 3, 4, 5],
+                [2, 2, 3, 5, 5, 5],
+                [5, 5, 5, 5, 5, 5]
+            ],
+            "energy": 3,
+            "materials": [
+                ["cardboard", 4],
+                ["glue", 2]
+            ],
+            "image": "./src/images/weapons/.png"
+        },
+        {
+            "id": "weapon-foam-rifle",
+            "category": "category 1",
+            "type": "weapon",
+            "name": "Rifle de Fomi",
+            "description": "Tal vez no tan mortal que un rifle real, pero si puede pinchar una llanta con los angulos correctos.",
+            "longDescription": "Un rifle improvisado que su cañon esta hecho de fomi. De la distancia tal vez si da miedo, pero el azul del fomi si le baja un poco el miedo. Esta es un arma que no tiene muchas cosas raras, pero si requiere un angulo bueno para que golpee: Solo las cargas impares pueden hacer daño significante, y esta brecha entre el buen angulo se exitende aun mas entre mas la mejores.",
+            "attacks": [
+                [2, 1, 4, 1, 6, 1],
+                [3, 1, 5, 1, 7, 1],
+                [4, 1, 6, 1, 8, 1],
+                [5, 1, 7, 1, 9, 1]
+            ],
+            "energy": 5,
+            "materials": [
+                ["cardboard", 6],
+                ["foamsheet", 4]
+            ],
+            "image": "./src/images/weapons/.png"
+        },
+        {
             "id": "weapon-cardboard-flamethrower",
             "name": "Lanzallamas de Carton",
             "category": "category 1",
