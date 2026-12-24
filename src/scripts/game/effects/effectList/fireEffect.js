@@ -21,9 +21,9 @@ export class FireEffect extends GeneralEffect {
         const properties = {
             intensity: this.intensity,
             damage: this.damage,
-            duration: this.duration
+            duration: this.intensity !== "blue" ? this.intensity : Infinity
         };
-        firePersistence = PersistenceFactory.createFirePersistence(properties);
+        const firePersistence = PersistenceFactory.createFirePersistence(properties);
 
         this.applyFire(carSquareInst, firePersistence);
     }
@@ -40,7 +40,7 @@ export class FireEffect extends GeneralEffect {
             currentFire.merge(firePersistence);
         } else {
             // Sino, inyecta la persistencia
-            PersistenceManager.addPersistanceToCarSquare(carSquareInst, firePersistence);
+            PersistenceManager.addPersistenceToCarSquare(carSquareInst, firePersistence);
         }
     }
 }

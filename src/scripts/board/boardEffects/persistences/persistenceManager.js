@@ -36,7 +36,7 @@ export class PersistenceManager {
     // Retorna una persistencia en especifico
     // Se basa en el nombre de la persistencia
     static getSpecificPersistence(carSquare, persistenceName) {
-        for (const persistence of carSquare.persitences) {
+        for (const persistence of carSquare.persistences) {
             if (persistence.persistenceName === persistenceName) {
                 return persistence;
             }
@@ -45,7 +45,7 @@ export class PersistenceManager {
 
     // Agrega una persistencia a una casilla
     // Metodo sencillo, pero creo que es lo mejor para los poderes
-    static addPersistanceToCarSquare(carSquare, persistence) {
+    static addPersistenceToCarSquare(carSquare, persistence) {
         carSquare.addPersistance(persistence);
     }
 }
