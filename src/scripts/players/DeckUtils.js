@@ -3,6 +3,8 @@ Clase general sobre algunos controles/acciones en especifico del mazo que no nec
 PlayerActions.
 */
 
+import { getAllMaterialsFromCategory } from "../models/constants/materialRepository.js";
+
 export class DeckUtils {
     // Cuenta la cantidad de cartas en un mazo.
     static countCardsInDeck(deck) {
@@ -24,13 +26,35 @@ export class DeckUtils {
         const countCards = {};
 
         for (const card of materialDeck) {
-            if (card.materialInQuestion in countCards) {
-                countCards[card.materialInQuestion] += (1 * card.quantity);
+            if (card.materialInQuestion === "fullkit") {
+                const materials = getAllMaterialsFromCategory(card.category);
+                for (const material of materials) {
+                    //if (material in countCards) {
+                    //    countCards[material] += (1 * card.quantity);
+                    //} else {
+                    //    countCards[material] = (1 * card.quantity);
+                    //}
+                    this.addMaterialsToCount(countCards, material, card.quantity);
+                }
             } else {
-                countCards[card.materialInQuestion] = (1 * card.quantity);
+                this.addMaterialsToCount(countCards, card.materialInQuestion, card.quantity);
             }
+            // if (card.materialInQuestion in countCards) {
+            //     countCards[card.materialInQuestion] += (1 * card.quantity);
+            // } else {
+            //     countCards[card.materialInQuestion] = (1 * card.quantity);
+            // }
+
         }
         return countCards;
+    }
+
+    static addMaterialsToCount(countCards, material, quantity) {
+        if (material in countCards) {
+            countCards[material] += (1 * quantity);
+        } else {
+            countCards[material] = (1 * quantity);
+        }
     }
 
     // Devuelve un array de las cartas de material ordenadas por cantidad

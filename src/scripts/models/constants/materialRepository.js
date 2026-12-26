@@ -14,6 +14,6 @@ const MATERIALS_REPOSITORY = {
     ]
 }
 
-function getAllMaterialsFromCategory(category) {
-    return MATERIALS_REPOSITORY["category 1"].map(item => item.name);
+export function getAllMaterialsFromCategory(category) {
+    return MATERIALS_REPOSITORY[category].map(item => item.name);
 }
