@@ -46,10 +46,19 @@ const foamsheet3  = await MaterialCard.loadMaterialObjectFromJSON("category1", 2
 // - Aceite
 const oil1        = await MaterialCard.loadMaterialObjectFromJSON("category1", 30);
 
+// - Fullkits
+const FK = { x1: 35, x3: 36, x5: 37, x10: 38, xinf: 39 };
+const fk1   = await MaterialCard.loadMaterialObjectFromJSON("category1", FK.x1);
+const fk3   = await MaterialCard.loadMaterialObjectFromJSON("category1", FK.x3);
+const fk5   = await MaterialCard.loadMaterialObjectFromJSON("category1", FK.x5);
+const fk10  = await MaterialCard.loadMaterialObjectFromJSON("category1", FK.x10);
+const fkInf = await MaterialCard.loadMaterialObjectFromJSON("category1", FK.xinf);
+
 // Helper: repeat a card N times (keeps the arrays readable)
 const times = (card, n) => Array.from({ length: n }, () => card);
 
 // The 60-card material deck per the decklist
+/*
 const materialDeckP1 = [
   ...times(cardboard1, 10),
   ...times(cardboard3, 7),
@@ -64,7 +73,11 @@ const materialDeckP1 = [
   ...times(foamsheet1, 5),
   ...times(foamsheet3, 4),
   ...times(oil1, 1),
-];
+  ]; */
+const materialDeckP1 = [
+    ...times(cardboard1, 30),
+    ...times(fk1, 30)
+]
 
 export const decksP1 = {
   "cars": [carCard1, carCard1, carCard1, carCard2, carCard3],

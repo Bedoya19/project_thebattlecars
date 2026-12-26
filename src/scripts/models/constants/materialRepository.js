@@ -2,6 +2,8 @@
     Alternativa moderna a la lista de materiales
 */
 
+import { DataConversor } from "./enums.js";
+
 const MATERIALS_REPOSITORY = {
     "category 1": [
         { "name": "cardboard", "rarity": 1 },
@@ -15,5 +17,5 @@ const MATERIALS_REPOSITORY = {
 }
 
 export function getAllMaterialsFromCategory(category) {
-    return MATERIALS_REPOSITORY[category].map(item => item.name);
+    return MATERIALS_REPOSITORY[DataConversor.enumToString(category)].map(item => item.name);
 }
