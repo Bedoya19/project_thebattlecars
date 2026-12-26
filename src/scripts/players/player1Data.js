@@ -25,6 +25,7 @@ const weaponCard4 = await WeaponCard.loadWeaponObjectFromJSON("category1", 9);
 const cardboard1  = await MaterialCard.loadMaterialObjectFromJSON("category1", 0);
 const cardboard3  = await MaterialCard.loadMaterialObjectFromJSON("category1", 1);
 const cardboard5  = await MaterialCard.loadMaterialObjectFromJSON("category1", 2);
+const cardboardinf = await MaterialCard.loadMaterialObjectFromJSON("category1", 4);
 
 // - Caucho
 const rubberband1 = await MaterialCard.loadMaterialObjectFromJSON("category1", 5);
@@ -58,7 +59,6 @@ const fkInf = await MaterialCard.loadMaterialObjectFromJSON("category1", FK.xinf
 const times = (card, n) => Array.from({ length: n }, () => card);
 
 // The 60-card material deck per the decklist
-/*
 const materialDeckP1 = [
   ...times(cardboard1, 10),
   ...times(cardboard3, 7),
@@ -73,11 +73,12 @@ const materialDeckP1 = [
   ...times(foamsheet1, 5),
   ...times(foamsheet3, 4),
   ...times(oil1, 1),
-  ]; */
+];
+/*
 const materialDeckP1 = [
     ...times(cardboard1, 30),
-    ...times(fk1, 30)
-]
+    ...times(cardboardinf, 30)
+    ] */
 
 export const decksP1 = {
   "cars": [carCard1, carCard1, carCard1, carCard2, carCard3],

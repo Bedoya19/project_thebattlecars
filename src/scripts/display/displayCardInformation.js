@@ -524,10 +524,14 @@ class ProcessDeckInformation {
     static processMaterialDeck(deck, player) {
         const materialCount = DeckUtils.countMaterialsInDeck(deck);
 
+        const materialInfinityCount = DeckUtils.showMaterialsInDeck(deck);
+
+        console.log(materialInfinityCount);
+
         return `
         <h2 id="deck-general-informatio-title" class="card-selected-information">Materiales</h2>
         <h3 class="card-selected-information">Materiales actuales en el mazo:</h3>
-        ${this.getObjectCardsToList(materialCount)}
+        ${this.getOjbetCardsToListInfinity(materialInfinityCount)}
         `;
     }
 
@@ -553,6 +557,19 @@ class ProcessDeckInformation {
             //console.log(card, count);
             list += `<li class="card-selected-information">${card}: ${count}</li>`
         }
+        return list += ordered ? "</ol>" : "</ul>";
+    }
+
+    static getOjbetCardsToListInfinity(objectCards, ordered = false) {
+        console.log(objectCards);
+        const listHTML = ordered ? "<ol>" : "<ul>";
+        let list = listHTML;
+
+        for (const [card, object] of Object.entries(objectCards)) {
+            console.log(card, object);
+            list += `<li class="card-selected-information">${card}: ${object.quantity} ${object.infinity !== 0 ? ("+ " + object.infinity + " &infin;") : ""}</li>`
+        }
+
         return list += ordered ? "</ol>" : "</ul>";
     }
 }

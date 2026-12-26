@@ -49,11 +49,44 @@ export class DeckUtils {
         return countCards;
     }
 
+    static showMaterialsInDeck(materialDeck) {
+        const countCards = {};
+
+        for (const card of materialDeck) {
+            if (card.materialInQuestion === "fullkit") {
+                const materials = getAllMaterialsFromCategory(card.category);
+                for (const material of materials) {
+                    this.addMaterialsToCountInfinity(countCards, material, card.quantity);
+                }
+            } else {
+                this.addMaterialsToCountInfinity(countCards, card.materialInQuestion, card.quantity);
+            }
+        }
+        return countCards;
+    }
+
     static addMaterialsToCount(countCards, material, quantity) {
         if (material in countCards) {
             countCards[material] += (1 * quantity);
         } else {
             countCards[material] = (1 * quantity);
+        }
+    }
+
+    static addMaterialsToCountInfinity(countCards, material, quantity) {
+        const isInfinite = quantity === "Infinity" || quantity === Infinity;
+        const amount = isInfinite ? 0 : Number(quantity);
+
+        if (material in countCards) {
+            if (isInfinite) {
+                countCards[material].infinity += 1;
+            } else {
+                countCards[material].quantity += amount;
+            }
+        } else {
+            countCards[material] = isInfinite
+                ? { quantity: 0, infinity: 1 }
+                : { quantity: amount, infinity: 0 };
         }
     }
 
