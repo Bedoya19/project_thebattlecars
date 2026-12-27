@@ -15,10 +15,10 @@ const carCard2 = await ElectricCarCard.loadCarObjectFromJSON("category1", 1);
 const carCard3 = await MotorcycleCard.loadCarObjectFromJSON("category1", 2);
 
 // Armas
-const weaponCard1 = await WeaponCard.loadWeaponObjectFromJSON("category1", 0);
-const weaponCard2 = await WeaponCard.loadWeaponObjectFromJSON("category1", 1);
-const weaponCard3 = await WeaponCard.loadWeaponObjectFromJSON("category1", 2);
-const weaponCard4 = await WeaponCard.loadWeaponObjectFromJSON("category1", 9);
+const cardboardrocketlauncher = await WeaponCard.loadWeaponObjectFromJSON("category1", 0);
+const cardboxlauncher = await WeaponCard.loadWeaponObjectFromJSON("category1", 1);
+const slingshot = await WeaponCard.loadWeaponObjectFromJSON("category1", 2);
+const cardboardflamethrower = await WeaponCard.loadWeaponObjectFromJSON("category1", 9);
 
 // Materiales
 // - Carton
@@ -55,7 +55,7 @@ const fk5   = await MaterialCard.loadMaterialObjectFromJSON("category1", FK.x5);
 const fk10  = await MaterialCard.loadMaterialObjectFromJSON("category1", FK.x10);
 const fkInf = await MaterialCard.loadMaterialObjectFromJSON("category1", FK.xinf);
 
-// Helper: repeat a card N times (keeps the arrays readable)
+// Repite las cartas una n cantidad de veces
 const times = (card, n) => Array.from({ length: n }, () => card);
 
 // The 60-card material deck per the decklist
@@ -82,16 +82,16 @@ const materialDeckP1 = [
 
 export const decksP1 = {
   "cars": [carCard1, carCard1, carCard1, carCard2, carCard3],
-  "weapons": [weaponCard1, weaponCard2, weaponCard3, weaponCard4],
+  "weapons": [cardboardrocketlauncher, cardboxlauncher, slingshot, cardboardflamethrower],
   "weapons_pile": [
-    ...times(weaponCard1, 15),
-    ...times(weaponCard2, 10),
-    ...times(weaponCard3, 10),
+    ...times(cardboardrocketlauncher, 15),
+    ...times(cardboxlauncher, 10),
+    ...times(slingshot, 10),
   ],
   "weapons_storage": [
-    ...times(weaponCard1, 15),
-    ...times(weaponCard2, 10),
-    ...times(weaponCard3, 10),
+    ...times(cardboardrocketlauncher, 15),
+    ...times(cardboxlauncher, 10),
+    ...times(slingshot, 10),
   ],
   "materials": [],
   "materials_pile": [...materialDeckP1],

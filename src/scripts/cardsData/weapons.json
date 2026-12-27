@@ -164,7 +164,7 @@
             "category": "category 1",
             "type": "weapon",
             "name": "Rifle de Fomi",
-            "description": "Tal vez no tan mortal que un rifle real, pero si puede pinchar una llanta con los angulos correctos.",
+            "description": "Fusila a los carros enemigos, pero es necesario el angulo impar correcto para que golpee bien.",
             "longDescription": "Un rifle improvisado que su cañon esta hecho de fomi. De la distancia tal vez si da miedo, pero el azul del fomi si le baja un poco el miedo. Esta es un arma que no tiene muchas cosas raras, pero si requiere un angulo bueno para que golpee: Solo las cargas impares pueden hacer daño significante, y esta brecha entre el buen angulo se exitende aun mas entre mas la mejores.",
             "attacks": [
                 [2, 1, 4, 1, 6, 1],
