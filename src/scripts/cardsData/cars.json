@@ -74,7 +74,7 @@
             "nitro": [10, 1],
             "nitroBuff": [1, 1],
             "class": "normal",
-            "image": "./src/images/cars/speedcar1.png"
+            "image": "./src/images/cars/renault-duster.png"
         },
         {
             "id": "car-ford-ranger",
@@ -82,14 +82,14 @@
             "type": "car",
             "name": "Ford Ranger",
             "description": "Camioneta para el trabajo pesado. Aunque su ataque no es alto",
-            "longDescription": "Este carcross todoterreno esta listo para salir como un bolido en la pista. Se coloca, se le pone un arma y se ataca, ¡todo bajo un solo poder! El enemigo no tendra tiempo para preparase y recibira una paliza que podra mandar a cenizas alguno de sus carros. Ten en cuenta que despues de esta entrada el carro requiere un tiempo de reposo de algunos turnos que le dan tiempo suficiente al enemigo para dejarlo tambien cenizas. Si tienes un carro que esta siendo una piedra en el zapato y sientes que tienes el ambiente perfecto, puedes usarla para dejar un crater.",
+            "longDescription": "Ford Ranger, una camioneta con capo bastante sencilla. Efocada para trabajo, transportar carga de un lado a otro de forma eficiente. La durabilidad de este carro es de locos, que tiene que aguantar peso y distancias grandes, tiene una vida excepcional, dificilmente vista en esta categoria. Tiene un gran pecado, su caja de cambios esta hecha para torque y llevar carga, no para velocidad, eso lo hace demasiado lento para esta competencia, y eso significa una reduccion de ataque bastante critico. Una carga excepcional de las armas mas fuertes no haran mucho daño. Tambien es muy tragona en gasolina, requiere relativas altas cantidades de nitro para una corta duracion, y su mejora no es significativa, ni llega a darle resistencia adicional. Que estas criticas no hagan descartar este carro. Su alta vida y capacidad le permite darse el lujo de tomar un rol mas pasivo pero calculador y tactico, especialmente entre mas se avance en la partida. Usalo bien y veras como se vuelve tu carro mas importante del mazo.",
             "health": 35,
-            "capacity": 7,
+            "capacity": 8,
             "attBuff": -6,
             "nitro": [12, 4],
             "nitroBuff": [0, 3],
             "class": "normal",
-            "image": "./src/images/cars/speedcar1.png"
+            "image": "./src/images/cars/ford-ranger.png"
         },
         {
             "id": "car-chevrolet-sail",
@@ -97,14 +97,14 @@
             "type": "car",
             "name": "Chevrolet Sail",
             "description": "Aunque no muy intimidante, este carrito puede sacarte de algun aprieto. El ahorro de gasolina es increible",
-            "longDescription": "Este carcross todoterreno esta listo para salir como un bolido en la pista. Se coloca, se le pone un arma y se ataca, ¡todo bajo un solo poder! El enemigo no tendra tiempo para preparase y recibira una paliza que podra mandar a cenizas alguno de sus carros. Ten en cuenta que despues de esta entrada el carro requiere un tiempo de reposo de algunos turnos que le dan tiempo suficiente al enemigo para dejarlo tambien cenizas. Si tienes un carro que esta siendo una piedra en el zapato y sientes que tienes el ambiente perfecto, puedes usarla para dejar un crater.",
+            "longDescription": "El Chevrolet Sail si que es un carro pequeño. No tienen mucha vida, su ataque es alto pero no exagerado, y tiene muy baja capacidad de armas. No es un carro descrestante. Pero si es muy practico y mas que todo, con un kilometraje bastante atractivo. Su nitro es barato y dura una buena cantidad de tiempo, y su nitro otorga resistencia necesaria para tenerlo mas tiempo en el juego. Se le puede sacar mas jugo al carro de lo que originalmente se puede pensar",
             "health": 6,
             "capacity": 2,
             "attBuff": 2,
-            "nitro": [5, 5],
+            "nitro": [4, 5],
             "nitroBuff": [4, 1],
             "class": "normal",
-            "image": "./src/images/cars/speedcar1.png"
+            "image": "./src/images/cars/chevrolet-sail.png"
         },
         {
             "id": "car-toyota-fj-land-cruiser",
@@ -119,7 +119,7 @@
             "nitro": [17, 3],
             "nitroBuff": [12, 0],
             "class": "normal",
-            "image": "./src/images/cars/speedcar1.png"
+            "image": "./src/images/cars/toyota-fj-cruiser.png"
         },
         {
             "id": "car-ram-700",
@@ -131,16 +131,16 @@
             "health": 30,
             "capacity": 7,
             "attBuff": -4,
-            "nitro": [16, 5],
+            "nitro": [16, 2],
             "nitroBuff": [1, 5],
             "class": "normal",
-            "image": "./src/images/cars/speedcar1.png"
+            "image": "./src/images/cars/dodge-ram-700.png"
         },
         {
             "id": "car-renault-logan-training-ver",
             "category": "category 1",
             "type": "car",
-            "name": "Renault Logan - De Enseñanza",
+            "name": "Renault Logan - Edicion De Enseñanza",
             "description": "Precaucion: Aprendiz al volante, vehiculo en practica, Mantenga su distancia.",
             "longDescription": "Una version modificada del Renault Logan para los buñuelos. Esta explicacion es la forma mas aburrida para describir la inmensa tecnologia que tiene adentro de este carro con aspecto aburrido: Este es un modelo especial del que llamamos 'Carro de Doble Pilotaje', o CDP de corto. Un carro con dos timones, dos pedales, dos pilotos manejando al mismo tiempo. O para mayor eficiencia uno maneja y otro ataca. Lo que eso significa aqui es que puedes hacer dos acciones a la vez, con tan solo un poder. Bastante util, sin embargo, la carroceria si es mas debil, y es super fragil, entonces recibe mas daño en todo ataque recibido. Ten cuidado con eso...",
             "health": 12,
@@ -150,7 +150,7 @@
             "nitro": [7, 3],
             "nitroBuff": [2, 3],
             "class": "dpc",
-            "image": "./src/images/cars/speedcar1.png"
+            "image": "./src/images/cars/renault-logan-enseñanza.png"
         }
     ],
     "category2": [],

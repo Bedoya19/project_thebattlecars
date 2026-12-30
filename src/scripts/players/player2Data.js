@@ -9,14 +9,22 @@ import { MaterialCard } from "../models/cards/MaterialCard.js";
 import { Player } from "./Player.js";
 
 // Carros
-const carCard1 = await CarCard.loadCarObjectFromJSON("category1", 0);
-const carCard4 = await OffroadCarCard.loadCarObjectFromJSON("category1", 3);
+const dodgeDartGT = await CarCard.loadCarObjectFromJSON("category1", 0);
+const speedcar1 = await OffroadCarCard.loadCarObjectFromJSON("category1", 3);
+const chevroletSail = await CarCard.loadCarObjectFromJSON("category1", 6);
+const fjLandCruiser = await CarCard.loadCarObjectFromJSON("category1", 7);
+const dodgeRam700 = await CarCard.loadCarObjectFromJSON("category1", 8);
 
 // Armas
-const weaponCard1 = await WeaponCard.loadWeaponObjectFromJSON("category1", 0);
-const weaponCard2 = await WeaponCard.loadWeaponObjectFromJSON("category1", 1);
-const weaponCard3 = await WeaponCard.loadWeaponObjectFromJSON("category1", 2);
-const weaponCard4 = await WeaponCard.loadWeaponObjectFromJSON("category1", 10);
+const cardboardrocketlauncher = await WeaponCard.loadWeaponObjectFromJSON("category1", 0);
+const cardboxlauncher = await WeaponCard.loadWeaponObjectFromJSON("category1", 1);
+const slingshot = await WeaponCard.loadWeaponObjectFromJSON("category1", 2);
+
+const cardboardBow = await WeaponCard.loadWeaponObjectFromJSON("category1", 7);
+const foamRifle = await WeaponCard.loadWeaponObjectFromJSON("category1", 8);
+const foamCymballDispenser = await WeaponCard.loadWeaponObjectFromJSON("category1", 6);
+
+const explosiveDispenser = await WeaponCard.loadWeaponObjectFromJSON("category1", 10);
 
 // Materiales
 // - Carton
@@ -63,17 +71,25 @@ const materialDeckP2 = [
 ];
 
 export const decksP2 = {
-  "cars": [carCard1, carCard1, carCard1, carCard4, carCard4],
-  "weapons": [weaponCard1, weaponCard2, weaponCard3, weaponCard4],
+  "cars": [dodgeRam700, fjLandCruiser, dodgeDartGT, chevroletSail, speedcar1],
+  "weapons": [],
   "weapons_pile": [
-    ...times(weaponCard1, 15),
-    ...times(weaponCard2, 10),
-    ...times(weaponCard3, 10),
+      ...times(cardboardrocketlauncher, 10),
+      ...times(cardboxlauncher, 7),
+      ...times(slingshot, 7),
+        ...times(cardboardBow, 6),
+        ...times(foamRifle, 6),
+        ...times(foamCymballDispenser, 3),
+      ...times(explosiveDispenser, 1)
   ],
   "weapons_storage": [
-    ...times(weaponCard1, 15),
-    ...times(weaponCard2, 10),
-    ...times(weaponCard3, 10),
+      ...times(cardboardrocketlauncher, 10),
+      ...times(cardboxlauncher, 7),
+      ...times(slingshot, 7),
+        ...times(cardboardBow, 6),
+        ...times(foamRifle, 6),
+        ...times(foamCymballDispenser, 3),
+      ...times(explosiveDispenser, 1)
   ],
   "materials": [],
   "materials_pile": [...materialDeckP2],

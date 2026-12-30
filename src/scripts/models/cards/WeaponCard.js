@@ -23,12 +23,13 @@ export class WeaponCard extends Card {
         return new WeaponCard(
             this.category,
             this.name,
-            this.descripcion,
+            this.description,
+            structuredClone(this.attacks),
+            this.energy,
+            structuredClone(this.materials),
             this.longDescription,
             this.image,
-            structuredClone(attacks),
-            this.energy,
-            structuredClone(this.materials)
+            this.effects
         )
     }
 

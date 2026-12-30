@@ -75,7 +75,7 @@
                 ["cardboard", 4],
                 ["glue", 3]
             ],
-            "image": "./src/images/weapons/.png"
+            "image": "./src/images/weapons/ballesta-de-carton.png"
         },
         {
             "id": "weapon-foam-cannon",
@@ -95,13 +95,13 @@
                 ["cardboard", 5],
                 ["foamsheet", 6]
             ],
-            "image": "./src/images/weapons/.png"
+            "image": "./src/images/weapons/cañon-de-fomi.png"
         },
         {
-            "id": "weapon-ball-launcher",
+            "id": "weapon-superballs",
             "category": "category 1",
             "type": "weapon",
-            "name": "Lanzadora de bolas",
+            "name": "Superbolas",
             "description": "Con un poco de caucho y goma, esta lanzadora hara buenos golpes en sus ultimas cargas sin sacrificar mucho en sus cargas menores. Las mejoras si seran caras.",
             "longDescription": "Se presenta la 'superbola', como nos gusta llamarlo. Una bola de pura goma que con la suficiente fuerza de caucho. Lo que hace atractivo esta arma es que se usa el caucho para poder balancear mucho mejor la carga de los ataques. Se tiene un evidente pico de ataque en la ultima carga, pero las cargas bajas no son totalmente inutiles. Sin embargo, mejorar el arma no mejora estas primeras cargas, la lanzadora solo fue hecha para que pueda ser reforzada la pelota de goma para que sea mucho mas fuerte. En su ultima mejora se hara el ataque mas alto que veras en este punto de tu carrera, pero se advierte de antemano que conseguir la goma necesaria no sera facil.",
             "attacks" : [
@@ -116,7 +116,7 @@
                 ["rubberband", 1],
                 ["rubberkit", 7]
             ],
-            "image": "./src/images/weapons/.png"
+            "image": "./src/images/weapons/superbolas.png"
         },
         {
             "id": "weapon-foam-cymball-dispenser",
@@ -137,7 +137,7 @@
                 ["foamsheet", 2],
                 ["glue", 6]
             ],
-            "image": "./src/images/weapons/.png"
+            "image": "./src/images/weapons/dispensador-de-platillos-de-fomi.png"
         },
         {
             "id": "weapon-cardboard-bow",
@@ -157,7 +157,7 @@
                 ["cardboard", 4],
                 ["glue", 2]
             ],
-            "image": "./src/images/weapons/.png"
+            "image": "./src/images/weapons/arco-de-carton.png"
         },
         {
             "id": "weapon-foam-rifle",
@@ -177,7 +177,7 @@
                 ["cardboard", 6],
                 ["foamsheet", 4]
             ],
-            "image": "./src/images/weapons/.png"
+            "image": "./src/images/weapons/rifle-de-fomi.png"
         },
         {
             "id": "weapon-cardboard-flamethrower",
