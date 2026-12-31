@@ -97,7 +97,6 @@ export function getCarSquareDomFromInst(carSquareInst) {
 export function getCarSquareInstFromDom(carSquareDOM) {
     return getCarSquareInst(carSquareDOM.id.slice(0, 7), Number(carSquareDOM.id.slice(23)) - 1);
 }
-
 // Reduce el repose de todos los carros
 export function reduceReposeFromAllCars(player) {
     console.log(player);

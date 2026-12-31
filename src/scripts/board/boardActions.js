@@ -544,6 +544,8 @@ export class BoardClick {
 
     // Muestra las casillas validas de carro para el jugador
     static showValidCarSquares(player, carSquares) {
+        // Si el poder es 0, no muestra las casillas validas
+        if (PlayerActions.getPowerFromPlayer(player) <= 0) return;
         for (const carSquare of carSquares) {
             //console.log(carSquare);
             const carZone = Number(carSquare.id.slice(23));
@@ -563,6 +565,8 @@ export class BoardClick {
 
     // Muestra las casillas validas de arma para el jugador
     static showValidWeaponSquares(player) {
+        // Si el poder es 0, no muestra las casillas validas
+        if (PlayerActions.getPowerFromPlayer(player) <= 0) return;
         // Consigue los carSquares con espacio
         const carSquares = document.getElementsByClassName("card-board-car")
         for (const carSquare of carSquares) {
@@ -573,7 +577,7 @@ export class BoardClick {
                 const squarePlayer = carSquare.id.slice(0, 7);
                 const squareZone = carSquare.id.slice(23);
                 const validZoneSquares = checkBoard.showValidSquaresByZone(carSquare, carSquare.id.slice(0, 7), carSquare.id.slice(23));
-                
+
                 if (!validZoneSquares) {
                     console.log("No tiene capacidad el carro!");
                     continue;

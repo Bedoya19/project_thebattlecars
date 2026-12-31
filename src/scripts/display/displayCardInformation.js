@@ -16,6 +16,7 @@ export class DisplayCardInformation {
     static displayInformationOnDeck(divElement, card, cardId) {
         console.log(card);
         const player = StateGame.getCurrentPlayer();
+        // Esto tocara cambiarlo en algun momento para hacerlo mas POO
         switch (DataConversor.enumToString(card.type)) {
             case "car":
                 const carJSON = card.convertCarCardToJSON();
