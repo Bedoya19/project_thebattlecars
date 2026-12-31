@@ -15,7 +15,7 @@ import { DisplayMessageBoxes } from "../display/displayMessageBoxes.js";
 import { GameNotesDisplay } from "../display/gameNotesDisplay.js";
 import { LoadConfig } from "../game/loadConfig.js";
 import { consumeChargeWhenAttack, getChargeForUse } from "../game/chargeConfig/chargeMethodFactory.js";
-import { getCarSquareDomFromInst, getCarSquareInst, getWeaponSquareInst, removeWeaponSquareFromBoard } from "../board/boardData/boardManager.js";
+import { getCarSquareDomFromInst, getCarSquareInst, getCarSquareInstFromDom, getWeaponSquareInst, removeWeaponSquareFromBoard } from "../board/boardData/boardManager.js";
 import { Nitro } from "./nitro.js";
 import { ActionWindow } from "../game/actionWindow.js";
 import { ActionWindowDisplay } from "../display/ActionWindowDisplay.js";
@@ -48,6 +48,8 @@ export class Attack {
     }
 
     static attack(carSquare) {
+        const carSquareInst = getCarSquareInstFromDom(carSquare);
+        if (carSquareInst === null) return;
         // Banderas si:
         // - El carro fue destruido
         // - El arma ya no tiene energia
@@ -85,7 +87,7 @@ export class Attack {
         // Objeto de la casilla de carro
         //if (!ActionWindow.isActionAllowed("putCarCard")) return;
         const carZone = Number(carSquare.id.slice(23)); // No se si poner en algun lado esto porque JAMAS me acuerdo como es eso en memoria
-        const carSquareInst = getCarSquareInst(affectedPlayer, (carZone - 1));
+        //const carSquareInst = getCarSquareInst(affectedPlayer, (carZone - 1));
 
         // Valores actuales de carga y ataque
         const attackValue = AttackValues.getSumOfAllAttackValues();
@@ -103,7 +105,7 @@ export class Attack {
         const attackInfo = this.executeAttack(carSquareInst, attack);
         // Causa efecto si es que es requerido
         //makeEffect(weaponSquareInst, chargeValue);
-        causeEffect(weaponSquareInst, chargeValue, attack, carSquareInst);
+        causeEffect(weaponSquareInst, chargeValue, attackValue, carSquareInst);
         // Revisa si el carro quedo destruid
         if (attackInfo["isCarDestroyed"]) {
             // Se va a quitar el carro del tablero en otro lugar. Esto es para tener la informacion de

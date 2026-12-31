@@ -12,7 +12,7 @@ export class ElectricBoost extends NitroBehaviour {
     #currentBoost;
     #boostResistance;
     #boostAttack
-    
+
     constructor(boostTime, boostDuration, boostResistance, boostAttack) {
         super();
         this.#boostTime = boostTime;
@@ -23,7 +23,7 @@ export class ElectricBoost extends NitroBehaviour {
         this.#currentBoost = 0;
     }
 
-    // Los getters 
+    // Los getters
     get isManual() { return false; }
 
     get cost() { return 0; }
@@ -49,7 +49,7 @@ export class ElectricBoost extends NitroBehaviour {
             this.#charging--;
         }
 
-        if (this.#charging < 0) {
+        if (this.#charging <= 0) {
             this.activate();
         }
     }
@@ -62,4 +62,3 @@ export class ElectricBoost extends NitroBehaviour {
     get resistance() { return this.isActive() ? this.#boostResistance : 0; }
     get attack() { return this.isActive() ? this.#boostAttack : 0; }
 }
-

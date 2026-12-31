@@ -33,7 +33,7 @@ export class SequenceCharge extends ChargerProvider {
 
     getCurrentCharge(player) {
         // Lo mismo, aqui no hay secretos
-        return peekCharge(player);
+        return this.peekCharge(player);
     }
 
     consumeCharge(player) {
