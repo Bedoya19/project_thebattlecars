@@ -184,6 +184,8 @@ export class Attack {
             const attackNitroIncrease = carSquareInst.isNitroActive() ? parseInt(carSquareInst.nitroAttack) : 0;
             // Momento JS esto...
             const attack = weaponSquareInst.attack(weaponSquareInst.level, charge - 1);
+            const carSquares = document.getElementsByClassName("card-board-car");
+            BoardClick.showAttackCarSquares(StateGame.getOpponentPlayer(player), carSquares)
             console.log("Aumento de ataque:", attackBuff);
             AttackValues.setAttackValues(charge, attack, zoneNumber, squareNumber, attackBuff, attackNitroIncrease);
         }

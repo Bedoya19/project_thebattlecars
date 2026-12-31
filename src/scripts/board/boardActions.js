@@ -557,10 +557,24 @@ export class BoardClick {
         }
     }
 
+    // Muestra las casillas para ataque
+    static showAttackCarSquares(player, carSquares) {
+        // Si el poder es 0, no muestra las casillas validas
+        for (const carSquare of carSquares) {
+            //console.log(carSquare);
+            const carZone = Number(carSquare.id.slice(23));
+            if ((carSquare.id.slice(0, 7) === player) && (getCarSquareInst(player, (carZone - 1)) !== null)) {
+                //console.log(carSquare.dataset.name);
+                console.log("Casilla permitida para el jugador");
+                carSquare.classList.add("car-square-attack-valid");
+            }
+        }
+    }
+
     // Quita la seleccion de casillas validas para carros
     static removeValidCarSquare() {
         // Sigue siendo una linea, pero TAL VEZ le tenga que agregar otras funciones.
-        document.querySelectorAll(".car-square-valid").forEach(carSquare => carSquare.classList.remove("car-square-valid"));
+        document.querySelectorAll(".car-square-valid, .car-square-attack-valid").forEach(carSquare => carSquare.classList.remove("car-square-valid", "car-square-attack-valid"));
     }
 
     // Muestra las casillas validas de arma para el jugador

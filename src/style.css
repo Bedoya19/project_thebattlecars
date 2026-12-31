@@ -312,9 +312,13 @@ body {
     margin-left: 3px;
     margin-right: 3px;
     transition: transform;
+    cursor: pointer;
 }
 .deck-card:hover {
     transform: scale(1.2);
+}
+.deck-card:active {
+    transform: scale(0.8);
 }
 
 .temporal-message-text {
@@ -412,6 +416,20 @@ img.image-board {
 }
 .car-square-valid, .weapon-square-valid {
     border: 3px dotted #c7cdd0;
+}
+.car-square-attack-valid {
+    border: 3px double #fa0019;
+}
+
+.image-board {
+    cursor: pointer;
+    /*transition: transform 0.10s ease;*/
+}
+.image-board:hover {
+    transform: scale(1.06);
+}
+.image-board:active {
+    transform: scale(0.95);
 }
 
 .weapon-square-valid.weapon-square-valid-specific-offroad {
