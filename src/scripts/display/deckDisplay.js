@@ -11,7 +11,7 @@ import { CardSelection } from "../game/cardSelection.js";
 // Script de mostrar las cartas en el deck.
 
 // Funcion de lo que hace cuando se hace click en una carta (temporal para pruebas)
-const clickOnDeckCard = (divInformation, card, cardId) => {
+const clickOnDeckCard = (divInformation, card, cardId, cardElement) => {
     //console.log(`Clicked on ${card.name}`)
     //const carSquares = document.getElementsByClassName("card-board-car");
     //const player = document.getElementById("deck").dataset.player;
@@ -20,6 +20,9 @@ const clickOnDeckCard = (divInformation, card, cardId) => {
 
     CardSelection.set(card);
     console.log(CardSelection.get());
+
+    document.querySelector(".deck-card-selected")?.classList.remove("deck-card-selected");
+    cardElement.classList.add("deck-card-selected");
 
     DisplayCardInformation.displayInformationOnDeck(divInformation, card, cardId);
 }
@@ -45,7 +48,7 @@ export class DisplayCardsInDeck {
                 "alt": `card-${quantityCardsInDeck}`
             }
         ));
-        divCardInDeck.addEventListener("click", () => {clickOnDeckCard(divInformation, card, divCardInDeck.id)});
+        divCardInDeck.addEventListener("click", (event) => {clickOnDeckCard(divInformation, card, divCardInDeck.id, event.currentTarget)});
 
         // La agrega al mazo.
         divDeck.appendChild(divCardInDeck);

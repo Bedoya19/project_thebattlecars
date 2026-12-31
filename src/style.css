@@ -321,6 +321,10 @@ body {
     transform: scale(0.8);
 }
 
+.deck-card-selected {
+    transform: translateY(-10px);
+}
+
 .temporal-message-text {
     position: absolute;
     color: #da2316;
