@@ -795,12 +795,23 @@ ul, ol {
     font-family: "Lexend", sans-serif;
     font-size: 1.2em;
 }*/
-#button-add-card-to-deck:hover {
+/*#button-add-card-to-deck:hover {
     border-color: rgb(94, 93, 93);
     background-color: rgb(173, 173, 173);
     color: rgb(36, 36, 36);
 }
 #button-add-card-to-deck:active {
+    border-color: rgb(132, 132, 132);
+    background-color: rgb(132, 132, 132);
+    color: rgb(24, 24, 24);
+}*/
+.button-extra-data:hover {
+    border-color: rgb(94, 93, 93);
+    background-color: rgb(173, 173, 173);
+    color: rgb(36, 36, 36);
+    cursor: pointer;
+}
+.button-extra-data:active {
     border-color: rgb(132, 132, 132);
     background-color: rgb(132, 132, 132);
     color: rgb(24, 24, 24);

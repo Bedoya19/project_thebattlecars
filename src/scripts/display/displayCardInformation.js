@@ -532,13 +532,17 @@ class ProcessDeckInformation {
         return `
         <h2 id="deck-general-informatio-title" class="card-selected-information">Materiales</h2>
         <h3 class="card-selected-information">Materiales actuales en el mazo:</h3>
-        ${this.getOjbetCardsToListInfinity(materialInfinityCount)}
+        ${this.getObjetCardsToListInfinity(materialInfinityCount)}
         `;
     }
 
     // Podria traer estas cosas mas bien al StandarizedDocCreation.js, ya que las dos funciones son parecidas.
     // Me toca ver, primero confirmar que esto funcione.
     static getDeckCardsToList(deck, ordered = false) {
+        if (deck.length <= 0) {
+            return `<p class="card-selected-information">¡Ojo que ya no tienes carros en el mazo!</p>`;
+        }
+
         let list = ordered ? "<ol>" : "<ul>";
         //console.log(deck);
         for (const card of deck) {
@@ -551,6 +555,9 @@ class ProcessDeckInformation {
     // No se si fusionar lo anterior con esto... Podria preguntarselo a Claude despues
     // Con "object cards" me refiero a que esta en unos objetos la informacion del conteo de la cartas.
     static getObjectCardsToList(objectCards, ordered = false) {
+        if (Object.keys(objectCards).length === 0 && objectCards.constructor === Object) {
+            return `<p class="card-selected-information">Todavia no hay cartas de armas en el mazo. Intenta lo mas pronto posible robar algunas armas para asi poder colocarlas en tus carros y empezar a atacar lo mas pronto posible.</p>`;
+        }
         const listHTML = ordered ? "<ol>" : "<ul>";
         let list = listHTML;
 
@@ -561,8 +568,12 @@ class ProcessDeckInformation {
         return list += ordered ? "</ol>" : "</ul>";
     }
 
-    static getOjbetCardsToListInfinity(objectCards, ordered = false) {
+    static getObjetCardsToListInfinity(objectCards, ordered = false) {
         console.log(objectCards);
+        if (Object.keys(objectCards).length === 0 && objectCards.constructor === Object) {
+            return `<p class="card-selected-information">Todavia no hay cartas de material en el mazo. Saca el tiempo para robar algunas cartas de material de tu mazo para asi poder mejorar tus armas.</p>`;
+        }
+
         const listHTML = ordered ? "<ol>" : "<ul>";
         let list = listHTML;
 
