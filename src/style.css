@@ -311,7 +311,10 @@ body {
     background-size: 150% 100%;
     animation: deck-sweep 3.5s linear infinite;
 }
-
+.attack-information {
+    text-align: center;
+    color: #e61c41;
+}
 
 .deck-card, img {
     height: var(--tamaño-cartas-deck);

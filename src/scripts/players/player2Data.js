@@ -72,7 +72,7 @@ const materialDeckP2 = [
 
 export const decksP2 = {
   "cars": [dodgeRam700, fjLandCruiser, dodgeDartGT, chevroletSail, speedcar1],
-  "weapons": [cardboardrocketlauncher],
+  "weapons": [],
   "weapons_pile": [
       ...times(cardboardrocketlauncher, 10),
       ...times(cardboxlauncher, 7),

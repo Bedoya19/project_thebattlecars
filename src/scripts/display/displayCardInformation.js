@@ -254,7 +254,7 @@ export class DisplayCardInformation {
     static attackInformation(divElement, carAttackedElement, charge, attack, carDestroyed, weaponDischarged, carAttackedInstance) {
         divElement.innerHTML = `
         <div id="card-selected-information">
-            <h2 class="card-selected-information">Se acaba de atacar!</h2>
+            <h2 class="card-selected-information attack-information">Se acaba de atacar!</h2>
             ${this.carAfterAttacked(carAttackedElement, carDestroyed, charge, attack, carAttackedInstance)}
             ${this.weaponDischargedMessage(weaponDischarged)}
         </div>
