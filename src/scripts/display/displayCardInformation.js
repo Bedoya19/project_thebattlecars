@@ -244,6 +244,7 @@ export class DisplayCardInformation {
         // Me huele que en algun momento tendre que poner como un "observer" para hacer todas las cosas
         // que sean necesarios si se deselecciona una carta...
         BoardClick.removeAllSelectors();
+        document.querySelector(".deck-card-selected")?.classList.remove("deck-card-selected");
         CardSelection.clean();
     }
 

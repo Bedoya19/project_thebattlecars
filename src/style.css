@@ -291,6 +291,13 @@ body {
     width: auto;
     margin: 0;
 }
+#deck-icon-current:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+#deck-icon-current:active {
+    transform: translateY(8px) scale(0.95);
+    box-shadow: 0px 0px 15px 3px rgba(207,207,207,0.75);
+}
 #deck-cards {
     background-color: var(--fondo-cartas-en-deck);
     width: 100%;
@@ -331,6 +338,15 @@ body {
     font-family: "Lexend", sans-serif;
     font-size: 1.2em;
     z-index: 100;
+    text-shadow:
+        -2px -2px 1px #000,
+         2px -2px 1px #000,
+        -2px  2px 1px #000,
+         2px  2px 1px #000,
+        -2px  0   1px #000,
+         2px  0   1px #000,
+         0   -2px 1px #000,
+         0    2px 1px #000;
 }
 .text-message-slide {
     animation: slideUp 3s ease-in;

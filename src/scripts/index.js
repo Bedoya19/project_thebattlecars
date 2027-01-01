@@ -121,8 +121,8 @@ chargeToNextRound("player1");
 GameInformationDisplay.updateAllInformation();
 GameValuesDisplay.updateAllValues("player1");
 
-addCardButton.addEventListener("click", () => {
-    PlayerActions.getCardFromPile();
+addCardButton.addEventListener("click", (event) => {
+    PlayerActions.getCardFromPile(event.currentTarget);
 })
 
 deckInformationButton.addEventListener("click", () => {

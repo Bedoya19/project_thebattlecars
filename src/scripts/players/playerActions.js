@@ -16,6 +16,8 @@ import { StateGame } from "../game/stateGame.js";
 import { CarSquare } from "../board/boardData/boardSquares/mainSquares/carSquare.js";
 import { ActionWindow } from "../game/actionWindow.js";
 import { ActionWindowDisplay } from "../display/ActionWindowDisplay.js";
+import { DisplayMessageBoxes } from "../display/displayMessageBoxes.js";
+import { DisplayCardInformation } from "../display/displayCardInformation.js";
 
 // Clase que va a hacer todo
 export class PlayerActions {
@@ -184,11 +186,15 @@ export class PlayerActions {
     }
 
     // Funcionalidad al boton de agregar cartas al deck en pantalla
-    static getCardFromPile() {
+    static getCardFromPile(button) {
         const player = StateGame.getCurrentPlayer();
         const currentDeck = document.getElementById("deck-icon-current").dataset.deck;
+        DisplayCardInformation.deselectCardInformation(document.getElementById("card-selected-information"));
 
         switch (currentDeck) {
+            case "cars":
+                DisplayMessageBoxes.createTemporalText(button, "No puedes robar cartas de carro, ¡ya las tienes todas!")
+                break;
             case "weapons":
                 PlayerActions.drawCardsFromPile(player, "weapons");
                 break;
