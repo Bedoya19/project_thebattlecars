@@ -179,32 +179,13 @@ Tambien, el primer modo que se va a lograr es sin poderes, pero el objetivo sera
 
 ### Pasos a corto plazo
 #### Minimum Viable Product
-El minimum viable producto ya fue, en un sentido tecnico,  logrado. Si se agregan mas cartas, el juego es perfectamente jugable. AHORA MISMO ya es perfectamente jugable. El tema es que sin mas carros es medio tedioso.
+El minimum viable product ya fue completado. El juego es perfectamente jugable en el estado que esta ahora mismo. El paso seria jugar una partida con una persona y ver como funciona la situacion y si el juego realmente es entretenido
 
-#### battle-phantasm
-Este es el ultimo paso para darle "paridad" al juego fisico, que es la prioridad exacta. Agregar los tipos carros, y los tipos de ataques. Asi, el juego fisico con el digital funcionarian de la exactama misma forma. 
-
-battle-phantasm tiene que tener estos detalles:
-- Nuevas clases de carros:
-  - Electrico
-  - Moto
-  - Todoterreno
-- Nuevos tipos de ataques para armas:
-  - Explocion
-  - Fuego
-(Los detalles seran expandidos cuando se implemente estas funciones)
-
-battle-phantasm, como su ultimo paso, sera agregar el kit inicial azul y rojo. Sera 2 series extra que tendra el jugador 1 y jugador 2 respectivamente. Despues de terminar lo anterior de battle-phantasm, este proceso solo sera en dibujar las cartas, sin tocar nada del codigo. Con dos series se dibujaran:
-- 8 carros distintos (5 para cada jugador, los dos tendran un carro que sera el mismo
-- 8 armas distintas (Lanzacohetes, lanzacajas y resortera lo tendran los dos jugadores. Las otras 4 armas seran distintas. Entre estas 4 armas, cada jugador tendra un arma explosiva y de fuego respectivamente)
-- El resto de multiplicaciones de las cartas de materiales
-
-### Despues de battle-phantasm
-Después de terminar battle-phantasm, se tendrán 4 rutas para llevar el desarrollo del juego a corto plazo:
-- powers-basic: Implementar poderes al juego
-- bots-basic: Implementar bots al juego
-- full-cat1: Las 6 series de la Categoria 1 (no se incluye los kits iniciales anteriormente mencionados) (aqui tambien se incluira un deck builder)
-- visual-revamp: Completo cambio a la estetica base del juego (mayormente el tablero)
+### Ruta a corto plazo
+Esta es la ruta a corto plazo que se hara en el proyecto en los proximos dias. Algunas cosas pueden hacerse de forma paralera
+- Implementacion de los poderes. Esto incluye su arquitectura
+- Creación de todas las series de la Categoria 1
+- Implementación de los bots
 
 Se vera después como se llevara el desarrollo del proyecto. 
 
@@ -230,7 +211,5 @@ Los carros ya no son comunes. Quizás no son deportivos, pero sí levantan mirad
 Los carros ya son deportivos de verdad, o por lo menos de un lujo impresionante. Materiales modernos para armas modernas, y ahora sí fuertes. Tendrás acceso a carros experimentales con mecánicas extrañas, y a misiles y torpedos diseñados para destruirlos, aunque usarlos exige muchos recursos y tendrás que administrarlos con cuidado. Tus opciones serán limitadas, pero un mazo bien pensado puede ser devastador, aunque seguramente con un talón de Aquiles.
 
 ### Categoría 6
-Obras maestras de la ingeniería, verdaderas joyas del automovilismo. De los materiales ni se diga: tecnología de punta, casi militar. Armas maravillosas para carros maravillosos. Y no podía faltar lo mejor de lo mejor: el F1. Sin nitro, con la resistencia ya incluida y unos atributos de solo admirar. El carro perfecto. Tu enemigo debería llorar al verlo.
-
-Pero, extrañamente, no está llorando. Al contrario, parece contento, como si tuviera un as bajo la manga... Probablemente sea un material raro o algo así.
+Obras maestras de la ingeniería, verdaderas joyas del automovilismo. De los materiales ni se diga: tecnología de punta, casi militar. Armas maravillosas para carros maravillosos. Carros perfectos, armas perfectas, ...materiales perfectos...
 
