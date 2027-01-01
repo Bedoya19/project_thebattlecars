@@ -13,9 +13,36 @@ import { NitroMessages } from "../log/nitroMessages.js";
 // Importar las funciones del guardado de notas en un lugar establecido.
 import { addNote } from "../log/gameNotesLog.js";
 import { getNotes } from "../log/gameNotesLog.js";
+import { SpecialCarMessages } from "../log/specialCarMessages.js";
 
 //export class GameStatsDisplay {
 export class GameNotesDisplay{
+    // Estos metodos antes eran funciones en el index (por razones galaticas)
+    static clickAllGameNotesButton(gameNotesWindows) {
+        const gameNotesBody = document.querySelector(".dialog-gamenotes-body");
+        const notas = getNotes();
+        console.log(notas);
+
+        gameNotesBody.innerHTML = (notas !== "" ? notas : "No existen notas para mostrar, eso significa que probablemente todavia no se ha hecho ninguna accion en la partida para anotar, y eso queire decir acaba de empezar la partida. ¡Para de perder el tiempo y hora de ir con todo lo que tienes!");
+        gameNotesWindows.showModal();
+    }
+
+    static closeAnimationExecute(gameNotesWindows) {
+        gameNotesWindows.classList.add("closing");
+    }
+
+    static cancelGameNotes(e, gameNotesWindows) {
+        e.preventDefault();
+        this.closeAnimationExecute(gameNotesWindows);
+    }
+
+    static closeGameNotesWindows(e, gameNotesWindows) {
+        if (e.animationName === "dialogDisappear") {
+            gameNotesWindows.classList.remove("closing");
+            gameNotesWindows.close();
+        }
+    }
+
     // Reinicia el contenido de las notas de los turnos
     static restartTurnNotes() {
         document.getElementById("turn-notes-content").innerHTML = "";
@@ -38,9 +65,9 @@ export class GameNotesDisplay{
     }
 
     // Agrega notas al contenido de las notas
-    static addTurnNote(message) {
+    static addTurnNote(message, save = true) {
         // Guarda la nota en lugar establecido.
-        addNote(message);
+        save ? addNote(message) : undefined;
         this.addNote(message, "turn-notes-content");
     }
     // Agrega notas a la informacion del turno actual
@@ -87,17 +114,18 @@ export class GameNotesDisplay{
     }
 
     // Crea una nueva nota sobre un ataque
-    static addAttackActionNote(carAttackerSquare, carAttackedSquare, weaponSquare, charge, attack, previousCarHealth, afterCarHealth) {
+    static addAttackActionNote(carAttackerSquare, carAttackedSquare, weaponSquare, charge, attack, previousCarHealth, afterCarHealth, carAttackedInst, carAttackerInst, weaponSquareInst) {
+        console.log(afterCarHealth);
         if (afterCarHealth <= 0) {
-            this.addTurnNote(AttackMessages.carDestroyedMessage(carAttackedSquare, charge, attack));
+            this.addTurnNote(AttackMessages.carDestroyedMessage(carAttackedSquare, charge, attack, carAttackedInst));
         } else {
-            this.addTurnNote(AttackMessages.carAttacks(carAttackerSquare, carAttackedSquare, weaponSquare, charge, attack, previousCarHealth, afterCarHealth));
+            this.addTurnNote(AttackMessages.carAttacks(carAttackerSquare, carAttackedSquare, weaponSquare, charge, attack, previousCarHealth, afterCarHealth, carAttackedInst, carAttackerInst, weaponSquareInst));
         }
     }
 
     // Crea una nota sobre la activacion del nitro
-    static addNitroNote(player, carSquare) {
-        this.addTurnNote(NitroMessages.nitroActivated(player, carSquare));
+    static addNitroNote(player, carSquare, carSquareInst) {
+        this.addTurnNote(NitroMessages.nitroActivated(player, carSquare, carSquareInst));
     }
 
     // Nota sobre carta de arma sacada
@@ -114,5 +142,37 @@ export class GameNotesDisplay{
     // Nota sobre mejora de la carta
     static addWeaponUpgrade(player, weaponName, weaponLevel, carName) {
         this.addTurnNote(`${DisplayCardInformation.convertPlayerString(player)} mejoro su "${weaponName}" en el carro "${carName}" a nivel ${weaponLevel}`)
+    }
+
+    // Nota sobre ultimo turno
+    static addLastTurn(isInTie) {
+        console.log(isInTie);
+        const message = `<strong>¡ULTIMO TURNO!</strong> ${isInTie ? "¡La partida va a acabar en empate! ¡Es ahora o nunca!" : ""}`;
+        this.addTurnNote(message, false);
+    }
+
+    // Nota sobre electrico potenciado
+    static addElectricBoostNote(player, carSquareInst) {
+        this.addTurnNote(NitroMessages.electricBoostActivated(player, carSquareInst));
+    }
+
+    // Nota adicional que puede mandar un carro
+    static addAdditionalCarNote(carSquareInst) {
+        // Si no hay ventana de accion, se salta la nota
+        const config = carSquareInst.card.actionWindowConfig;
+        if (config === null) return;
+        if (carSquareInst.card.actionWindowConfig !== null) {
+            this.addTurnNote(SpecialCarMessages.getAditionalMessage(carSquareInst));
+        }
+    }
+
+    // Nota sobre daño causado por explosion
+    static addAttackFromExplosion(carSquareInst, attackInfo) {
+        this.addTurnNote(AttackMessages.splashExplosionMessage(carSquareInst, attackInfo));
+    }
+
+    // Nota sobre daño causado por fuego
+    static addAttackFromFire(carSquareInst, attackInfo, intensity, duration) {
+        this.addTurnNote(AttackMessages.fireAttackMessage(carSquareInst, attackInfo, intensity, duration))
     }
 }

@@ -1,7 +1,7 @@
 :root {
     --fondo-jugador1: #242424;
     --fondo-jugador2: #5c5c5c;
-    
+
     --tablero-juego: #0e0e0e;
 
     --casilla-carta: #3c3c3c;
@@ -26,6 +26,9 @@
     --fondo-cartas-en-deck: #696f77;
     --color-baras-deck: #919191;
     --grosor-bara-deck: 5px;
+
+    --grosor-pequeño: 0.5px;
+    --color-negro: #000;
 }
 
 *, *::before, *::after {
@@ -166,8 +169,9 @@ body {
 }*/
 
 #game {
-    min-height: 80vh;
+    min-height: 0;
     display: flex;
+    flex: 1;
     /*flex-direction: column;*/
     border-bottom: solid var(--color-baras-deck) var(--grosor-bara-deck);
 }
@@ -175,6 +179,7 @@ body {
 #card-selected-information {
     background-color: var(--fondo-carta-seleccionada);
     padding: 15px;
+    overflow-y: auto;
     /*width: 60%;*/
 }
 #card-selected-main-information {
@@ -182,7 +187,7 @@ body {
     padding-bottom: 10px;
 }
 #card-selected-image {
-    width: 220px; 
+    width: 220px;
     height: auto;
 }
 
@@ -219,6 +224,12 @@ body {
     padding: 5px;
     background-color: var(--fondo-juego-estadisticas);
     color: var(--borde-juego-estadisticas);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#game-value-content {
+    margin-top: 10px;
 }
 
 #game-information {
@@ -262,8 +273,8 @@ body {
 }
 
 #deck {
-    flex: 1;
-    height: 100%;
+    height: max(20vh, calc(var(--tamaño-cartas-deck) * 1.2));
+    flex-shrink: 0;
     display: flex;
     background-color: var(--fondo-deck);
 }
@@ -280,6 +291,13 @@ body {
     width: auto;
     margin: 0;
 }
+#deck-icon-current:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+#deck-icon-current:active {
+    transform: translateY(8px) scale(0.95);
+    box-shadow: 0px 0px 15px 3px rgba(207,207,207,0.75);
+}
 #deck-cards {
     background-color: var(--fondo-cartas-en-deck);
     width: 100%;
@@ -288,15 +306,33 @@ body {
     align-items: center;
     overflow-y: auto;
 }
+#deck-cards.deck-highlight {
+    background: linear-gradient(90deg in oklab, #0f3d14 0%, #2f7d3a 50%, #0f3d14 100%);
+    background-size: 150% 100%;
+    animation: deck-sweep 3.5s linear infinite;
+}
+.attack-information {
+    text-align: center;
+    color: #e61c41;
+}
+
 .deck-card, img {
     height: var(--tamaño-cartas-deck);
     width: auto;
     margin-left: 3px;
     margin-right: 3px;
     transition: transform;
+    cursor: pointer;
 }
 .deck-card:hover {
     transform: scale(1.2);
+}
+.deck-card:active {
+    transform: scale(0.8);
+}
+
+.deck-card-selected {
+    transform: translateY(-10px);
 }
 
 .temporal-message-text {
@@ -305,6 +341,15 @@ body {
     font-family: "Lexend", sans-serif;
     font-size: 1.2em;
     z-index: 100;
+    text-shadow:
+        -2px -2px 1px #000,
+         2px -2px 1px #000,
+        -2px  2px 1px #000,
+         2px  2px 1px #000,
+        -2px  0   1px #000,
+         2px  0   1px #000,
+         0   -2px 1px #000,
+         0    2px 1px #000;
 }
 .text-message-slide {
     animation: slideUp 3s ease-in;
@@ -321,15 +366,21 @@ body {
   }
 }
 
+@media (max-width: 1300px) {
+    #deselect-div {
+        flex-direction: column;
+    }
+}
+
 @media (max-width: 1200px) {
     #card-selected-information {
         /*width: 50%;*/
         padding: 10px;
     }
     #card-selected-image {
-        width: 150px; 
+        width: 150px;
         height: auto;
-        
+
     }
     #game-stats {
         width: 50%;
@@ -337,6 +388,13 @@ body {
     .card-board {
         width: 50px;
         height: 75px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .card-board {
+        width: 40px;
+        height: 60px;
     }
 }
 
@@ -354,6 +412,10 @@ img.image-board {
     height: auto;
     padding: 0;
     margin: 0;
+}
+
+.card-selected-attack {
+    padding-bottom: 0;
 }
 
 
@@ -377,6 +439,24 @@ img.image-board {
 }
 .car-square-valid, .weapon-square-valid {
     border: 3px dotted #c7cdd0;
+}
+.car-square-attack-valid {
+    border: 3px double #fa0019;
+}
+
+.image-board {
+    cursor: pointer;
+    /*transition: transform 0.10s ease;*/
+}
+.image-board:hover {
+    transform: scale(1.06);
+}
+.image-board:active {
+    transform: scale(0.95);
+}
+
+.weapon-square-valid.weapon-square-valid-specific-offroad {
+    border: 3px double #33c446;
 }
 
 .card-board-weapon-player1:hover {
@@ -419,7 +499,7 @@ img.image-board {
     width: 90%;
     max-height: 80vh;
     margin: auto;
-    
+
     animation: dialogAppear 0.25s ease-out;
 }
 
@@ -463,6 +543,38 @@ img.image-board {
     align-items: center;
     justify-content: center;
     line-height: 1;
+}
+
+.effect-modifiers {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  line-height: 0.9;
+  font-size: 0.75em;
+  margin-left: -0.2em;
+  position: relative;
+  top: -0.8em;
+}
+
+.attack-number-values sup, .attack-number-values sub {
+  position: static;
+  vertical-align: baseline;
+  top: auto;
+  bottom: auto;
+  font-size: inherit;
+  line-height: 1;
+  margin: 0;
+  padding: 1px 0;
+  text-shadow:
+      calc(var(--grosor-pequeño) * -1) calc(var(--grosor-pequeño) * -1) 0 var(--color-negro),
+      calc(var(--grosor-pequeño) *  1) calc(var(--grosor-pequeño) * -1) 0 var(--color-negro),
+      calc(var(--grosor-pequeño) * -1) calc(var(--grosor-pequeño) *  1) 0 var(--color-negro),
+      calc(var(--grosor-pequeño) *  1) calc(var(--grosor-pequeño) *  1) 0 var(--color-negro),
+      calc(var(--grosor-pequeño) * -1) 0 0 var(--color-negro),
+      calc(var(--grosor-pequeño) *  1) 0 0 var(--color-negro),
+      0 calc(var(--grosor-pequeño) * -1) 0 var(--color-negro),
+      0 calc(var(--grosor-pequeño) *  1) 0 var(--color-negro) !important;
 }
 
 .dialog-gamenotes-header button:hover {
@@ -518,6 +630,30 @@ img.image-board {
     border: 2px solid #e73f3f;
     box-shadow: 0 0 12px #e73f3f;
 }
+
+.attack-button.action-free.action-offroad {
+    background-color: #062709;
+    border: 2px solid #126919;
+    color: var(--texto-carta-seleccionada);
+    padding: 1px 5px;
+    cursor: pointer;
+    box-shadow: 0 0 10px 2px #ffffff;
+}
+
+.attack-button.action-free.action-offroad:hover {
+    background-color: #126919;
+    border-color: #22c55e;
+    color: #ffffff;
+    box-shadow: 0 0 12px 3px #22c55e;
+}
+
+.attack-button.action-free.action-offroad:active {
+    background-color: #22c55e;
+    border-color: #22c55e;
+    color: #000000;
+    box-shadow: 0 0 16px 4px #22c55e;
+}
+
 .nitro-button {
     background-color: #082d46;
     border: 3px solid #6d96c6;
@@ -525,8 +661,6 @@ img.image-board {
     padding: 2px 8px;
     cursor: pointer;
     font-family: "Lexend", sans-serif;
-    display: block;
-    margin: auto;
 }
 .nitro-button:hover {
     background-color: #254d68;
@@ -541,9 +675,72 @@ img.image-board {
     border: 3px solid #464646;
     color: #464646;
     cursor: not-allowed;
-    pointer-events: none; 
+    pointer-events: none;
     box-shadow: none;
 }
+.nitro-button.nitro-button-motorcycle:not(:disabled) {
+    --moto-fill: #2a0b45;
+    border: 3px solid transparent;
+    background-image:
+        linear-gradient(var(--moto-fill), var(--moto-fill)),
+        linear-gradient(90deg in oklab, #4a1d73 0%, #c77dff 50%, #4a1d73 100%);
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+    background-size: 100% 100%, 150% 100%;
+    animation: moto-border-sweep 2s linear infinite;
+}
+.nitro-button.nitro-button-motorcycle:not(:disabled):hover {
+    --moto-fill: #4a1d73;
+}
+.nitro-button.nitro-button-motorcycle:not(:disabled):active {
+    --moto-fill: #9b30ff;
+    box-shadow: 0 0 15px #9b30ff;
+}
+
+@keyframes moto-border-sweep {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: 0 0, 300% 0; }
+}
+
+.nitro-button.nitro-button-offroad:not(:disabled) {
+    background-color: #0b3a12;
+    border-color: #22c55e;
+}
+.nitro-button.nitro-button-offroad:not(:disabled):hover {
+    background-color: #1a5c22;
+}
+.nitro-button.nitro-button-offroad:not(:disabled):active {
+    background-color: #22c55e;
+    border-color: #126919;
+    box-shadow: 0 0 15px #22c55e;
+}
+
+.button-weapon {
+    margin: 0 2px;
+    padding: 1px 5px;
+    cursor: pointer;
+}
+.upgrade-button {
+    border: 2px solid #665c10;
+    background-color: #d0b312;
+}
+.upgrade-button:hover {
+    background-color: #665c10;
+    color: #cacaca;
+}
+.upgrade-button:active {
+    background-color: #3d370a;
+    border-color: #000000;
+    color: #d0b312;
+    transform: translateY(1px);
+}
+.upgrade-button:disabled {
+    background-color: #8a8466;
+    border-color: #5c5845;
+    color: #4a4a4a;
+    cursor: not-allowed;
+}
+
 .car-nitro-activated {
     position: relative;
     z-index: 10;
@@ -569,6 +766,40 @@ ul, ol {
     text-align: center;
     font-size: 1.5em;
 }
+
+.attack-number-values {
+    display: inline-block;
+    min-width: 1.2em;
+    height: 2.2em;
+    background-size: contain;
+    background-position: center;
+    text-align: center;
+    line-height: 2.2em;
+    font-size: 0.9rem;
+}
+
+.effect-attack {
+    width: 2.2em;
+    text-shadow:
+        -1px -1px 0 #000,
+        0   -1px 0 #000,
+        1px -1px 0 #000,
+        -1px  0   0 #000,
+        1px  0   0 #000,
+        -1px  1px 0 #000,
+        0    1px 0 #000,
+        1px  1px 0 #000;
+}
+
+.marking > .effect-attack {
+    color: #fff;
+}
+
+.marking {
+    background-color: yellow;
+    color: black;
+}
+
 /*
 #button-add-card-to-deck {
     height: var(--tamaño-cartas-deck);
@@ -583,7 +814,7 @@ ul, ol {
     font-family: "Lexend", sans-serif;
     font-size: 1.2em;
 }*/
-#button-add-card-to-deck:hover {
+/*#button-add-card-to-deck:hover {
     border-color: rgb(94, 93, 93);
     background-color: rgb(173, 173, 173);
     color: rgb(36, 36, 36);
@@ -592,14 +823,62 @@ ul, ol {
     border-color: rgb(132, 132, 132);
     background-color: rgb(132, 132, 132);
     color: rgb(24, 24, 24);
+}*/
+.button-extra-data:hover {
+    border-color: rgb(94, 93, 93);
+    background-color: rgb(173, 173, 173);
+    color: rgb(36, 36, 36);
+    cursor: pointer;
+}
+.button-extra-data:active {
+    border-color: rgb(132, 132, 132);
+    background-color: rgb(132, 132, 132);
+    color: rgb(24, 24, 24);
+}
+/* Temas del LED del poder */
+.led { height: 3em; vertical-align: middle; }
+
+.led .cuerpo { fill: url(#led-off); }
+.led .base   { fill: #191919; }
+
+.led.encendido {
+    filter: drop-shadow(0 0 6px #0066a3);
 }
 
-@keyframes nitro-pulse {
-    0%, 100% { box-shadow: 0 0 10px 5px #1584d3; }
-    50% { box-shadow: 0 0 20px 5px #1584d3; }
+.led.encendido .cuerpo {
+    fill: url(#led-on);
+}
+.led.encendido .base   { fill: #00263c; }
+
+.dice-charge {
+    width: 35px;
+    height: 35px;
+    vertical-align: middle;
 }
 
 /* Animaciones */
+
+@keyframes nitro-pulse {
+    0%, 100% { box-shadow: 0 0 10px 5px #1584d3; }
+    50%      { box-shadow: 0 0 20px 5px #1584d3; }
+}
+
+@property --gx   { syntax: "<length>"; initial-value: 0px;  inherits: false; }
+@property --gy   { syntax: "<length>"; initial-value: 0px;  inherits: false; }
+@property --glow { syntax: "<length>"; initial-value: 14px; inherits: false; }
+
+.car-nitro-electric {
+    box-shadow: var(--gx) var(--gy) var(--glow) 3px #e8d84a;
+    animation:
+        glow-x 1.6s ease-in-out infinite alternate,
+        glow-y 1.6s ease-in-out -0.8s infinite alternate,
+        glow-size 2.3s ease-in-out infinite alternate;
+}
+
+@keyframes glow-x    { from { --gx: -4px; }   to { --gx: 4px; } }
+@keyframes glow-y    { from { --gy: -4px; }   to { --gy: 4px; } }
+@keyframes glow-size { from { --glow: 10px; } to { --glow: 18px; } }
+
 @keyframes dialogAppear {
     from {
         opacity: 0;
@@ -614,6 +893,32 @@ ul, ol {
 @keyframes backdropFade {
     from { opacity: 0; }
     to { opacity: 1; }
+}
+
+.car-nitro-motorcycle {
+    animation: moto-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes moto-pulse {
+    0%, 100% {
+        box-shadow:
+            0 -8px 20px 5px rgba(155, 48, 255, 1),    /* arriba: fuerte */
+            0  8px 10px 1px rgba(155, 48, 255, 0.25); /* abajo: débil */
+    }
+    50% {
+        box-shadow:
+            0 -8px 10px 1px rgba(155, 48, 255, 0.25), /* arriba: débil */
+            0  8px 20px 5px rgba(155, 48, 255, 1);    /* abajo: fuerte */
+    }
+}
+
+.car-nitro-offroad {
+    animation: offroad-pulse 1s ease-in-out infinite;
+}
+
+@keyframes offroad-pulse {
+    0%, 100% { box-shadow: 0 0 11px 6px #199547; }
+    50%      { box-shadow: 0 0 22px 7px #199547; }
 }
 
 #dialog-gamenotes.closing .dialog-gamenotes-content {
@@ -632,4 +937,9 @@ ul, ol {
 @keyframes backdropFadeOut {
     from { opacity: 1; }
     to { opacity: 0; }
+}
+
+@keyframes deck-sweep {
+    0%   { background-position-x: 0; }
+    100% { background-position-x: 300%; }
 }

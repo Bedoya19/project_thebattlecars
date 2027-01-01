@@ -1,5 +1,5 @@
 import { DataConversor } from "../models/constants/enums.js";
-import { CarCard } from "../models/cards/CarCard.js";
+import { CarCard } from "../models/cards/cars/CarCard.js";
 import { StandarizedDocCreation } from "./standardDoc/standarizedDocCreation.js";
 import { BoardClick } from "../board/boardActions.js";
 import { Attack } from "../battle/attack.js";
@@ -8,11 +8,15 @@ import { StateGame } from "../game/stateGame.js";
 import { Nitro } from "../battle/nitro.js";
 import { WeaponUpgrade } from "../battle/weaponUpgrade.js";
 import { DeckUtils } from "../players/DeckUtils.js";
+import { getChargeForDisplay } from "../game/chargeConfig/chargeMethodFactory.js";
+import { CardSelection } from "../game/cardSelection.js";
+import { EffectsInformationDisplay } from "./effectsInformationDisplay.js";
 
 export class DisplayCardInformation {
     static displayInformationOnDeck(divElement, card, cardId) {
         console.log(card);
         const player = StateGame.getCurrentPlayer();
+        // Esto tocara cambiarlo en algun momento para hacerlo mas POO
         switch (DataConversor.enumToString(card.type)) {
             case "car":
                 const carJSON = card.convertCarCardToJSON();
@@ -76,30 +80,39 @@ export class DisplayCardInformation {
                 json
             )}
         `;
+        divElement.append(
+            StandarizedDocCreation.dataCollectionProcesor(card.getSpecificInfo())
+        );
+        divElement.innerHTML += this.descriptionCardInformation(card.description);
     }
     // Mostrar la informacion de una carta de carro del tablero
-    static displayCarCardInformationBoard(divElement, carSquare, playerOriginal, cardImage, cardName, cardDescription) {
-        const parts = carSquare.id.split('-');
-        const zoneNumber = parts[1].slice(4); 
-        const squareNumber =  carSquare.id.at(-1);
+    static displayCarCardInformationBoard(divElement, carSquare, carSquareInst) {
+        const zoneNumber = carSquareInst.zone;
+        const squareNumber = carSquareInst.zone;
         console.log("Zona:", zoneNumber, "Casilla", squareNumber);
 
         divElement.innerHTML = `
-            ${this.mainCardInformation(this.convertPlayerString(playerOriginal), cardImage, cardName)}
+            ${this.mainCardInformation(this.convertPlayerString(carSquareInst.player), carSquareInst.image, carSquareInst.name)}
             ${this.generalCarCardInformation(
-                playerOriginal, 
-                carSquare.id.slice(23), 
-                `<span>${carSquare.dataset.health}</span> / <span>${carSquare.dataset.maxHealth}</span>`,
-                `<span>${carSquare.dataset.capacity}</span> / <span>${carSquare.dataset.maxCapacity}</span>`,
-                carSquare.dataset.attBuff,
-                [carSquare.dataset.nitroQuantity, carSquare.dataset.nitroDuration],
-                [carSquare.dataset.nitroResistance, carSquare.dataset.nitroAttack],
-                cardDescription,
+                carSquareInst.player,
+                squareNumber,
+                `<span>${carSquareInst.health}</span> / <span>${carSquareInst.maxHealth}</span>`,
+                `<span>${carSquareInst.capacity}</span> / <span>${carSquareInst.maxCapacity}</span>`,
+                carSquareInst.attBuff,
+                [carSquareInst.nitroQuantity, carSquareInst.nitroDuration],
+                [carSquareInst.nitroResistance, carSquareInst.nitroAttack],
+                carSquareInst.description,
                 "board"
             )
             }
        `;
-        divElement.appendChild(Nitro.createNitroButton(playerOriginal, zoneNumber, squareNumber, carSquare));
+        divElement.append(
+            StandarizedDocCreation.dataCollectionProcesor(carSquareInst.card.getSpecificInfo())
+        );
+        console.log(carSquareInst);
+        if (carSquareInst.isNitroManual()) {
+            divElement.appendChild(Nitro.createNitroButton(carSquareInst.player, zoneNumber, squareNumber, carSquare, carSquareInst));
+        }
     }
 
     // Metodo general para el contenido general de la carta de carro (con esto se ahora bastantes lineas)
@@ -122,24 +135,10 @@ export class DisplayCardInformation {
                 <p id="car-selected-attackbuff" class="card-selected-information">
                     Aumento de ataque: ${attBuff}
                 </p>
-                <div id="car-selected-nitro">
-                    <div id="car-selected-nitro-amount">
-                        <p id="nitro-quantity" class="card-selected-information">Capacidad de nitro: <span>${nitroStats[0]}</span></p>
-                        <p id="nitro-duration" class="card-selected-information">Duracion de nitro: <span>${nitroStats[1]}</span></p>
-                    </div>
-                    <div id="car-selected-nitro-buff">
-                        <p class="card-selected-information">Cuando nitro activo:</p>
-                        <ul class="card-selected-lists">
-                            <li class="card-selected-information card-selected-list">Resistencia: ${nitroBuffs[0]}</li>
-                            <li class="card-selected-information card-selected-list">Ataque: +${nitroBuffs[1]}</li>
-                        </ul>
-                    </div>
-                </div>
-                ${this.descriptionCardInformation(cardDescription)}
             </div>
         `;
     }
-    
+
     // Mostrar la informacion de una carta de weapon del deck
     static displayWeaponCardInformationDeck(divElement, card, [json, player], cardId) {
         divElement.innerHTML = `
@@ -152,54 +151,60 @@ export class DisplayCardInformation {
                 card.materials,
                 card.description,
                 "deck",
-                json
+                json,
+                0,
+                0,
+                card.effects
             )}
         `;
     }
 
     // Mostrar la informacion de una carta de arma del tablero
-    static displayWeaponCardInformationBoard(divElement, weaponSquare, playerOriginal, cardImage, cardName, cardDescription) {
+    static displayWeaponCardInformationBoard(divElement, weaponSquare, weaponSquareInst) {
         console.log("Casilla de arma: ", weaponSquare);
+        console.log("player de la instancia:", weaponSquareInst.player, weaponSquareInst);
         const parts = weaponSquare.id.split('-');
-        const zoneNumber = parts[1].slice(4); 
-        const squareNumber =  weaponSquare.id.at(-1);
-        const charge = (playerOriginal === StateGame.getCurrentPlayer())
-            ? PlayerActions.getChargeFromPlayer(playerOriginal)
-            : null;
+        const zoneNumber = parts[1].slice(4);
+        const squareNumber = weaponSquare.id.at(-1);
+        const player = weaponSquareInst.player;
+        //const charge = (playerOriginal === StateGame.getCurrentPlayer())
+        //    ? PlayerActions.getChargeFromPlayer(playerOriginal)
+        //    : null;
         console.log("Zona:", zoneNumber, "Casilla", squareNumber);
         // Muy probablemente, cuando ya tenga todo funcionando correctamente, puedo fusionar algunas funciones repetitivas
         divElement.innerHTML = `
-            ${this.mainCardInformation(this.convertPlayerString(playerOriginal), weaponSquare.firstElementChild.src, weaponSquare.dataset.name)}
+            ${this.mainCardInformation(this.convertPlayerString(player), weaponSquareInst.image, weaponSquareInst.name)}
             ${this.generalWeaponCardInformation(
-                this.convertPlayerString(playerOriginal),
+                this.convertPlayerString(player),
                 weaponSquare.id.slice(26),
-                JSON.parse(weaponSquare.dataset.attacks),
-                weaponSquare.dataset.energy,
-                JSON.parse(weaponSquare.dataset.materials),
-                weaponSquare.dataset.description,
+                weaponSquareInst.allAttacks,
+                weaponSquareInst.energy,
+                weaponSquareInst.materials,
+                weaponSquareInst.description,
                 "board",
                 undefined,
-                weaponSquare.dataset.level,
-                charge
+                weaponSquareInst.level,
+                getChargeForDisplay(player),
+                weaponSquareInst.card.effects
             )}
         `;
         //${Attack.createAttackButton(playerOriginal, zoneNumber, squareNumber, weaponSquare)}
-        divElement.appendChild(Attack.createAttackButton(playerOriginal, zoneNumber, squareNumber, weaponSquare));
-        divElement.appendChild(WeaponUpgrade.createUpgradeButton(playerOriginal, zoneNumber, squareNumber, weaponSquare));
-    }    
+        divElement.appendChild(Attack.createAttackButton(player, zoneNumber, squareNumber, weaponSquare, weaponSquareInst));
+        divElement.appendChild(WeaponUpgrade.createUpgradeButton(player, zoneNumber, squareNumber, weaponSquare, weaponSquareInst));
+    }
 
     // Esta funcion lo que hace es que SOLO RECIBE la dataset
 
     // Mostrar la informacion general de una carta de arma
     // Toca tener en cuenta que las listas de ataques y materiales se pasan a JSON, entonces tener eso en cuenta.
-    static generalWeaponCardInformation(player, cardId, attacks, energy, materials, cardDescription, origin, data, level, charge) {
+    static generalWeaponCardInformation(player, cardId, attacks, energy, materials, cardDescription, origin, data, level, charge, effects) {
         console.log(cardDescription);
         return `
                 <div id="card-selected-general-information" data-card='${data}' data-origin="${origin}" data-player="${player}" data-card-id="${cardId}" data-type="weapon">
                     <div id="card-selected-attacks">
                         <p class="card-selected-information">Ataques:</p>
                         <div id="card-selected-attacks">
-                            ${WeaponListStatsDisplay.displayWeaponAttacks(attacks, origin, level, charge)}
+                            ${WeaponListStatsDisplay.displayWeaponAttacks(attacks, origin, level, charge, effects)}
                         </div>
                     </div>
                     <p id="card-selected-energy" class="card-selected-information">Energia: <span>${energy}</span></p>
@@ -236,41 +241,45 @@ export class DisplayCardInformation {
         </div>
         `;
         // Si algo, quita la estetica de casillas validas
+        // Me huele que en algun momento tendre que poner como un "observer" para hacer todas las cosas
+        // que sean necesarios si se deselecciona una carta...
         BoardClick.removeAllSelectors();
+        document.querySelector(".deck-card-selected")?.classList.remove("deck-card-selected");
+        CardSelection.clean();
     }
 
     // Avisa el ataque que se acaba de hacer
-    // carAttackedElement es la casilla del carro. 
+    // carAttackedElement es la casilla del carro.
     // Va cambiar un poco cuando se pueda ya destruir un carro
-    static attackInformation(divElement, carAttackedElement, charge, attack, carDestroyed, weaponDischarged) {
+    static attackInformation(divElement, carAttackedElement, charge, attack, carDestroyed, weaponDischarged, carAttackedInstance) {
         divElement.innerHTML = `
         <div id="card-selected-information">
-            <h2 class="card-selected-information">Se acaba de atacar!</h2>
-            ${this.carAfterAttacked(carAttackedElement, carDestroyed, charge, attack)}
+            <h2 class="card-selected-information attack-information">Se acaba de atacar!</h2>
+            ${this.carAfterAttacked(carAttackedElement, carDestroyed, charge, attack, carAttackedInstance)}
             ${this.weaponDischargedMessage(weaponDischarged)}
         </div>
         `
     }
     // Lo que le pasa al carro despues del ataque
-    static carAfterAttacked(carAttackedElement, carDestroyed, charge, attack) {
+    static carAfterAttacked(carAttackedElement, carDestroyed, charge, attack, carAttackedInstance) {
         if (carDestroyed) {
             // Mensaje que devuelve el carro destruido
             return `
-            <h2 class="card-selected-information">${carAttackedElement.dataset.name} fue atacado por un ataque de carga ${charge}, que cause un daño de ${attack}. ¡Suficiente para destruirlo!</h2>
-            <h2 class="card-selected-information">Le quedarian al ${this.convertPlayerString(carAttackedElement.id.slice(0,7))} ${StateGame.geCarsFromPlayer(carAttackedElement.id.slice(0,7)) - 1} carros restantes</h2>
+            <h2 class="card-selected-information">${carAttackedInstance.name} fue atacado por un ataque de carga ${charge}, que cause un daño de ${attack}. ¡Suficiente para destruirlo!</h2>
+            <h2 class="card-selected-information">Le quedarian al ${this.convertPlayerString(carAttackedElement.id.slice(0,7))} ${StateGame.geCarsFromPlayer(carAttackedElement.id.slice(0,7))} carros restantes</h2>
             `;
         }
         // Muestra un mensaje especial si el ataque que se intento hacer es 0
         if (attack === 0) {
             return `
-            <h2 class="card-selected-information">Se intento atacar ${carAttackedElement.dataset.name}, pero la carga ${charge} no fue suficiente para que el ataque fuera mayor a 0!</h2>
-            <h2 class="card-selected-information">${carAttackedElement.dataset.name} queda intacto.</h2>
+            <h2 class="card-selected-information">Se intento atacar ${carAttackedInstance.name}, pero la carga ${charge} no fue suficiente para que el ataque fuera mayor a 0!</h2>
+            <h2 class="card-selected-information">${carAttackedInstance.name} queda intacto.</h2>
             `;
         }
         // Mensaje normal que devuelve el carro
         return `
-        <h2 class="card-selected-information">${carAttackedElement.dataset.name} fue atacado por un ataque de carga ${charge}, que cause un daño de ${attack}</h2>
-        <h2 class="card-selected-information">Le queda ${carAttackedElement.dataset.health} de vida</h2>
+        <h2 class="card-selected-information">${carAttackedInstance.name} fue atacado por un ataque de carga ${charge}, que cause un daño de ${attack}</h2>
+        <h2 class="card-selected-information">Le queda ${carAttackedInstance.health} de vida</h2>
         `;
     }
     // Lo que le pasa al arma despues del ataque
@@ -280,7 +289,7 @@ export class DisplayCardInformation {
         } else {
             return "<h2></h2>";
         }
-        
+
     }
     // Mostrar una casilla vacia de carro
     static displayEmptyCarSquare(divElement, carSquare, squarePlayer) {
@@ -349,20 +358,32 @@ export class DisplayCardInformation {
 class WeaponListStatsDisplay {
     // Devolver los ataques de una arma en formato HTML
     // Ahora, en vez de la carta, se recibe solamente la lista de ataques
-    static displayWeaponAttacks(weaponAttacks, origin, level, charge) {
+    static displayWeaponAttacks(weaponAttacks, origin, level, charge, weaponEffects = null) {
         const attackList = this.createUlElementForWeapon("attacks");
 
         console.log(origin, level);
 
         for (let i = 0; i < weaponAttacks.length ; i++) {
-             
+
             // Crea una string bonita de cada elemento de attackValues, tambien agrega un resaltado en el ataque respectivo
+            //const attackValues = weaponAttacks[i].join(", ");
+            //if (getChargeForDisplay())
+            let effectFileList;
+            if (weaponEffects !== null) {
+                effectFileList = AttackEffectsDisplay.getEffectsFromLevel(weaponEffects[i], weaponAttacks[i]);
+            } else {
+                effectFileList = [0, 0, 0, 0, 0, 0];
+            }
+
+
             const attackValues = weaponAttacks[i]
             .map((value, j) => (origin === "board" && parseInt(level) === i && j === charge - 1)
-                ? `<mark>${value}</mark>`
-                : value)
+                //? `<span><mark>${value}</mark></span>`
+                //: `<span>${value}</span>`)
+                ? `<span class="marking">${AttackEffectsDisplay.putIconInNumber(value, effectFileList[j])}</span>`
+                : `${AttackEffectsDisplay.putIconInNumber(value, effectFileList[j])}`)
             .join(", ");
-            
+
             // Creacion de cada elemento de la lista
             const attackListLi = this.createListElementInWeapon("card-selected-attack");
             const levelText = `Nivel ${i + 1}: (${attackValues})`;
@@ -395,7 +416,7 @@ class WeaponListStatsDisplay {
 
     // Las siguientes funciones son mas internas de las anteriores dos para evitar repetir tanto codigo
     // Un chingo de funciones estoy haciendo...
-    // Crea de forma mas flexible un elemento li para las listas que usa la informacion de 
+    // Crea de forma mas flexible un elemento li para las listas que usa la informacion de
     static createListElementInWeapon(customClass) {
         const liElement = document.createElement("li");
         liElement.classList.add("card-selected-information");
@@ -409,6 +430,66 @@ class WeaponListStatsDisplay {
         ulElement.id = `card-selected-${useInList}-list`;
         ulElement.classList.add("card-selected-lists");
         return ulElement;
+    }
+}
+
+// Clase de mostrar los efectos de los ataques
+// Bastante similar a la clase anterior, pero se encarga de procesar el tema de los efectos.
+// Todavia se esta pensando como se van a hacer ciertas cosas, pero creo que tengo una idea general de como es que se va a hacer.
+class AttackEffectsDisplay {
+    // Consigue los ataques que tienen algun efecto especial
+    static getEffectsFromLevel(weaponEffectList, weaponAttackList) {
+        const effectFileList = [];
+        for (let i = 0; i < weaponAttackList.length; i++) {
+            console.log(this.doesAttackHasEffect(weaponEffectList[i]));
+            if (this.doesAttackHasEffect(weaponEffectList[i])) {
+                effectFileList.push(this.processEffectInfo(weaponEffectList[i]));
+            } else {
+                effectFileList.push(0);
+            }
+        }
+        return effectFileList;
+    }
+
+    static doesAttackHasEffect(weaponEffect) {
+        return weaponEffect !== 0;
+    }
+
+    // Este metodo ya asume que recibe un efecto
+    static processEffectInfo(weaponEffect) {
+        // TODO: Mandar esto a las clases de efectos y quitar este switch case
+        // Hacer despues de que los efectos esten funcionando correctamente
+        switch (weaponEffect.effect) {
+            case "explosive":
+                console.log("Explosion");
+                console.log(weaponEffect.properties);
+                return EffectsInformationDisplay.explosiveEffect(weaponEffect.properties);
+                break;
+            case "fire":
+                console.log("Fuego");
+                console.log(weaponEffect.properties);
+                return EffectsInformationDisplay.fireEffect(weaponEffect.properties);
+                break;
+        }
+    }
+
+    static putIconInNumber(attackNumber, effectFile) {
+        // Regresa el numero de forma normal
+        if (effectFile === 0) return `<span class="attack-number-values">${attackNumber}</span>`;
+        // Regresa la imagen sin nada asi raro
+        if (effectFile.values === null) return `<span class="attack-number-values effect-attack" style="background-image: url('${effectFile.icon}'); background-repeat: no-repeat;">${attackNumber}</span>`;
+        // Para el fuego, muestra supscripts y lowscripts
+        if (effectFile.values.effect === "fire") {
+            return `
+            <span class="attack-number-values effect-attack" style="background-image: url('${effectFile.icon}'); background-repeat: no-repeat;">
+                ${attackNumber}
+                <span class="effect-modifiers">
+                    <sup>${effectFile.values.properties.damage}</sup>
+                    <sub>${effectFile.values.properties.intensity !== "blue" ? effectFile.values.properties.duration : ""}</sub>
+                </span>
+            </span>`;
+        }
+
     }
 }
 
@@ -445,16 +526,24 @@ class ProcessDeckInformation {
     static processMaterialDeck(deck, player) {
         const materialCount = DeckUtils.countMaterialsInDeck(deck);
 
+        const materialInfinityCount = DeckUtils.showMaterialsInDeck(deck);
+
+        console.log(materialInfinityCount);
+
         return `
         <h2 id="deck-general-informatio-title" class="card-selected-information">Materiales</h2>
         <h3 class="card-selected-information">Materiales actuales en el mazo:</h3>
-        ${this.getObjectCardsToList(materialCount)}
+        ${this.getObjetCardsToListInfinity(materialInfinityCount)}
         `;
     }
 
     // Podria traer estas cosas mas bien al StandarizedDocCreation.js, ya que las dos funciones son parecidas.
     // Me toca ver, primero confirmar que esto funcione.
     static getDeckCardsToList(deck, ordered = false) {
+        if (deck.length <= 0) {
+            return `<p class="card-selected-information">¡Ojo que ya no tienes carros en el mazo!</p>`;
+        }
+
         let list = ordered ? "<ol>" : "<ul>";
         //console.log(deck);
         for (const card of deck) {
@@ -467,6 +556,9 @@ class ProcessDeckInformation {
     // No se si fusionar lo anterior con esto... Podria preguntarselo a Claude despues
     // Con "object cards" me refiero a que esta en unos objetos la informacion del conteo de la cartas.
     static getObjectCardsToList(objectCards, ordered = false) {
+        if (Object.keys(objectCards).length === 0 && objectCards.constructor === Object) {
+            return `<p class="card-selected-information">Todavia no hay cartas de armas en el mazo. Intenta lo mas pronto posible robar algunas armas para asi poder colocarlas en tus carros y empezar a atacar lo mas pronto posible.</p>`;
+        }
         const listHTML = ordered ? "<ol>" : "<ul>";
         let list = listHTML;
 
@@ -474,6 +566,23 @@ class ProcessDeckInformation {
             //console.log(card, count);
             list += `<li class="card-selected-information">${card}: ${count}</li>`
         }
+        return list += ordered ? "</ol>" : "</ul>";
+    }
+
+    static getObjetCardsToListInfinity(objectCards, ordered = false) {
+        console.log(objectCards);
+        if (Object.keys(objectCards).length === 0 && objectCards.constructor === Object) {
+            return `<p class="card-selected-information">Todavia no hay cartas de material en el mazo. Saca el tiempo para robar algunas cartas de material de tu mazo para asi poder mejorar tus armas.</p>`;
+        }
+
+        const listHTML = ordered ? "<ol>" : "<ul>";
+        let list = listHTML;
+
+        for (const [card, object] of Object.entries(objectCards)) {
+            console.log(card, object);
+            list += `<li class="card-selected-information">${card}: ${object.quantity} ${object.infinity !== 0 ? ("+ " + object.infinity + " &infin;") : ""}</li>`
+        }
+
         return list += ordered ? "</ol>" : "</ul>";
     }
 }

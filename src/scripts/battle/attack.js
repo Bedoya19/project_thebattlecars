@@ -1,6 +1,6 @@
 /*
     Metodos del ataque de carro
-    Se va a desarrollar la version funcional con la version que yo diseñe el juego desde un principio: 
+    Se va a desarrollar la version funcional con la version que yo diseñe el juego desde un principio:
     La carga es avisada desde un principio
 */
 import { PlayerActions } from "../players/playerActions.js";
@@ -13,22 +13,33 @@ import { StateGame } from "../game/stateGame.js";
 import { DisplayCardInformation } from "../display/displayCardInformation.js";
 import { DisplayMessageBoxes } from "../display/displayMessageBoxes.js";
 import { GameNotesDisplay } from "../display/gameNotesDisplay.js";
+import { LoadConfig } from "../game/loadConfig.js";
+import { consumeChargeWhenAttack, getChargeForUse } from "../game/chargeConfig/chargeMethodFactory.js";
+import { getCarSquareDomFromInst, getCarSquareInst, getCarSquareInstFromDom, getWeaponSquareInst, removeWeaponSquareFromBoard } from "../board/boardData/boardManager.js";
+import { Nitro } from "./nitro.js";
+import { ActionWindow } from "../game/actionWindow.js";
+import { ActionWindowDisplay } from "../display/ActionWindowDisplay.js";
+import { makeEffect } from "../game/effects/effectFactory.js";
+import { causeEffect } from "../game/effects/effectExecution.js";
 
 export class Attack {
     // Agrgega el boton de ataque a la informacion si es del jugador indicado
-    static createAttackButton(player, zoneNumber, squareNumber, weaponSquare) {
+    static createAttackButton(player, zoneNumber, squareNumber, weaponSquare, weaponSquareInst) {
         const currentPlayer = StateGame.getCurrentPlayer();
         if (currentPlayer === player) {
-            //return `<button id="attack-${zoneNumber}-${squareNumber}">Atacar</button>`
             const button = StandarizedDocCreation.customElementCreator(
                 {
                     "element": "button",
                     "id": `attack-${zoneNumber}-${squareNumber}`,
-                    "class": "attack-button"
+                    "class": "attack-button weapon-button"
                 }
             );
             button.innerText = "Atacar";
-            button.addEventListener("click", () => { this.prepareForAttack(weaponSquare, player, zoneNumber, squareNumber) })
+            const carSquare = getCarSquareInst(weaponSquareInst.player, weaponSquareInst.zone - 1);
+            if (ActionWindow.isActionFree("attack", carSquare)) {
+                button.classList.add("action-free", `action-${carSquare.card.carClass}`);
+            }
+            button.addEventListener("click", () => { this.prepareForAttack(weaponSquare, player, zoneNumber, squareNumber, weaponSquareInst) })
             return button;
         } else {
             // Devuelve un simple div vacio
@@ -36,7 +47,9 @@ export class Attack {
         }
     }
 
-    static async attack(carSquare) {
+    static attack(carSquare) {
+        const carSquareInst = getCarSquareInstFromDom(carSquare);
+        if (carSquareInst === null) return;
         // Banderas si:
         // - El carro fue destruido
         // - El arma ya no tiene energia
@@ -46,41 +59,55 @@ export class Attack {
         // Jugador actual
         const currentPlayer = StateGame.getCurrentPlayer();
 
-        // Gasta el poder del ataque. Si no hay, no se hace nada
-        if (!PlayerActions.spendPower(currentPlayer)) return;
-    
         // Carro atacante (movido para usarse antes)
         const weaponSquare = document.getElementById(`${currentPlayer}-zone${AttackValues.getZone()}-card-weapon-${AttackValues.getSquareNumber()}`);
         const attackingCarSquare = BoardClick.getCarSquareFromWeaponSquare(weaponSquare);
 
+        // Instancia del arma usada
+        // (Uso ParseInt porque ya se los trucos que JS me sacara si no lo hago)
+        const weaponSquareInst = getWeaponSquareInst(currentPlayer, parseInt(AttackValues.getZone()) - 1, parseInt(AttackValues.getSquareNumber()) - 1)
+        const attackingCarSquareInst = getCarSquareInst(weaponSquareInst.player, weaponSquareInst.zone - 1);
+
+        // Revisa si el carro esta en reposo, sino, no hace nada
+        if (attackingCarSquareInst.isInRepose()) return;
+
+        // Lo mismo si la accion no esta permitida
+        const action = "attack";
+        if (!ActionWindow.isActionAllowed(action, attackingCarSquareInst)) return;
+
+        // Gasta el poder del ataque. Si no hay, no se hace nada
+        if (!PlayerActions.payForAction(currentPlayer, action, attackingCarSquareInst)) return;
+
+        ActionWindow.removeActionsAllowed(action, attackingCarSquareInst);
+        ActionWindow.reduceActions();
+        ActionWindowDisplay.sync();
         // Jugador afectado (movido para usarse en otras funciones)
         const affectedPlayer = carSquare.id.slice(0, 7);
 
+        // Objeto de la casilla de carro
+        //if (!ActionWindow.isActionAllowed("putCarCard")) return;
+        const carZone = Number(carSquare.id.slice(23)); // No se si poner en algun lado esto porque JAMAS me acuerdo como es eso en memoria
+        //const carSquareInst = getCarSquareInst(affectedPlayer, (carZone - 1));
+
         // Valores actuales de carga y ataque
-        const attackValue = AttackValues.getAttack();
-        const attackIncrease = AttackValues.getAttackIncrease()
-        // Valor de aumento de ataque del nitro (no se si se puede hacer de forma mas elegante)
-        const attackNitroIncrease = parseInt(attackingCarSquare.dataset.nitro) !== 0 ? parseInt(attackingCarSquare.dataset.nitroAttack) : 0;
-        console.log(`Nitro activado en ataque: ${parseInt(attackingCarSquare.dataset.nitro) !== 0}
-        Aumento de ataque: ${attackNitroIncrease}`); // Prueba rapida
-        // El valor que se resta por la resistencia de un posible nitro del carro que se le esta atacando
-        const resistanceFromAttack = parseInt(carSquare.dataset.nitro) !== 0 ? parseInt(carSquare.dataset.nitroResistance) : 0;
-        console.log(`Nitro activado en defensa: ${parseInt(carSquare.dataset.nitro) !== 0}
-        Resistencia: ${resistanceFromAttack}`); // Prueba rapida
+        const attackValue = AttackValues.getSumOfAllAttackValues();
 
-        // Si por el aumento de ataque queda en negativo el ataque, simplemente lo cambia a 0.
-        // Se pone una variable si vienen otros factores extra para evitar confundirme con ya compararlo en el ataque real
-        const attackPreliminaryValue = (attackValue + attackIncrease + attackNitroIncrease) - resistanceFromAttack;
-        const attack = (attackPreliminaryValue >= 0) ? attackPreliminaryValue : 0;
+        // Calcula la reduccion del ataque por la reistencia del nitro
+        const attack = AttackValues.getAttackAfterNitroResistance(carSquareInst, attackValue);
         console.log(attack);
-        const chargeValue = PlayerActions.getChargeFromPlayer(currentPlayer);
+        const chargeValue = AttackValues.getCharge();
 
-        // Le baja la vida al carro que se le dio el ataque
-        const currentCarHealth = carSquare.dataset.health;
-        carSquare.dataset.health -= attack;
-        const afterAttackCarHealth = carSquare.dataset.health;
+        // Inicia reposo y cierra la ventana de acciones (temporal este ultimo)
+        attackingCarSquareInst.startRepose();
+        //ActionWindow.closeActionWindow();
+
+        // Ejecuta el ataque
+        const attackInfo = this.executeAttack(carSquareInst, attack);
+        // Causa efecto si es que es requerido
+        //makeEffect(weaponSquareInst, chargeValue);
+        causeEffect(weaponSquareInst, chargeValue, attackValue, carSquareInst);
         // Revisa si el carro quedo destruid
-        if (carSquare.dataset.health <= 0) {
+        if (attackInfo["isCarDestroyed"]) {
             // Se va a quitar el carro del tablero en otro lugar. Esto es para tener la informacion de
             // la data del carro sin incurrir a hacer mas variables
             console.log("El carro quedo destruido!");
@@ -88,20 +115,18 @@ export class Attack {
         }
 
         // Le baja energia a la arma que se uso para el ataque
-        //PlayerActions.consumePowerForActionInPlayer(currentPlayer);
-        
-        
-        --weaponSquare.dataset.energy;
+
+        const isDischarged = weaponSquareInst.consumeEnergy();
         // Quita la carta del tablero si ya llego a cero de energia
-        if (weaponSquare.dataset.energy <= 0) {
+        if (isDischarged) {
             console.log("El arma quedo descargada");
             weaponDischarged = true;
             BoardClick.removeWeaponOnBoard(weaponSquare);
         }
 
         // Actualiza la Carga
-        PlayerActions.generateChargeForPlayer(currentPlayer);
         GameValuesDisplay.updateChargeValue();
+
         // Actualiza el Poder (el valor cambiado en pantalla)
         GameValuesDisplay.updatePowerValue();
         // Remueve todos los selectores
@@ -112,55 +137,57 @@ export class Attack {
             carSquare,
             chargeValue,
             attack,
-            carDestroyed,
-            weaponDischarged
+            attackInfo["isCarDestroyed"],
+            weaponDischarged,
+            carSquareInst
         );
         // Se muestra en las notas del juego
         console.log("Ataque: " + attack);
-        GameNotesDisplay.addAttackActionNote(attackingCarSquare, carSquare, weaponSquare, chargeValue, attack, currentCarHealth, afterAttackCarHealth);
-
-        if (carDestroyed) {
-            // Ya quita de verdad el carro destruido en el tablero despues de usar la informacion para el metodo anterior
-            // Esta funcion devuelve las armas que estaban en el carro
-            const weapons = BoardClick.removeCarOnBoard(carSquare);
-            // Elimina el carro del jugador afectado, y actualiza el valor en la ventana de informacion 
-            //const affectedPlayer = carSquare.id.slice(0, 7);            
-            StateGame.removeCarFromPlayer(affectedPlayer);
-            GameInformationDisplay.updateCurrentCarsPlayer(affectedPlayer);
-            // Le devuelve las armas al jugador afectado
-            // (Porque carajos no marca error cuando no pongo la cantidad de atributos necesarios????????)
-            this.returnWeaponsToDeck(affectedPlayer, weapons);
-            // Le da nitro de recompensa al jugador que destruyo el carro. Actualiza el valor en la ventana de informacion
-            await PlayerActions.giveNitroAfterDestroyedCar(currentPlayer);
-            GameValuesDisplay.updateNitroValue();
-            // Le quita la estetica a la casilla
-            carSquare.classList.remove("car-nitro-activated");
-        }
+        console.log(attackInfo);
+        GameNotesDisplay.addAttackActionNote(
+            attackingCarSquare,
+            carSquare,
+            weaponSquare,
+            chargeValue,
+            attack,
+            attackInfo["beforeCarHealth"],
+            attackInfo["afterCarHealth"],
+            carSquareInst,
+            attackingCarSquareInst,
+            weaponSquareInst
+        );
     }
 
     // Prepara todo para atacar
-    static prepareForAttack(weaponSquare, player, zoneNumber, squareNumber) {
-        if (PlayerActions.getPowerFromPlayer(player) <= 0) {
+    static prepareForAttack(weaponSquare, player, zoneNumber, squareNumber, weaponSquareInst) {
+        const carSquareInst = getCarSquareInst(weaponSquareInst.player, weaponSquareInst.zone - 1);
+        if (!PlayerActions.canPayForAction(player, "attack", carSquareInst)) {
             // Avisar al usuario despues
             console.log("Sin poder requerido");
             //const weaponPosData = weaponSquare.getBoundingClientRect().toJSON();
             //console.log(weaponPosData);
             DisplayMessageBoxes.createTemporalText(weaponSquare, "No hay poder suficiente para atacar!");
 
-        } else if (weaponSquare.dataset.energy <= 0) {
+        } else if (weaponSquareInst.energy <= 0) {
             // Tambien avisar al usuario despues (aunque esto es dificil)
             console.log("La arma no tiene la energia suficiente");
         // Ya prepara la pagina para atacar
         } else {
             // Consigue la carga del jugador
-            const charge = PlayerActions.getChargeFromPlayer(player);
+            //const charge = PlayerActions.getChargeFromPlayer(player);
+            const carSquareInst = getCarSquareInst(player, (zoneNumber - 1));
+            const charge = getChargeForUse(player);
             // Incremento de ataque del arma
-            const attackBuff = Number(BoardClick.getCarSquareFromWeaponSquare(weaponSquare).dataset.attBuff);
-            
+            //const carSquare = BoardClick.getCarSquareFromWeaponSquare(weaponSquare);
+            //const attackBuff = Number(carSquare.dataset.attBuff);
+            const attackBuff = carSquareInst.attBuff;
+            const attackNitroIncrease = carSquareInst.isNitroActive() ? parseInt(carSquareInst.nitroAttack) : 0;
             // Momento JS esto...
-            let attack = parseInt(JSON.parse(weaponSquare.dataset.attacks)[weaponSquare.dataset.level][charge - 1]);
-            console.log("Aumento de ataque:", attackBuff);        
-            AttackValues.setAttackValues(charge, attack, zoneNumber, squareNumber, attackBuff);
+            const attack = weaponSquareInst.attack(weaponSquareInst.level, charge - 1);
+            const carSquares = document.getElementsByClassName("card-board-car");
+            BoardClick.showAttackCarSquares(StateGame.getOpponentPlayer(player), carSquares)
+            console.log("Aumento de ataque:", attackBuff);
+            AttackValues.setAttackValues(charge, attack, zoneNumber, squareNumber, attackBuff, attackNitroIncrease);
         }
     }
     // Le regresa las cartas de arma a un jugador, usado cuando un carro es destruido
@@ -169,5 +196,55 @@ export class Attack {
         weapons.forEach((weapon) => {
             PlayerActions.addWeaponToPlayerDeck(player, weapon);
         })
+    }
+
+    // Ejecuta un ataque y maneja todo lo que tiene que ver si llega a ser destruido
+    // esto es para que en otros lugares puedan causar daño
+    static executeAttack(carSquareInst, damage) {
+        const beforeAttackCarHealth = carSquareInst.health;
+        carSquareInst.takeDamage(damage);
+        const afterAttackCarHealth = carSquareInst.health
+        const carDestroyed = carSquareInst.isDestroyed();
+        console.log(carDestroyed);
+
+        if (carDestroyed) {
+            console.log("Carro destruido!");
+            // Ya quita de verdad el carro destruido en el tablero despues de usar la informacion para el metodo anterior
+            // Esta funcion devuelve las armas que estaban en el carro
+            const carSquare = getCarSquareDomFromInst(carSquareInst);
+            const affectedPlayer = carSquareInst.player;
+            Nitro.syncNitroClass(carSquareInst, false);
+            const weapons = BoardClick.removeCarOnBoard(carSquare);
+            // Elimina el carro del jugador afectado, y actualiza el valor en la ventana de informacion
+            //const affectedPlayer = carSquare.id.slice(0, 7);
+            StateGame.removeCarFromPlayer(affectedPlayer);
+            GameInformationDisplay.updateCurrentCarsPlayer(affectedPlayer);
+            // Le devuelve las armas al jugador afectado
+            // (Porque carajos no marca error cuando no pongo la cantidad de atributos necesarios????????)
+            if (LoadConfig.loadReturnWeapons() === true) {
+                this.returnWeaponsToDeck(affectedPlayer, weapons);
+            }
+            // Le da nitro de recompensa al jugador que destruyo el carro. Actualiza el valor en la ventana de informacion
+            PlayerActions.giveNitroAfterDestroyedCar(StateGame.getOpponentPlayer(affectedPlayer));
+            GameValuesDisplay.updateNitroValue();
+            // Le quita la estetica a la casilla
+
+            carSquare.classList.remove("car-nitro-activated");
+        }
+
+        // Devuelve un objeto con informacion del ataque, usado por clases de informacion y logeo general
+        return {
+            "beforeCarHealth": beforeAttackCarHealth,
+            "afterCarHealth": afterAttackCarHealth,
+            "isCarDestroyed": carDestroyed,
+            "attack": damage
+        };
+    }
+
+    // Metodo que pasa la anterior funcion y tambien usa la logica de la resistencia del nitro
+    // el executeAttack solo baja la vida respectiva que recibe, esta cuenta la resistencia de nitro
+    static executeAttackWithResistance(carSquareInst, damage) {
+        const finalDamage = AttackValues.getAttackAfterNitroResistance(carSquareInst, damage);
+        return this.executeAttack(carSquareInst, finalDamage);
     }
 }

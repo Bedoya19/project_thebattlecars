@@ -1,13 +1,15 @@
 /*
-    Toda la informacion actual del juego. Principalmente, la informacion de los jugadores (cantidad de carros faltantes para cada jugador), y 
+    Toda la informacion actual del juego. Principalmente, la informacion de los jugadores (cantidad de carros faltantes para cada jugador), y
     el turno y ronda respectiva.
     La informacion de aqui es usada por clases como mainGame.js para administrar las rondas usnado la informacion respectiva.
 */
 
 // Clase que maneja la informacion del juego
 import { BoardClick } from "../board/boardActions.js";
+import { board } from "../board/boardData/boardManager.js";
 import { DisplayCardsInDeck } from "../display/deckDisplay.js";
 import { StandarizedDocCreation } from "../display/standardDoc/standarizedDocCreation.js";
+import { ActionWindow } from "./actionWindow.js";
 
 export class StateGame {
     // - Variables del estado del juego -
@@ -18,6 +20,9 @@ export class StateGame {
     // Rondas y turnos actuales en el juego
     static #round = 1;
     static #turn = 1;
+
+    // Para carros que pueden hacer multiples acciones con solo un poder
+    static #actionWindow;
 
     // Getters de la informacion
     static getCarsPlayers1() {
@@ -33,7 +38,7 @@ export class StateGame {
         return this.#turn;
     }
     static geCarsFromPlayer(player) {
-        return (player === "player1") ? (this.getCarsPlayers1()) : (this.getCarsPlayers2()); 
+        return (player === "player1") ? (this.getCarsPlayers1()) : (this.getCarsPlayers2());
     }
 
     // - Metodos -
@@ -50,12 +55,14 @@ export class StateGame {
     // 2: Siguiente ronda y siguiente turno
     // (Esto va a ser manejado por (probablemente) mainGame.js)
     static nextRound() {
+        ActionWindow.closeActionWindow();
         // Siempre avanza a la siguiente ronda
         ++this.#round;
         // Si la ronda es impar, avanza al siguiente turno, sino es asi, no hace nada peculiar (por ahora)
         // Devuelve datos que seran usados en otros scripts.
         if (this.#round % 2 !== 0) {
             ++this.#turn;
+            console.log(board);
             return [2, "siguiente ronda, siguiente turno"];
         } else {
             return [1, "siguiente ronda"];
@@ -74,7 +81,7 @@ export class StateGame {
     }
     static removeCarFromPlayer2() {
         --this.#carsPlayer2;
-        
+
         if (this.#carsPlayer2 <= 0) {
             this.endGame("Jugador 1");
         }
@@ -95,7 +102,12 @@ export class StateGame {
                 "class": "game-stat-subtitle-text"
             }
         );
-        announceWinner.innerText = `El ${playerWinner} es el ganador!`;
+        if (playerWinner !== "tie") {
+            announceWinner.innerText = `El ${playerWinner} es el ganador!`;
+        } else {
+            announceWinner.innerText = `¡Fin de juego, empate!`;
+        }
+
         statePlayers.appendChild(announceWinner);
         // Me da pereza por ahora hacer una funcion que reinicie la pagina
         // Tal vez despues
@@ -118,7 +130,7 @@ export class StateGame {
         // Icono del mazo
         const deckIcon = document.getElementById("deck-icon-current");
         const divDeck = document.getElementById("deck-cards");
-        
+
         // Estara intencionalmente vacio
         //DisplayCardsInDeck.showDeckOfCards(divDeck, []);
 
@@ -154,6 +166,8 @@ export class StateGame {
     // Metodos de cambio de jugador y conseguir el jugador actual
     // Esto es para mayor facilidad y refractorizar para mejor ciertas partes del codigo
     static getCurrentPlayer() { return this.#currentPlayer; }
-    
-    static switchPlayer() { this.#currentPlayer = this.#currentPlayer === "player1" ? "player2" : "player1"; }
+
+    static getOpponentPlayer(player) { return player === "player1" ? "player2" : "player1"; }
+
+    static switchPlayer() { this.#currentPlayer = this.getOpponentPlayer(this.#currentPlayer) }
 }

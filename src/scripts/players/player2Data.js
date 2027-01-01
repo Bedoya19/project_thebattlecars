@@ -1,63 +1,97 @@
 /*
-
-    Data de las cartas del jugador 1
-
+Data de las cartas del jugador 2
 */
 
-import { CarCard } from "../models/cards/CarCard.js";
+import { CarCard } from "../models/cards/cars/CarCard.js";
+import { OffroadCarCard } from "../models/cards/cars/OffroadCarCard.js";
 import { WeaponCard } from "../models/cards/WeaponCard.js";
 import { MaterialCard } from "../models/cards/MaterialCard.js";
-
-import { DisplayCardsInDeck } from "../display/deckDisplay.js";
-
 import { Player } from "./Player.js";
 
-const carCard = await CarCard.loadCarObjectFromJSON("category1", 0);
+// Carros
+const dodgeDartGT = await CarCard.loadCarObjectFromJSON("category1", 0);
+const speedcar1 = await OffroadCarCard.loadCarObjectFromJSON("category1", 3);
+const chevroletSail = await CarCard.loadCarObjectFromJSON("category1", 6);
+const fjLandCruiser = await CarCard.loadCarObjectFromJSON("category1", 7);
+const dodgeRam700 = await CarCard.loadCarObjectFromJSON("category1", 8);
 
-const weaponCard1 = await WeaponCard.loadWeaponObjectFromJSON("category1", 0);
-const weaponCard2 = await WeaponCard.loadWeaponObjectFromJSON("category1", 1);
-const weaponCard3 = await WeaponCard.loadWeaponObjectFromJSON("category1", 2);
+// Armas
+const cardboardrocketlauncher = await WeaponCard.loadWeaponObjectFromJSON("category1", 0);
+const cardboxlauncher = await WeaponCard.loadWeaponObjectFromJSON("category1", 1);
+const slingshot = await WeaponCard.loadWeaponObjectFromJSON("category1", 2);
 
-const materialCard1 = await MaterialCard.loadMaterialObjectFromJSON("category1", 0);
-const materialCard2 = await MaterialCard.loadMaterialObjectFromJSON("category1", 1);
-const materialCard3 = await MaterialCard.loadMaterialObjectFromJSON("category1", 2);
-const materialCard4 = await MaterialCard.loadMaterialObjectFromJSON("category1", 3);
-const materialCard5 = await MaterialCard.loadMaterialObjectFromJSON("category1", 4);
-const materialCard6 = await MaterialCard.loadMaterialObjectFromJSON("category1", 5);
-//const materialCard7 = await MaterialCard.loadMaterialObjectFromJSON("category1", 6);
+const cardboardBow = await WeaponCard.loadWeaponObjectFromJSON("category1", 7);
+const foamRifle = await WeaponCard.loadWeaponObjectFromJSON("category1", 8);
+const foamCymballDispenser = await WeaponCard.loadWeaponObjectFromJSON("category1", 6);
 
-const materialCard1_3 = await MaterialCard.loadMaterialObjectFromJSON("category1", 7);
+const explosiveDispenser = await WeaponCard.loadWeaponObjectFromJSON("category1", 10);
+
+// Materiales
+// - Carton
+const cardboard1  = await MaterialCard.loadMaterialObjectFromJSON("category1", 0);
+const cardboard3  = await MaterialCard.loadMaterialObjectFromJSON("category1", 1);
+const cardboard5  = await MaterialCard.loadMaterialObjectFromJSON("category1", 2);
+
+// - Caucho
+const rubberband1 = await MaterialCard.loadMaterialObjectFromJSON("category1", 5);
+const rubberband3 = await MaterialCard.loadMaterialObjectFromJSON("category1", 6);
+
+// - Kit de goma
+const rubberkit1  = await MaterialCard.loadMaterialObjectFromJSON("category1", 10);
+const rubberkit3  = await MaterialCard.loadMaterialObjectFromJSON("category1", 11);
+
+// - Pegante
+const glue1       = await MaterialCard.loadMaterialObjectFromJSON("category1", 15);
+const glue3       = await MaterialCard.loadMaterialObjectFromJSON("category1", 16);
+const glue5       = await MaterialCard.loadMaterialObjectFromJSON("category1", 17);
+
+// - Fomi
+const foamsheet1  = await MaterialCard.loadMaterialObjectFromJSON("category1", 20);
+const foamsheet3  = await MaterialCard.loadMaterialObjectFromJSON("category1", 21);
+
+// - Polvora
+const gunpowder1  = await MaterialCard.loadMaterialObjectFromJSON("category1", 25);
+
+const times = (card, n) => Array.from({ length: n }, () => card);
+
+const materialDeckP2 = [
+  ...times(cardboard1, 10),
+  ...times(cardboard3, 7),
+  ...times(cardboard5, 5),
+  ...times(rubberband1, 5),
+  ...times(rubberband3, 4),
+  ...times(rubberkit1, 5),
+  ...times(rubberkit3, 4),
+  ...times(glue1, 5),
+  ...times(glue3, 4),
+  ...times(glue5, 1),
+  ...times(foamsheet1, 5),
+  ...times(foamsheet3, 4),
+  ...times(gunpowder1, 1),
+];
 
 export const decksP2 = {
-    "cars": [carCard, carCard, carCard, carCard, carCard],
-    "weapons": [weaponCard1, weaponCard2, weaponCard3],
-    "weapons_pile": [
-        weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1,
-        weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1,
-        weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, 
-        weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3
-    ],
-    "weapons_storage": [
-        weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1,
-        weaponCard1, weaponCard1, weaponCard1, weaponCard1, weaponCard1,
-        weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, weaponCard2, 
-        weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3, weaponCard3
-    ],
-    "materials": [],
-    "materials_pile": [
-        materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1_3, materialCard1_3, materialCard1_3, materialCard1_3, materialCard1_3, materialCard1_3, materialCard1_3, materialCard1_3, materialCard1_3,
-        materialCard2, materialCard2, materialCard2, materialCard2, materialCard2, materialCard2, materialCard2, materialCard2, materialCard2, materialCard2,
-        materialCard3, materialCard3, materialCard3, materialCard3, materialCard3, materialCard3, materialCard3, materialCard3, materialCard3, materialCard3,
-        materialCard4, materialCard4, materialCard4, materialCard4, materialCard4, materialCard4, materialCard4, materialCard4, materialCard4, materialCard4,
-        materialCard5, materialCard5, materialCard5, materialCard5, materialCard5, materialCard5, materialCard5, materialCard5, materialCard5, materialCard5,
-        materialCard6
-    ],
-    "materials_storage": [
-        materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1, materialCard1,
-        materialCard2, materialCard2, materialCard2, materialCard2, materialCard2, materialCard2, materialCard2, materialCard2, materialCard2, materialCard2, materialCard2,
-        materialCard3, materialCard3, materialCard3, materialCard3, materialCard3, materialCard3, materialCard3, materialCard3, materialCard3, materialCard3, materialCard3,
-        materialCard4, materialCard4, materialCard4, materialCard4, materialCard4, materialCard4, materialCard4, materialCard4, materialCard4, materialCard4, materialCard4,
-        materialCard5, materialCard5, materialCard5, materialCard5, materialCard5, materialCard5, materialCard5, materialCard5, materialCard5, materialCard5, materialCard5,
-        materialCard6
-    ]
+  "cars": [dodgeRam700, fjLandCruiser, dodgeDartGT, chevroletSail, speedcar1],
+  "weapons": [],
+  "weapons_pile": [
+      ...times(cardboardrocketlauncher, 10),
+      ...times(cardboxlauncher, 7),
+      ...times(slingshot, 7),
+        ...times(cardboardBow, 6),
+        ...times(foamRifle, 6),
+        ...times(foamCymballDispenser, 3),
+      ...times(explosiveDispenser, 1)
+  ],
+  "weapons_storage": [
+      ...times(cardboardrocketlauncher, 10),
+      ...times(cardboxlauncher, 7),
+      ...times(slingshot, 7),
+        ...times(cardboardBow, 6),
+        ...times(foamRifle, 6),
+        ...times(foamCymballDispenser, 3),
+      ...times(explosiveDispenser, 1)
+  ],
+  "materials": [],
+  "materials_pile": [...materialDeckP2],
+  "materials_storage": [...materialDeckP2],
 };

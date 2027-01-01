@@ -1,7 +1,7 @@
 // THE BATTLE CARS
 // Proyecto de pratica de programacion en la web
 // Hecho por Bedoya1905
-// Alpha v0.0.01
+// Alpha v0.3.1: Battle Phantasm, Stage 1
 
 // Importar Enumso de Categoria, TypeCard y ValidateEnums
 import { Category } from "./models/constants/enums.js";
@@ -9,14 +9,15 @@ import { TypeCard } from "./models/constants/enums.js";
 import { ValidateEnums } from "./models/constants/enums.js";
 // Importar subclases de cartas
 import { Card } from "./models/cards/Card.js" // Clase madre de Carta
-import { CarCard } from "./models/cards/CarCard.js"; // Subclase de Car
+import { CarCard } from "./models/cards/cars/CarCard.js"; // Subclase de Car
 import { WeaponCard } from "./models/cards/WeaponCard.js" // Subclase de Weapon
 import { MaterialCard } from "./models/cards/MaterialCard.js"; // Subclase de Material
 // Clase de display en el mazo
 import { DisplayCardsInDeck } from "./display/deckDisplay.js";
 import { DisplayCardInformation } from "./display/displayCardInformation.js";
-// Clase de acciones del tablero 
+// Clase de acciones del tablero
 import { BoardClick } from "./board/boardActions.js";
+import { board } from "./board/boardData/boardManager.js";
 //import { image } from "./../images/default_icons/default_cars.png";
 
 import { GameNotesDisplay } from "./display/gameNotesDisplay.js";
@@ -31,6 +32,7 @@ import { PlayerActions } from "./players/playerActions.js";
 // Funcion sobre las notas del juego
 import { getNotes } from "./log/gameNotesLog.js";
 import { StateGame } from "./game/stateGame.js";
+import { chargeToNextRound } from "./game/chargeConfig/chargeMethodFactory.js";
 
 
 // Display del mazo
@@ -69,26 +71,25 @@ deckIcon.addEventListener("click", () => { DisplayCardsInDeck.changeDeckPlayer(d
 const gameNotesWindows = document.getElementById("dialog-gamenotes");
 const gameNotesButton = document.getElementById("see-notes-button");
 const gameNotesCloseButton = document.getElementById("dialog-gamenotes-close");
+// De verdad no tengo ni idea como carajos esto paso de largo de parte mia y de tantas IAs que han visto el codebase
+// Esto es logica de funcionamiento EN EL INDEX, como sucedio esto ??? Porque nadie lo corigio ???
+// Todo el codigo que estaba en este addEventListiener fue movido a otro lado
 gameNotesButton.addEventListener("click", () => {
-    const gameNotesBody = document.querySelector(".dialog-gamenotes-body");
-
-    const notas = getNotes();
-    console.log(notas);
-    gameNotesBody.innerHTML = notas;
-    gameNotesWindows.showModal();
+    GameNotesDisplay.clickAllGameNotesButton(gameNotesWindows);
 });
 
 // Funciones de animacion de cerrar la ventana
+// (porque carajos esto estaba en el index???)
+/*
 function closeAnimationExecute() {
     gameNotesWindows.classList.add("closing");
-}
+}*/
 
 gameNotesCloseButton.addEventListener("click", () => {
-    closeAnimationExecute();
+    GameNotesDisplay.closeAnimationExecute(gameNotesWindows);
 });
 gameNotesWindows.addEventListener("cancel", (e) => {
-    e.preventDefault();
-    closeAnimationExecute();
+    GameNotesDisplay.cancelGameNotes(e, gameNotesWindows);
 })
 gameNotesWindows.addEventListener("animationend", (e) => {
     if (e.animationName === "dialogDisappear") {
@@ -115,17 +116,20 @@ GameNotesDisplay.restartTurnNotes();
 
 nextRoundButton.addEventListener("click", () => { MainGame.goToNextRound()});
 
-PlayerActions.generateChargeForPlayer("player1");
+//PlayerActions.generateChargeForPlayer("player1");
+chargeToNextRound("player1");
 GameInformationDisplay.updateAllInformation();
 GameValuesDisplay.updateAllValues("player1");
 
-addCardButton.addEventListener("click", () => {
-    PlayerActions.getCardFromPile();
+addCardButton.addEventListener("click", (event) => {
+    PlayerActions.getCardFromPile(event.currentTarget);
 })
 
 deckInformationButton.addEventListener("click", () => {
     DisplayCardInformation.getCurrentDeckInformation();
 })
+
+console.log(board);
 
 //console.log(Player1.getCars());
 //console.log(Player1.deleteFromDeck("cars", 1));

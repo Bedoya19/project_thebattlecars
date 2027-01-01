@@ -12,7 +12,7 @@ export class MaterialCard extends Card {
 
         // Corregir esto despues. Hacerlo mas elegante
         this.materialInQuestion = materialInQuestion
-        this.quantity = quantity;
+        this.quantity = Number(quantity);;
     }
 
     static async loadMaterialFromJSON(category, index) {

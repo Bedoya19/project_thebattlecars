@@ -34,4 +34,53 @@ export class StandarizedDocCreation {
         }
         return element;
     }
+
+    static textElement(tag, className, text) {
+        const el = this.customElementCreator({ "element": tag, "class": className });
+        el.innerText = text;
+        return el;
+    }
+
+    // Construye el HTML de la informacion de una carta teniendo en cuenta el objeto saliente de cardDataCollector
+    static dataCollectionProcesor(elementObj) {
+        const specificDiv = this.customElementCreator(
+            {
+                "element": "div",
+                "id": elementObj.identificators.mainId
+            }
+        );
+
+        const statsDiv = this.customElementCreator(
+            {
+                "element": "div",
+                "id": elementObj.identificators.mainStatsId
+            }
+        )
+        statsDiv.append(...elementObj.mainStats.map(s =>
+            this.textElement("p", "card-selected-information", `${s.stat}: ${s.value}`)
+        ));
+
+        
+        const buffDiv = this.customElementCreator(
+            {
+                "element": "div",
+                "id": elementObj.identificators.statsBuff
+            }
+        )
+        const buffText = this.textElement("p", "card-selected-information", `${elementObj.effectOn}:`);
+
+        const buffsList = this.customElementCreator(
+            {
+                "element": "ul",
+                "class": "card-selected-list"
+            }
+        )
+        buffsList.append(...elementObj.buffs.map(buffStat =>
+            this.textElement("li", "card-selected-information card-selected-list", `${buffStat.stat}: ${buffStat.value}`)
+        ));
+
+        buffDiv.append(buffText, buffsList);
+        specificDiv.append(statsDiv, buffDiv);
+        return specificDiv;
+    }
 }

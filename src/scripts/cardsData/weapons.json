@@ -6,7 +6,7 @@
             "type": "weapon",
             "name": "Lanzacohetes de carton",
             "description": "¿Un lanzacohetes de carto? ¿Y eso como se supone que debe funcionar?",
-            "longDescription": 
+            "longDescription":
                 "Por mas que parezca una mala idea, este lanzacohetes de carton es una de las armas mas basicas, pero la mismo tiempo mas robustas de la categoria. Tiene una progresion estable en su ataque, sus mejoras son creibles y lineales, y no es muy caro de mejorar. Usarla no genera estorbo en casi ninguna estrategia.",
             "attacks": [
                 [1, 2, 3, 4, 5, 6],
@@ -62,12 +62,12 @@
             "category": "category 1",
             "type": "weapon",
             "name": "Ballesta de Carton",
-            "description": "Una arma bastante interesante, pero que esta calibrada de una forma en especifico que obliga a golpear de formas en especifico. Y ese calibrado es delicado, cambia entre cada mejora. Ten cuidado.",
+            "description": "Una arma bastante interesante, pero que esta calibrada de una forma en especifico que obliga a golpear de formas en especifico. Y ese calibrado es bastante fragil, cambia en cada nivel. Ten cuidado.",
             "longDescription": "La ballesta no tiene ataques lineales. Esta construida con un calibrado bastante especifico y delicado que hace que la sexta carga no necesariamente sea la mas poderosa. Esto tiene la ventaja de que si la carga esta en su carga en especifico, pues va a golpear, pero sino, no sera un ataque increible. Para hacer el intento de calibrarla, es necesario un poco de pegante para mejorar la punteria. Cuando llegue al cuarto nivel, ya estara perfectamente calibrada, pero antes de eso, tendras que tener cuidado, especialmente con su tercer nivel, y mas que no tienes mucha energia para usarla.",
             "attacks": [
                 [1, 2, 1, 3, 6, 0],
                 [1, 2, 3, 6, 5, 4],
-                [1, 7, 0, 0, 0, 1],
+                [1, 6, 0, 0, 0, 0],
                 [6, 6, 6, 6, 6, 6]
             ],
             "energy": 2,
@@ -75,7 +75,7 @@
                 ["cardboard", 4],
                 ["glue", 3]
             ],
-            "image": "./src/images/weapons/.png"
+            "image": "./src/images/weapons/ballesta-de-carton.png"
         },
         {
             "id": "weapon-foam-cannon",
@@ -83,7 +83,7 @@
             "type": "weapon",
             "name": "Cañon de fomi",
             "description": "El cañon requiere una carga de 4 para poder atacar de forma exitosa. Ten en cuenta eso y pon ojo cuando toque atacar.",
-            "longDescription": "El cañon de fomi esta hecho especificamente para que su ataque mas fuerte sea el la cuarta carga, no la ultima. Si puedes saber cual es tu carga antes de atacar, no dudes en usarla cuando veas el chance. No es el arma mas barata de mejorar que digamos, pero si logras mejorarla a su ultimo nivel, tendras un golpazo fuerte que puede destruir de un golpe mas carros de lo que tu enemigo le gustaria.",
+            "longDescription": "El cañon de fomi esta hecho especificamente para que su ataque mas fuerte sea el la cuarta carga, no la ultima. Si puedes saber cual es tu carga antes de atacar, no dudes en usarla cuando veas el chance. No es el arma mas barata de mejorar que digamos, pero si logras mejorarla a su ultimo nivel, podras dar unos cañonazos tan fuertes que destruiran rapidamente los carros enemigos.",
             "attacks": [
                 [1, 2, 3, 6, 3, 2],
                 [2, 3, 4, 8, 4, 3],
@@ -95,7 +95,158 @@
                 ["cardboard", 5],
                 ["foamsheet", 6]
             ],
-            "image": "./src/images/weapons/.png"
+            "image": "./src/images/weapons/cañon-de-fomi.png"
+        },
+        {
+            "id": "weapon-superballs",
+            "category": "category 1",
+            "type": "weapon",
+            "name": "Superbolas",
+            "description": "Con un poco de caucho y goma, esta lanzadora hara buenos golpes en sus ultimas cargas sin sacrificar mucho en sus cargas menores. Las mejoras si seran caras.",
+            "longDescription": "Se presenta la 'superbola', como nos gusta llamarlo. Una bola de pura goma que con la suficiente fuerza de caucho. Lo que hace atractivo esta arma es que se usa el caucho para poder balancear mucho mejor la carga de los ataques. Se tiene un evidente pico de ataque en la ultima carga, pero las cargas bajas no son totalmente inutiles. Sin embargo, mejorar el arma no mejora estas primeras cargas, la lanzadora solo fue hecha para que pueda ser reforzada la pelota de goma para que sea mucho mas fuerte. En su ultima mejora se hara el ataque mas alto que veras en este punto de tu carrera, pero se advierte de antemano que conseguir la goma necesaria no sera facil.",
+            "attacks" : [
+                [1, 1, 2, 3, 4, 6],
+                [1, 1, 2, 3, 4, 10],
+                [1, 1, 2, 3, 4, 13],
+                [1, 1, 2, 3, 4, 17]
+            ],
+            "energy": 3,
+            "materials": [
+                ["cardboard", 1],
+                ["rubberband", 1],
+                ["rubberkit", 7]
+            ],
+            "image": "./src/images/weapons/superbolas.png"
+        },
+        {
+            "id": "weapon-foam-cymball-dispenser",
+            "category": "category 1",
+            "type": "weapon",
+            "name": "Dispensador de platillos de fomi",
+            "attacks": [
+                [1, 1, 1, 1, 1, 1],
+                [1, 1, 1, 1, 1, 1],
+                [2, 2, 2, 2, 2, 2],
+                [8, 8, 8, 8, 8, 8]
+            ],
+            "description": "Estos son platillos de fomi, platillos de musica, de fomi! Obviamente platillos a algo tan fuerte como carros no haria cosquillas. Pero si se pone el suficiente pengante, tal vez ese fomi quede duro como una piedra...",
+            "longDescription": "Este dispensador dispensa platillos de fomi. Pero 'platillos' de los que ves en una bateria. Son platillos de musica, hechos en fomi. No sirven para tocar musica, ni mucho menos para atacar carros. Esto a duras penas raspa un poco la pintura si mucho. El arma esta diseñada para ponerle mucho, mucho pegante. Se dice que si se pone el suficiente pegante, este se secara de cierta forma que el fomi quedara cristalizado. Seguira sin ser util para hacer musica, o al menos no de forma ordinaria. Pero ya si puede hacerle serio daño a cualquier vehiculo...",
+            "energy": 5,
+            "materials": [
+                ["cardboard", 1],
+                ["foamsheet", 2],
+                ["glue", 6]
+            ],
+            "image": "./src/images/weapons/dispensador-de-platillos-de-fomi.png"
+        },
+        {
+            "id": "weapon-cardboard-bow",
+            "category": "category 1",
+            "type": "weapon",
+            "name": "Arco de Carton",
+            "description": "Si, el carton de aqui se puede tensar. Si, las fechas son de carton, y si, hacen mas daño de lo que piensas",
+            "longDescription": "Aunque suene absurdo, un arco de carton con flechas de carton si sirven, y tendras un arma bastante solida. Si es correcto que su primera mejora puede dejar mucho de que desear, pero al permitirte mejorar el arma, logra mejorar. En su ultima mejora, la punteria es perfecta y haras el mismo daño en todas sus cargas, entonces aprovecha.",
+            "attacks": [
+                [1, 1, 2, 2, 3, 3],
+                [1, 2, 2, 3, 4, 5],
+                [2, 2, 3, 5, 5, 5],
+                [5, 5, 5, 5, 5, 5]
+            ],
+            "energy": 3,
+            "materials": [
+                ["cardboard", 4],
+                ["glue", 2]
+            ],
+            "image": "./src/images/weapons/arco-de-carton.png"
+        },
+        {
+            "id": "weapon-foam-rifle",
+            "category": "category 1",
+            "type": "weapon",
+            "name": "Rifle de Fomi",
+            "description": "Fusila a los carros enemigos, pero es necesario el angulo impar correcto para que golpee bien.",
+            "longDescription": "Un rifle improvisado que su cañon esta hecho de fomi. De la distancia tal vez si da miedo, pero el azul del fomi si le baja un poco el miedo. Esta es un arma que no tiene muchas cosas raras, pero si requiere un angulo bueno para que golpee: Solo las cargas impares pueden hacer daño significante, y esta brecha entre el buen angulo se exitende aun mas entre mas la mejores.",
+            "attacks": [
+                [2, 1, 4, 1, 6, 1],
+                [3, 1, 5, 1, 7, 1],
+                [4, 1, 6, 1, 8, 1],
+                [5, 1, 7, 1, 9, 1]
+            ],
+            "energy": 5,
+            "materials": [
+                ["cardboard", 6],
+                ["foamsheet", 4]
+            ],
+            "image": "./src/images/weapons/rifle-de-fomi.png"
+        },
+        {
+            "id": "weapon-cardboard-flamethrower",
+            "name": "Lanzallamas de Carton",
+            "category": "category 1",
+            "type": "weapon",
+            "attacks": [
+                [1, 1, 2, 2, 3, 3],
+                [1, 2, 2, 3, 3, 3],
+                [2, 2, 3, 3, 3, 4]
+            ],
+            "materials": [
+                ["cardboard", 7],
+                ["vegetable_oil", 1]
+            ],
+            "effects": [
+                [
+                    {"effect": "fire", "properties": {"duration": 2, "damage": 3, "intensity": "red"}},
+                    {"effect": "fire", "properties": {"duration": 3, "damage": 1, "intensity": "red"}},
+                    {"effect": "fire", "properties": {"duration": 4, "damage": 2, "intensity": "yellow"}},
+                    {"effect": "fire", "properties": {"duration": 1, "damage": 1, "intensity": "yellow"}},
+                    {"effect": "fire", "properties": {"duration": "permanent", "damage": 1, "intensity": "blue"}},
+                    {"effect": "fire", "properties": {"duration": "permanent", "damage": 2, "intensity": "blue"}}
+                ],
+                [
+                    {"effect": "fire", "properties": {"duration": 3, "damage": 3, "intensity": "red"}},
+                    {"effect": "fire", "properties": {"duration": 4, "damage": 2, "intensity": "red"}},
+                    {"effect": "fire", "properties": {"duration": 4, "damage": 3, "intensity": "yellow"}},
+                    {"effect": "fire", "properties": {"duration": 2, "damage": 2, "intensity": "yellow"}},
+                    {"effect": "fire", "properties": {"duration": "permanent", "damage": 2, "intensity": "blue"}},
+                    {"effect": "fire", "properties": {"duration": "permanent", "damage": 3, "intensity": "blue"}}
+                ],
+                [
+                    {"effect": "fire", "properties": {"duration": 4, "damage": 4, "intensity": "red"}},
+                    {"effect": "fire", "properties": {"duration": 5, "damage": 3, "intensity": "red"}},
+                    {"effect": "fire", "properties": {"duration": 5, "damage": 4, "intensity": "yellow"}},
+                    {"effect": "fire", "properties": {"duration": 3, "damage": 3, "intensity": "yellow"}},
+                    {"effect": "fire", "properties": {"duration": "permanent", "damage": 3, "intensity": "blue"}},
+                    {"effect": "fire", "properties": {"duration": "permanent", "damage": 4, "intensity": "blue"}}
+                ]
+            ],
+            "description": "De verdad que no entiendo a quien se le ocurrio usar carton para un lanzallamas, pero es de admirar que se carga con aceite de cocina.",
+            "longDescription": "Con un ensamblaje inteligente del carton y el uso mas increible que le puedes sacar a un aceite de cocina basico, se logro sacar adelante un arma que puede lanzar fuego. Eso si, necesita su ultima carga, en otras cargas hace un ataque medio debil de carton en cenizas. Pero ya en su ultima, lanza una llamarada que de por si no hace un daño alto, ¡pero le prende fuego al carro enemigo! Este fuego le hace daño por turno al carro enemigo por dos turnos. Si haces la suma, el daño total del fuego sera significante. Si mejoras esta arma con el aceite, hara mas daño por mas turnos, y si la mejoras a su ultimo nivel, ¡ni con nitro se salva de ese daño!",
+            "energy": 3,
+            "image": "./src/images/weapons/lanzallamas-de-carton.png"
+        },
+        {
+            "id": "weapon-explosive-dispenser",
+            "name": "Dispensador Explosivo",
+            "category": "category 1",
+            "type": "weapon",
+            "attacks": [
+                [1, 2, 2, 2, 2, 6],
+                [1, 2, 2, 2, 3, 8],
+                [2, 2, 2, 2, 3, 8]
+            ],
+            "effects": [
+                [0, 0, 0, 0, 0, {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.25}}],
+                [0, 0, 0, 0, 0, {"effect": "explosive", "properties": {"size": "small", "priority": "left", "splash": 0.25}}],
+                [0, 0, 0, 0, 0, {"effect": "explosive", "properties": {"size": "small", "priority": "right", "splash": 0.50}}]
+            ],
+            "materials": [
+                ["cardboard", 7],
+                ["gunpowder", 1]
+            ],
+            "description": "¿Como este disco raro de carton funciona como un arma explosiva?",
+            "longDescription": "Esta especie de dona rectangular de carton fue creada para ser un dispensador de explosivos. ¿Como funciona? Lanza una cajita con polvora con una velocidad que depende de la carga. En sus cargas menoras la cajita no va muy rapido y lo mas grave que hace es que ensucia con polvora el carro enemigo, no es muy destacado en ese ambito. Pero al llegar a su sexta carga, ¡la polovora ya consigue suficiente velocidad para causar una explosion! El daño ya de por si no es nada para envidiar, ¡pero lo mejor es que hace un poco de daño al carro de al lado! Bastante practico si necesitas atacar dos carros al mismo tiempo. Si logras meterle mas polvora al dispensador, podra hacer mas daño base que llevara a un poco mas de daño al carro de la izquierda, y en su ultimo nivel su explosion hara mas daño. Pon ojo con la direccion si atacas al carro del centro.",
+            "energy": 3,
+            "image": "./src/images/weapons/dispensador-explosivo.png"
         }
     ],
     "category2": [],

@@ -8,7 +8,7 @@ import { LoadCardsJSON } from "./loadCardsJSON.js";
 export class WeaponCard extends Card {
     static #nextId = 1;
 
-    constructor(category, name, description, attacks, energy, materials, longDescription, image) {
+    constructor(category, name, description, attacks, energy, materials, longDescription, image, effects = null) {
         super(category, TypeCard.WEAPON, name, description, longDescription, image);
         // Toca revisar que la informacion este correcta
         this.attacks = attacks;
@@ -16,18 +16,20 @@ export class WeaponCard extends Card {
         // Esto tambien tiene que tener algun diseño en especifico.
         this.materials = materials;
         this.id = `weapon-${WeaponCard.#nextId++}`;
+        this.effects = effects;
     }
 
     clone() {
         return new WeaponCard(
             this.category,
             this.name,
-            this.descripcion,
+            this.description,
+            structuredClone(this.attacks),
+            this.energy,
+            structuredClone(this.materials),
             this.longDescription,
             this.image,
-            structuredClone(attacks),
-            this.energy,
-            structuredClone(this.materials)
+            this.effects
         )
     }
 
@@ -56,7 +58,8 @@ export class WeaponCard extends Card {
             weaponData.energy,
             weaponData.materials,
             weaponData.longDescription,
-            weaponData.image
+            weaponData.image,
+            weaponData.effects ?? null
         )
     }
     static async loadWeaponObjectFromJSON(category, index) {
@@ -74,9 +77,10 @@ export class WeaponCard extends Card {
             "description": this.description,
             "longDescription": this.longDescription,
             "attacks": this.attacks,
-            "energy": 4,
+            "energy": this.energy,
             "materials": this.materials,
-            "image": this.image
+            "image": this.image,
+            "effects": this.effects
         })
     }
 }

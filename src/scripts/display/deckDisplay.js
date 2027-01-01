@@ -1,20 +1,29 @@
 import { DisplayCardInformation } from "./displayCardInformation.js";
 import { StandarizedDocCreation } from "./standardDoc/standarizedDocCreation.js";
 import { DeckDefaultIconsDir } from "../models/constants/deckDefaultIconsDir.js";
-import { CarCard } from "../models/cards/CarCard.js";
+import { CarCard } from "../models/cards/cars/CarCard.js";
 import { BoardClick } from "../board/boardActions.js";
 import { PlayerActions } from "../players/playerActions.js";
 import { StateGame } from "../game/stateGame.js";
+import { LoadConfig } from "../game/loadConfig.js";
+import { CardSelection } from "../game/cardSelection.js";
 
 // Script de mostrar las cartas en el deck.
 
 // Funcion de lo que hace cuando se hace click en una carta (temporal para pruebas)
-const clickOnDeckCard = (divInformation, card, cardId) => {
+const clickOnDeckCard = (divInformation, card, cardId, cardElement) => {
     //console.log(`Clicked on ${card.name}`)
     //const carSquares = document.getElementsByClassName("card-board-car");
     //const player = document.getElementById("deck").dataset.player;
     //BoardClick.showValidCarSquares(player, carSquares);
     BoardClick.removeAllSelectors();
+
+    CardSelection.set(card);
+    console.log(CardSelection.get());
+
+    document.querySelector(".deck-card-selected")?.classList.remove("deck-card-selected");
+    cardElement.classList.add("deck-card-selected");
+
     DisplayCardInformation.displayInformationOnDeck(divInformation, card, cardId);
 }
 
@@ -39,7 +48,7 @@ export class DisplayCardsInDeck {
                 "alt": `card-${quantityCardsInDeck}`
             }
         ));
-        divCardInDeck.addEventListener("click", () => {clickOnDeckCard(divInformation, card, divCardInDeck.id)});
+        divCardInDeck.addEventListener("click", (event) => {clickOnDeckCard(divInformation, card, divCardInDeck.id, event.currentTarget)});
 
         // La agrega al mazo.
         divDeck.appendChild(divCardInDeck);
@@ -100,7 +109,9 @@ export class DisplayCardsInDeck {
         // El primer pedazo es identico al proceso anterior, que estara marcado por lo siguiente:
         // - inicio -
         // Consigue el index actual del deck
-        const decksTypeList = Object.keys(DeckDefaultIconsDir.getDeckIcons());
+        const keys = Object.keys(DeckDefaultIconsDir.getDeckIcons());
+        const decksTypeList = LoadConfig.loadWeaponsUpgradeEnabled() ? keys : keys.filter(deck => deck !== "materials");
+
         let deckTypeIndex = decksTypeList.indexOf(deckIconImage.dataset.deck);
 
         if (deckTypeIndex === decksTypeList.length - 1) {
@@ -110,7 +121,6 @@ export class DisplayCardsInDeck {
         }
         //console.log(deckTypeIndex);
 
-        divDeck.innerHTML = "";
         //const newDeck = decksTypeList[deckTypeIndex];
         // - fin -
         // Aqui es en donde va a cambiar la cosa que con el anterior
@@ -123,9 +133,23 @@ export class DisplayCardsInDeck {
     // Cambia el deck a uno en especifico, no necesariamente al siguiente
     // (igualmente yo creeria que se puede juntar con el final de lo anterior)
     static changeSpecificDeck(divDeck, deckIcon, cardInformation, player, deck) {
+        divDeck.innerHTML = "";
         if (player !== StateGame.getCurrentPlayer()) console.trace("Mazo de otro jugador:", player);
         this.showDeckOfCards(divDeck, PlayerActions.getDeckFromPlayer(player, deck), cardInformation);
         deckIcon.dataset.deck = deck;
         deckIcon.setAttribute("src", DeckDefaultIconsDir.getDeckIcons()[deck]);
+    }
+
+    // Actualiza el deck actual
+    // (una funcion que debi haber hecho hace mucho tiempo...)
+    static refreshDeckDisplay(player, cardType) {
+        const currentDeck = document.getElementById("deck-icon-current").dataset.deck;
+
+        if (currentDeck === cardType) {
+            const deckCards = document.getElementById("deck-cards");
+            const cardInformation = document.getElementById("card-selected-information");
+            deckCards.innerHTML = "";
+            DisplayCardsInDeck.showDeckOfCards(deckCards, PlayerActions.getDeckFromPlayer(player, cardType), cardInformation);
+        }
     }
 }

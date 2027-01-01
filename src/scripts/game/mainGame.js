@@ -13,6 +13,11 @@ import { GameValuesDisplay } from "../display/gameValuesDisplay.js";
 import { Player1 } from "../players/player1.js";
 import { DisplayCardInformation } from "../display/displayCardInformation.js";
 import { Nitro } from "../battle/nitro.js";
+import { chargeToNextRound, startNextTurn } from "./chargeConfig/chargeMethodFactory.js";
+import { LoadConfig } from "./loadConfig.js";
+import { reduceReposeFromAllCars } from "../board/boardData/boardManager.js";
+import { ActionWindowDisplay } from "../display/ActionWindowDisplay.js";
+import { PersistenceManager } from "../board/boardEffects/persistences/persistenceManager.js";
 
 // Como lo ha sido siempre en este proyecto, se va a crear una clase
 // En general ha sido asi en todo el proyecto para facilitar la importacion y exportacion de funciones hacia
@@ -25,7 +30,7 @@ export class MainGame {
         //const newPlayer = (currentPlayer === "player1") ? "player2" : "player1";
         //document.getElementById("deck").dataset.player = newPlayer;
         StateGame.switchPlayer();
-        
+
         // Reinicia el deck en su totalidad
         // Toca conseguir primero los ementos del documento necesario para
         // el cambio del deck
@@ -33,7 +38,6 @@ export class MainGame {
         const deckIcon = document.getElementById("deck-icon-current");
         const deckCards = document.getElementById("deck-cards");
         const cardInformation = document.getElementById("card-selected-information");
-        deckCards.innerHTML = "";
         const newPlayer = StateGame.getCurrentPlayer();
         DisplayCardsInDeck.changeSpecificDeck(deckCards, deckIcon, cardInformation, newPlayer, "cars");
     }
@@ -43,10 +47,15 @@ export class MainGame {
         // Anterior jugador, esto es para el nitro (un cambio de balanceo)
         const oldPlayer = StateGame.getCurrentPlayer();
         Nitro.reduceNitroFromCarsFromPlayer(oldPlayer);
+        // Reduce el reposo de todos los carros
+        reduceReposeFromAllCars(oldPlayer);
         // Cambia de jugadores
         this.changePlayers();
         // Va a la siguiente ronda
         const stateRound = StateGame.nextRound();
+
+        ActionWindowDisplay.sync();
+
         // Actualiza solo la ronda o el turno dependiendo de lo que devuelve stateRound
         if (stateRound[0] === 1) {
             GameInformationDisplay.updateCurrentRound();
@@ -55,10 +64,24 @@ export class MainGame {
             GameNotesDisplay.restartAllTurnNotes();
             GameInformationDisplay.updateCurrentRoundAndTurn();
             await GameNotesDisplay.createCurrentTurnNotes();
+            if (StateGame.getTurn() === LoadConfig.loadMaxTurns()) {
+                GameNotesDisplay.addLastTurn(
+                    (StateGame.getCarsPlayers1() === StateGame.getCarsPlayers2())
+                );
+            }
+            if (StateGame.getTurn() > LoadConfig.loadMaxTurns()) {
+                this.endGameFromMaxTurn();
+                //console.log("Terminar partida...");
+            }
+            startNextTurn();
         }
         // Genera inmediatamente una carga para el jugador, y actualiza los datos
         const newPlayer = StateGame.getCurrentPlayer();
-        PlayerActions.generateChargeForPlayer(newPlayer);
+
+        // Por ahora, se va a poner la persistencia aqui
+        PersistenceManager.executePersistences(newPlayer);
+        //PlayerActions.generateChargeForPlayer(newPlayer);
+        chargeToNextRound(newPlayer);
         GameValuesDisplay.updateAllValues(
             newPlayer
         );
@@ -73,4 +96,15 @@ export class MainGame {
         return PlayerActions.spendPower(player);
     }
 
+    static endGameFromMaxTurn() {
+        let ganador;
+        if (StateGame.getCarsPlayers1() > StateGame.getCarsPlayers2()) {
+            ganador = "Jugador 1";
+        } else if (StateGame.getCarsPlayers1() < StateGame.getCarsPlayers2()) {
+            ganador = "Jugador 2";
+        } else if (StateGame.getCarsPlayers1() === StateGame.getCarsPlayers2()) {
+            ganador = "tie";
+        }
+        StateGame.endGame(ganador)
+    }
 }
